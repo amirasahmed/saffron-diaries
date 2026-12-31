@@ -16,6 +16,29 @@ const steam = (x) => `<path d="M${x} 9c-1.2-1.4 1.2-2.4 0-4.2M${x + 4} 9c-1.2-1.
 const moon = `<path d="M20 5.5a10.5 10.5 0 1 0 6.5 17.2A8.5 8.5 0 0 1 20 5.5z" ${shape(C.butter)}/>
   <path d="M8 6.5l.6 1.4 1.4.6-1.4.6L8 10.5l-.6-1.4L6 8.5l1.4-.6z" fill="${INK}"/>`;
 
+// A little person with a face. variant 'hijab' or 'hair'; x, y, scale place them.
+const BLUSH = '#f2a7a5';
+const HAIR = '#5b4636';
+function girl({ variant = 'hijab', x = 0, y = 0, scale = 1, scarf = C.pink, top = C.blue }) {
+  const w = (1.5 / scale).toFixed(2);
+  const st = (fill) => `fill="${fill}" stroke="${INK}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`;
+  const head =
+    variant === 'hijab'
+      ? `<path d="M9 15c0-5 3-8.5 7-8.5s7 3.5 7 8.5c0 3-1.2 5.3-3 6.5h-8c-1.8-1.2-3-3.5-3-6.5z" ${st(scarf)}/>
+         <ellipse cx="16" cy="14.8" rx="4.2" ry="4.6" ${st(C.peach)}/>`
+      : `<circle cx="16" cy="6.2" r="2.6" ${st(HAIR)}/>
+         <path d="M10 15.5c0-5.2 2.7-8.6 6-8.6s6 3.4 6 8.6v4.5H10z" ${st(HAIR)}/>
+         <ellipse cx="16" cy="14.8" rx="4.2" ry="4.6" ${st(C.peach)}/>
+         <path d="M11.9 13.2c.4-2.9 2-4.3 4.1-4.3s3.7 1.4 4.1 4.3c-2.4-1.1-5.8-1.1-8.2 0z" fill="${HAIR}"/>`;
+  return `<g transform="translate(${x} ${y}) scale(${scale})">
+    <path d="M7 28c0-5.5 4-8.5 9-8.5s9 3 9 8.5z" ${st(top)}/>
+    ${head}
+    <circle cx="14.4" cy="14.5" r=".85" fill="${INK}"/><circle cx="17.6" cy="14.5" r=".85" fill="${INK}"/>
+    <path d="M14.9 16.8c.6.6 1.6.6 2.2 0" fill="none" stroke="${INK}" stroke-width="${(1.2 / scale).toFixed(2)}" stroke-linecap="round"/>
+    <circle cx="13.1" cy="16.5" r=".85" fill="${BLUSH}"/><circle cx="18.9" cy="16.5" r=".85" fill="${BLUSH}"/>
+  </g>`;
+}
+
 export const ICONS = {
   // "Dear Diary" moods
   tulip: svg(`<path d="M16 28V17" ${line}/>
@@ -23,14 +46,18 @@ export const ICONS = {
     <path d="M10 8.5c0 5.3 2.6 8.5 6 8.5s6-3.2 6-8.5l-3 2.2-3-4.2-3 4.2z" ${shape(C.pink)}/>`),
   book: svg(`<path d="M4.5 9c4-1.6 8-1.2 11.5 1.6 3.5-2.8 7.5-3.2 11.5-1.6v15c-4-1.6-8-1.2-11.5 1.6C12.5 22.8 8.5 22.4 4.5 24z" ${shape(C.butter)}/>
     <path d="M16 10.6v15" ${line}/>`),
-  teapot: svg(`<circle cx="16" cy="8.4" r="1.3" ${shape(C.cream)}/>
-    <path d="M12 13.5c0-2.4 1.8-3.8 4-3.8s4 1.4 4 3.8" ${line}/>
-    <path d="M9 14h14v3a7 7 0 0 1-14 0z" ${shape(C.blue)}/>
-    <path d="M9 16c-3 0-4.2-2-4.6-4.2M23 15c3.2 0 3.6 4.6 0 5.6" ${line}/>
-    <path d="M8 27h16" ${line}/>`),
-  cake: svg(`<path d="M5.5 24.5v-6.5L24.5 11v13.5z" ${shape(C.butter)}/>
-    <path d="M5.5 18c3 1.2 4-1 6.2 0s4.1-1 6.3 0 4-1.2 6.5-2.4" ${line}/>
-    <circle cx="22.5" cy="8" r="2.2" ${shape(C.pink)}/>`),
+  teapot: svg(`<circle cx="16" cy="7.2" r="1.4" ${shape(C.cream)}/>
+    <path d="M11.8 11.6c.6-2 2.2-3 4.2-3s3.6 1 4.2 3" ${shape(C.cream)}/>
+    <path d="M9 18.6L4.7 12.6c-.4-.6.2-1.3.8-.9l4.4 3.2z" ${shape(C.blue)}/>
+    <path d="M23.4 13.4c3 0 3.9 1.8 3.9 3.4s-1.3 3.5-4.4 4" ${line}/>
+    <path d="M8 17.5c0-3.6 3.4-6 8-6s8 2.4 8 6-3.4 7-8 7-8-3.4-8-7z" ${shape(C.blue)}/>
+    <path d="M16 20.4s-2.6-1.5-2.6-3.2a1.4 1.4 0 0 1 2.6-.8 1.4 1.4 0 0 1 2.6.8c0 1.7-2.6 3.2-2.6 3.2z" fill="${C.pink}" stroke="${INK}" stroke-width="1.1" stroke-linejoin="round"/>
+    <path d="M10.5 27h11" ${line}/>`),
+  cake: svg(`<path d="M16 5.2c.4-1.4 1.4-2 2.6-2" ${line}/>
+    <path d="M9.5 18h13l-2 9h-9z" ${shape(C.peach)}/>
+    <path d="M13 18.5l.6 8M16 18.5v8M19 18.5l-.6 8" stroke="${INK}" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M8.6 18.2c-1.6 0-2.1-2.3-.5-3.1-.5-2.3 1.3-3.9 3.4-3.3.7-2.4 3-3.3 4.5-2.6 1.5-.7 3.8.2 4.5 2.6 2.1-.6 3.9 1 3.4 3.3 1.6.8 1.1 3.1-.5 3.1z" ${shape(C.pink)}/>
+    <circle cx="16" cy="7.4" r="2.2" ${shape('#ee9ea6')}/>`),
   moon: svg(moon),
 
   // Drinks
@@ -91,14 +118,11 @@ export const ICONS = {
     <path d="M12 23h8l-1 3h-6z" ${shape(C.cream)}/>`),
 
   // Who's coming
-  person: svg(`<path d="M8 27.5c0-5 3.6-8.3 8-8.3s8 3.3 8 8.3z" ${shape(C.blue)}/>
-    <circle cx="16" cy="10.5" r="4.3" ${shape(C.peach)}/>`),
-  besties: svg(`<path d="M4.5 26.5c0-4.2 2.6-6.8 6.3-6.8s6.2 2.6 6.2 6.8z" ${shape(C.pink)}/>
-    <path d="M15 26.5c0-4.2 2.6-6.8 6.3-6.8s6.2 2.6 6.2 6.8z" ${shape(C.butter)}/>
-    <circle cx="10.8" cy="12.3" r="3.5" ${shape(C.peach)}/><circle cx="21.2" cy="12.3" r="3.5" ${shape(C.peach)}/>`),
-  family: svg(`<path d="M4.5 27.5c0-5.2 3.2-8.4 7.3-8.4s7.3 3.2 7.3 8.4z" ${shape(C.blue)}/>
-    <path d="M18.5 27.5c0-3.6 1.9-5.8 4.3-5.8s4.3 2.2 4.3 5.8z" ${shape(C.pink)}/>
-    <circle cx="11.8" cy="10.5" r="3.8" ${shape(C.peach)}/><circle cx="22.8" cy="16.6" r="2.7" ${shape(C.peach)}/>`),
+  person: svg(`${girl({ variant: 'hijab', scarf: C.pink, top: C.blue })}`),
+  besties: svg(`${girl({ variant: 'hijab', x: -1.4, y: 7.8, scale: 0.72, scarf: C.pink, top: C.butter })}
+    ${girl({ variant: 'hair', x: 10.4, y: 7.8, scale: 0.72, top: C.blue })}`),
+  family: svg(`${girl({ variant: 'hijab', x: -2.4, y: 5, scale: 0.82, scarf: C.mint, top: C.blue })}
+    ${girl({ variant: 'hair', x: 13.2, y: 12.6, scale: 0.55, top: C.pink })}`),
   rings: svg(`<circle cx="12.5" cy="19" r="6.5" ${line}/><circle cx="19.5" cy="19" r="6.5" ${line}/>
     <path d="M12.5 12.5l-2-2.5 2-2.5 2 2.5z" ${shape(C.butter)}/>`),
   books: svg(`<rect x="5.5" y="21.5" width="21" height="5" rx="1.2" ${shape(C.blue)}/>
