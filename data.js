@@ -1,7 +1,9 @@
 // All the cafés on the site. Add a new one by copying an entry below.
 // Leave a field empty ('' or []) and it's hidden on the site.
 //
-//   area         groups cafés into the Cafés page's filter buttons
+//   area         groups cafés into the Cafés page's filter buttons (a list for several)
+//   address      street address for the Google Maps button (optional)
+//   locations    for cafés with several spots: [{ town, address? }, ...]
 //   pick         true = shown in "Saffron Picks" on the homepage
 //   tags         quiz answers that are true of the café, using the exact answer
 //                text from QUIZ below, e.g. 'Matcha', 'Cozy and quiet', 'Besties'.
@@ -42,7 +44,7 @@ export const PLACES = [
     type: 'Coffee & Tea House',
     description: 'Rooh afza matcha, dirty chai, and late weekend nights.',
     pick: true,
-    tags: ['Matcha', 'Cozy and quiet', 'Open late (some nights)'],
+    tags: ['Iced latte', 'Matcha', 'Cozy and quiet', 'Open late (some nights)'],
     moods: ['tea', 'late'],
     price: '$$',
     halal: 'confirmed',
@@ -58,7 +60,7 @@ export const PLACES = [
     area: 'New Brunswick',
     type: 'Coffee House',
     description: 'Adeni chai, comfy chairs, and a very serious pistachio milk cake.',
-    tags: ['Turkish or Yemeni coffee', 'Chai or Adeni tea', 'Middle Eastern-inspired', 'Open late (some nights)'],
+    tags: ['Iced latte', 'Turkish or Yemeni coffee', 'Chai or Adeni tea', 'Middle Eastern-inspired', 'Open late (some nights)'],
     moods: ['romanticize', 'sweet'],
     price: '$$',
     halal: 'confirmed',
@@ -74,7 +76,7 @@ export const PLACES = [
     area: 'New Brunswick',
     type: 'Café',
     description: 'Chai, hot parathas, and bun kababs like Karachi street food.',
-    tags: ['Chai or Adeni tea'],
+    tags: ['Iced latte', 'Chai or Adeni tea'],
     moods: [],
     price: '$',
     halal: 'confirmed',
@@ -89,7 +91,7 @@ export const PLACES = [
     area: 'New Brunswick',
     type: 'Café',
     description: 'Calm and cozy, with a honey rosebud latte.',
-    tags: ['Cozy and quiet'],
+    tags: ['Iced latte', 'Cozy and quiet'],
     moods: ['exam'],
     price: '$',
     halal: 'not-fully',
@@ -108,7 +110,7 @@ export const PLACES = [
     type: 'Brunch Café',
     description: 'Stuffed French toast and Afghan omelets. Bring the girls.',
     pick: true,
-    tags: ['Chai or Adeni tea', 'Besties', 'Prayer space nearby', 'Open late (some nights)'],
+    tags: ['Iced latte', 'Chai or Adeni tea', 'Besties', 'Prayer space nearby', 'Open late (some nights)'],
     moods: ['tea', 'late'],
     price: '$$',
     halal: 'confirmed',
@@ -125,7 +127,7 @@ export const PLACES = [
     type: 'Café',
     description: 'Pink Kashmiri chai with rose petals. Study here once, stay all day.',
     pick: true,
-    tags: ['Chai or Adeni tea', 'Cozy and quiet'],
+    tags: ['Iced latte', 'Chai or Adeni tea', 'Cozy and quiet'],
     moods: ['exam'],
     price: '$',
     halal: 'confirmed',
@@ -140,7 +142,7 @@ export const PLACES = [
     type: 'Tea & Coffee Lounge',
     description: "Pure elegance: the scent of oud, stunning latte art, and a room so beautiful you won't want to leave.",
     pick: true,
-    tags: ['Chai or Adeni tea', 'Fancy', 'Middle Eastern-inspired', 'Besties', 'Open late (some nights)'],
+    tags: ['Iced latte', 'Chai or Adeni tea', 'Fancy', 'Middle Eastern-inspired', 'Besties', 'Open late (some nights)'],
     moods: ['romanticize', 'tea'],
     price: '$',
     halal: 'ask',
@@ -155,7 +157,7 @@ export const PLACES = [
     type: 'Coffee & Teahouse',
     description: 'Mango matcha and cardamom buns. Come early, the buns sell out.',
     pick: true,
-    tags: ['Matcha', 'Open late (some nights)'],
+    tags: ['Iced latte', 'Matcha', 'Open late (some nights)'],
     moods: ['sweet', 'late'],
     price: '$',
     halal: 'ask',
@@ -168,8 +170,9 @@ export const PLACES = [
     town: 'Somerset',
     area: 'South Brunswick & Franklin',
     type: 'Café',
-    description: '',
-    tags: ['No alcohol served'],
+    description: 'Pink everything, flowers everywhere, and photo walls. Main character energy.',
+    price: '$$',
+    tags: ['Iced latte', 'Pink and girly', 'No alcohol served'],
     moods: [],
     halal: 'confirmed',
   },
@@ -186,7 +189,7 @@ export const PLACES = [
     type: 'Themed Café',
     description: 'Race car decor, house-made knafeh, piña colada matcha.',
     pick: true,
-    tags: ['Matcha', 'Fruity refresher'],
+    tags: ['Iced latte', 'Matcha', 'Fruity refresher'],
     moods: ['sweet'],
     price: '$',
     halal: 'ask',
@@ -201,7 +204,7 @@ export const PLACES = [
     area: 'Kingston',
     type: 'Café & Bookstore',
     description: 'Halva lattes downstairs, with a little bookstore and a prayer area upstairs.',
-    tags: ['Calm and minimal', 'Modern and neutral', 'Prayer space nearby', 'Parking', 'No alcohol served'],
+    tags: ['Iced latte', 'Calm and minimal', 'Modern and neutral', 'Prayer space nearby', 'Parking', 'No alcohol served'],
     moods: ['romanticize', 'exam'],
     price: '$',
     halal: 'no-meat',
@@ -218,7 +221,7 @@ export const PLACES = [
     area: 'Edison',
     type: 'Coffee & Desserts',
     description: 'Butterscotch lattes and donuts worth the drive.',
-    tags: ['No alcohol served'],
+    tags: ['Iced latte', 'No alcohol served'],
     moods: [],
     price: '$',
     halal: 'confirmed',
@@ -240,35 +243,53 @@ export const PLACES = [
     note: 'Only a few things on the menu are halal, so ask before you order.',
   },
 
-  // ----- Metuchen -----
+  // ----- Green Brook -----
   {
     id: 'faraani',
     instagram: 'https://www.instagram.com/faraanicafe/',
     logo: 'faraani-logo.png',
     name: 'Faraani Cafe',
-    town: 'Metuchen',
-    area: 'Metuchen',
+    town: 'Green Brook',
+    address: '269a US-22, Green Brook, NJ',
+    area: 'Green Brook',
     type: 'Café',
-    description: '',
-    tags: ['No alcohol served'],
+    description: "Crepes, matcha, and a gorgeous room. Everything's made from scratch.",
+    price: '$$',
+    tags: ['Iced latte', 'No alcohol served'],
     moods: [],
     halal: 'confirmed',
   },
 
-  // ----- West Windsor -----
+  // ----- Edison & West Windsor -----
   {
     id: 'mango-mango',
     name: 'Mango Mango',
     town: 'West Windsor',
-    area: 'West Windsor',
+    locations: [{ town: 'Edison' }, { town: 'West Windsor' }],
+    area: ['Edison', 'West Windsor'],
     type: 'Dessert House',
     logo: 'mango-mango-logo.png',
     logoFit: 'contain',
-    description: '',
+    description: 'Mango crepe cake, sago, and fluffy mango clouds.',
     tags: [],
-    moods: [],
+    moods: ['sweet'],
     halal: 'not-fully',
     note: 'Lots of halal options, but not everything is halal, so ask before you order.',
+  },
+
+  // ----- Metuchen -----
+  {
+    id: 'motw',
+    name: 'MOTW Coffee and Pastries',
+    town: 'Metuchen',
+    address: '349 Lake Ave Unit 105, Metuchen, NJ',
+    area: 'Metuchen',
+    type: 'Coffee & Pastries',
+    description: 'Fruit mousses almost too pretty to eat, plus honeycomb bread.',
+    price: '$',
+    tags: ['Iced latte', 'Open late (some nights)'],
+    moods: ['sweet'],
+    halal: 'ask',
   },
 ];
 

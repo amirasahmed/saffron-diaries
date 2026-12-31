@@ -67,7 +67,7 @@ function placeCard(p, matched = [], missing = []) {
         ${p.peek?.length ? '<span class="badge photos-badge">See photos</span>' : ''}
       </div>
       <h3>${p.name}</h3>
-      <p class="muted">${[p.town, p.price].filter(Boolean).join(' · ')}</p>
+      <p class="muted">${[townLabel(p), p.price].filter(Boolean).join(' · ')}</p>
       ${p.description ? `<p>${p.description}</p>` : ''}
       ${p.note ? `<p class="note">${p.note}</p>` : ''}
       ${matched.length ? `<div class="chips">${matched.map((m) => `<span class="chip">✓ ${m}</span>`).join('')}</div>` : ''}
@@ -75,6 +75,13 @@ function placeCard(p, matched = [], missing = []) {
       ${p.rating != null ? `<div class="rating">${stars(p.rating)}</div>` : ''}
     </a>`;
 }
+
+// A café can have one town, or several locations (each with an optional street address)
+const locations = (p) => p.locations ?? [{ town: p.town, address: p.address }];
+const townLabel = (p) => locations(p).map((l) => l.town).join(' & ');
+const areasOf = (p) => [p.area].flat();
+const mapsUrl = (p, l) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.address ? `${p.name}, ${l.address}` : `${p.name}, ${l.town}, NJ`)}`;
 
 const shuffle = (list) => [...list].sort(() => Math.random() - 0.5);
 
@@ -131,14 +138,14 @@ form.addEventListener('submit', (e) => {
 // ---------- Cafés ----------
 const cafeRoot = document.getElementById('cafe-root');
 const filterRoot = document.getElementById('cafe-filters');
-const AREAS = ['All', ...new Set(PLACES.map((p) => p.area))];
+const AREAS = ['All', ...new Set(PLACES.flatMap(areasOf))];
 
 function renderCafes(area = 'All') {
   filterRoot.innerHTML = AREAS.map(
     (a) => `<button class="filter ${a === area ? 'active' : ''}" data-area="${a}">${a}</button>`,
   ).join('');
   filterRoot.querySelectorAll('.filter').forEach((b) => b.addEventListener('click', () => renderCafes(b.dataset.area)));
-  const shown = PLACES.filter((p) => area === 'All' || p.area === area).sort((a, b) => (b.pick ?? false) - (a.pick ?? false));
+  const shown = PLACES.filter((p) => area === 'All' || areasOf(p).includes(area)).sort((a, b) => (b.pick ?? false) - (a.pick ?? false));
   cafeRoot.innerHTML = shown.map((p) => placeCard(p)).join('');
 }
 renderCafes();
@@ -152,11 +159,11 @@ function renderCafePage(p) {
   }
   const section = (title, text) => (text ? `<div class="entry"><h3>${title}</h3><p>${text}</p></div>` : '');
   const photos = (p.photos ?? []).slice(0, 3);
-  const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.name}, ${p.town}, NJ`)}`;
+  const locs = locations(p);
   root.innerHTML = `
     <a class="back-link" href="#cafes">← All cafés</a>
     <article class="diary" style="--pastel: ${pastel(p)}">
-      <p class="diary-date">Dear Diary · ${p.town}</p>
+      <p class="diary-date">Dear Diary · ${townLabel(p)}</p>
       <h1>${p.name}</h1>
       ${p.description ? `<p class="diary-lede">${p.description}</p>` : ''}
       ${
@@ -171,13 +178,18 @@ function renderCafePage(p) {
       ${p.note ? `<p class="note">${p.note}</p>` : ''}
       <dl class="facts">
         <div><dt>Halal</dt><dd>${halalBadge(p)}${p.halalChecked ? ` <span class="checked">checked ${p.halalChecked}</span>` : ''}</dd></div>
-        <div><dt>Town</dt><dd>${p.town}</dd></div>
+        <div><dt>${locs.length > 1 ? 'Towns' : 'Town'}</dt><dd>${townLabel(p)}</dd></div>
         ${p.hours ? `<div><dt>Hours</dt><dd>${p.hours}</dd></div>` : ''}
         ${p.rating != null ? `<div><dt>Rating</dt><dd>${stars(p.rating)}</dd></div>` : ''}
       </dl>
       ${p.peek?.length ? peekSection(p) : ''}
       <div class="diary-links">
-        <a class="btn btn-primary" href="${maps}" target="_blank" rel="noopener">Open in Google Maps</a>
+        ${locs
+          .map(
+            (l) =>
+              `<a class="btn btn-primary" href="${mapsUrl(p, l)}" target="_blank" rel="noopener">${locs.length > 1 ? `Maps: ${l.town}` : 'Open in Google Maps'}</a>`,
+          )
+          .join('')}
         ${p.instagram && !p.peek?.length ? `<a class="btn btn-ghost" href="${p.instagram}" target="_blank" rel="noopener">See them on Instagram</a>` : ''}
       </div>
     </article>`;
@@ -355,7 +367,7 @@ function renderResult() {
     <div class="spot-card" style="--pastel: ${pastel(p)}">
       ${arch(p)}
       <h3>${p.name}</h3>
-      <p class="spot-town">${[p.town, p.price].filter(Boolean).join(' · ')}</p>
+      <p class="spot-town">${[townLabel(p), p.price].filter(Boolean).join(' · ')}</p>
       ${p.description ? `<p>${p.description}</p>` : ''}
       ${matched.length ? `<div class="chips">${matched.map((m) => `<span class="chip">✓ ${m}</span>`).join('')}</div>` : ''}
       ${missing.length ? `<div class="chips missing">${missing.map((m) => `<span class="chip">${m}</span>`).join('')}</div>` : ''}
