@@ -153,17 +153,6 @@ export const PLACES = [
     price: null,
   },
   {
-    id: 'edison-automat',
-    name: 'The Edison Automat',
-    town: 'Edison',
-    area: 'Edison',
-    type: 'Coffee & Tea',
-    description: 'Coffee and tea.',
-    tags: [],
-    rating: null,
-    price: null,
-  },
-  {
     id: 'prince-tea-house',
     name: 'Prince Tea House',
     town: 'Edison',
