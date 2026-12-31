@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
@@ -15,30 +15,30 @@
   </head>
   <body>
     <div class="site-header-wrap">
-    <header class="site-header">
-      <a href="#home" class="logo"><img src="/logo.svg" alt="" />Saffron <span>Diaries</span></a>
-      <nav>
-        <a href="#home" data-tab="home">Home</a>
-        <a href="#quiz" data-tab="quiz">Find My Spot</a>
-        <a href="#gallery" data-tab="gallery">Gallery</a>
-      </nav>
-    </header>
+      <header class="site-header">
+        <a href="#home" class="logo"><img src="/logo.svg" alt="" />Saffron <span>Diaries</span></a>
+        <nav>
+          <a href="#home" data-tab="home">Home</a>
+          <a href="#quiz" data-tab="quiz">Find My Spot</a>
+          <a href="#cafes" data-tab="cafes">Cafés</a>
+        </nav>
+      </header>
     </div>
 
     <main>
       <section id="tab-home" class="tab">
         <div class="hero">
           <div>
-          <p class="eyebrow">Central New Jersey · Halal</p>
-          <h1>Cozy cafés &amp; halal eats, found for you.</h1>
-          <p class="lede">
-            Saffron Diaries helps Muslims in Central Jersey find warm, welcoming spots to grab a coffee, share
-            a meal, or just hang out.
-          </p>
-          <div class="hero-actions">
-            <a href="#quiz" class="btn btn-primary">Find my spot</a>
-            <a href="#gallery" class="btn btn-ghost">Browse the gallery</a>
-          </div>
+            <p class="eyebrow">Central New Jersey · Halal</p>
+            <h1>Cozy cafés, found for you.</h1>
+            <p class="lede">
+              Saffron Diaries helps Muslims in Central Jersey find warm, welcoming spots to grab a coffee, share
+              a meal, or just hang out.
+            </p>
+            <div class="hero-actions">
+              <a href="#quiz" class="btn btn-primary">Find my spot</a>
+              <a href="#cafes" class="btn btn-ghost">Browse the cafés</a>
+            </div>
           </div>
           <div class="hero-art" aria-hidden="true">
             <div class="disc"><img src="/logo.svg" alt="" /></div>
@@ -46,19 +46,66 @@
             <span class="dot" style="width: 16px; height: 16px; left: -18px; top: 60px"></span>
           </div>
         </div>
+
+        <section class="home-block">
+          <h2 class="diary-heading">Dear Diary, today I feel…</h2>
+          <div class="moods" id="moods"></div>
+          <div class="grid mood-results" id="mood-results" aria-live="polite"></div>
+        </section>
+
+        <section class="home-block">
+          <h2>Saffron Picks</h2>
+          <p class="lede">The spots I keep going back to.</p>
+          <div class="grid" id="picks"></div>
+        </section>
+
+        <section class="home-block why">
+          <h2>Why I made this</h2>
+          <p>
+            Placeholder: write a few lines here about why you started Saffron Diaries. Maybe it was the
+            search for a cozy café where you could pray, a halal menu you didn't have to double-check, or
+            just wanting a list of the places you love.
+          </p>
+          <p>Placeholder: a second short paragraph about what you hope people get out of it.</p>
+        </section>
+
+        <section class="home-block suggest">
+          <h2>Know a spot?</h2>
+          <p class="lede">Found a cozy café I should try? I'd love to hear about it.</p>
+          <button class="btn btn-primary" id="open-suggest">Know a spot? Tell me</button>
+        </section>
       </section>
 
       <section id="tab-quiz" class="tab">
         <div class="quiz-card" id="quiz-root"></div>
       </section>
 
-      <section id="tab-gallery" class="tab">
-        <h2>Gallery</h2>
-        <p class="lede">Every spot we've visited, with ratings.</p>
-        <div class="filters" id="gallery-filters"></div>
-        <div class="grid" id="gallery-root"></div>
+      <section id="tab-cafes" class="tab">
+        <h2>Cafés</h2>
+        <p class="lede">Cute spots around Central Jersey.</p>
+        <div class="filters" id="cafe-filters"></div>
+        <div class="grid" id="cafe-root"></div>
+      </section>
+
+      <section id="tab-cafe" class="tab">
+        <div id="cafe-page"></div>
       </section>
     </main>
+
+    <dialog id="suggest-dialog">
+      <form id="suggest-form" method="dialog">
+        <h2>Tell me about a spot</h2>
+        <label>Café name <input name="cafe" required /></label>
+        <label>Town <input name="town" /></label>
+        <label>What's good there? <textarea name="why" rows="3"></textarea></label>
+        <label>Your name (optional) <input name="from" /></label>
+        <p class="form-msg" id="suggest-msg" hidden></p>
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-ghost" id="close-suggest">Cancel</button>
+          <button type="submit" class="btn btn-primary">Send</button>
+        </div>
+      </form>
+    </dialog>
 
     <footer>Made with ♥ in Central NJ</footer>
 

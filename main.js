@@ -1,87 +1,208 @@
-import { PLACES, QUIZ } from './data.js';
+import { PLACES, MOODS, QUIZ, SUGGEST_EMAIL } from './data.js';
 
-// ---------- Tabs ----------
-function showTab() {
-  const id = location.hash.slice(1) || 'home';
-  document.querySelectorAll('.tab').forEach((s) => s.classList.toggle('active', s.id === `tab-${id}`));
-  document.querySelectorAll('nav a').forEach((a) => a.classList.toggle('active', a.dataset.tab === id));
+const BASE = import.meta.env.BASE_URL;
+const byId = Object.fromEntries(PLACES.map((p) => [p.id, p]));
+
+// Each café keeps the same pastel everywhere it appears
+const pastel = (p) => `var(--pastel-${(PLACES.indexOf(p) % 5) + 1})`;
+
+// ---------- Pages ----------
+function route() {
+  const hash = location.hash.slice(1) || 'home';
+  if (hash === 'gallery') return location.replace('#cafes');
+  const [page, id] = hash.split('/');
+  if (page === 'cafe') renderCafePage(byId[id]);
+  document.querySelectorAll('.tab').forEach((s) => s.classList.toggle('active', s.id === `tab-${page}`));
+  const navTab = page === 'cafe' ? 'cafes' : page;
+  document.querySelectorAll('nav a').forEach((a) => a.classList.toggle('active', a.dataset.tab === navTab));
   window.scrollTo(0, 0);
 }
-window.addEventListener('hashchange', showTab);
+window.addEventListener('hashchange', route);
 
-// ---------- Place card ----------
+// ---------- Shared pieces ----------
+function drinkArt(p) {
+  const tags = p.tags ?? [];
+  const liquid = tags.includes('Matcha') ? '#a9c08e' : tags.includes('Chai or Adeni tea') ? '#d8a56f' : '#b07a52';
+  return `<svg viewBox="0 0 100 80" class="drink" aria-hidden="true">
+    <ellipse cx="50" cy="66" rx="27" ry="4" fill="#2b2a27" opacity=".12"/>
+    <path d="M44 30 C40 25 48 22 44 16 M56 30 C52 25 60 22 56 16" fill="none" stroke="#2b2a27" stroke-width="1.8" stroke-linecap="round" opacity=".45"/>
+    <path d="M68 42 C77 42 77 55 67 55" fill="none" stroke="#2b2a27" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M32 38 H68 V46 C68 58 60 64 50 64 C40 64 32 58 32 46 Z" fill="#fff" stroke="#2b2a27" stroke-width="2.2" stroke-linejoin="round"/>
+    <ellipse cx="50" cy="38" rx="18" ry="3.6" fill="${liquid}" stroke="#2b2a27" stroke-width="2.2"/>
+  </svg>`;
+}
+
+function arch(p, photo = p.photos?.[0]) {
+  return `<div class="arch">${photo ? `<img src="${BASE}photos/${photo}" alt="${p.name}" loading="lazy" />` : drinkArt(p)}</div>`;
+}
+
+const HALAL = {
+  confirmed: { label: '✓ Halal confirmed', cls: 'halal-yes' },
+  ask: { label: 'Ask the café', cls: 'halal-ask' },
+  'not-fully': { label: 'Not fully halal', cls: 'halal-no' },
+};
+const halalBadge = (p) => {
+  const h = HALAL[p.halal] ?? HALAL.ask;
+  return `<span class="badge ${h.cls}">${h.label}</span>`;
+};
+
 function stars(rating) {
-  if (rating == null) return '<span class="muted">Not rated yet</span>';
   const full = Math.round(rating);
-  return `<span class="stars" aria-label="${rating} out of 5">${'★'.repeat(full)}${'☆'.repeat(5 - full)}</span> <span class="muted">${rating}</span>`;
+  return `<span class="stars" aria-label="${rating} out of 5">${'★'.repeat(full)}${'☆'.repeat(5 - full)}</span> ${rating}`;
 }
 
 function placeCard(p, matched = []) {
   return `
-    <article class="card">
-      ${p.photo ? `<img class="card-photo" src="${import.meta.env.BASE_URL}photos/${p.photo}" alt="${p.name}" loading="lazy" />` : ''}
-      ${p.photoCredit ? `<p class="photo-credit">Photo: ${p.photoCredit}</p>` : ''}
+    <a class="card" href="#cafe/${p.id}" style="--pastel: ${pastel(p)}">
+      ${arch(p)}
       <div class="card-top">
         <span class="badge">${p.type}</span>
-        ${p.halal ? '<span class="badge badge-halal">✓ Halal confirmed</span>' : ''}
+        ${halalBadge(p)}
       </div>
       <h3>${p.name}</h3>
       <p class="muted">${[p.town, p.price].filter(Boolean).join(' · ')}</p>
       ${p.description ? `<p>${p.description}</p>` : ''}
       ${p.note ? `<p class="note">${p.note}</p>` : ''}
       ${matched.length ? `<div class="chips">${matched.map((m) => `<span class="chip">✓ ${m}</span>`).join('')}</div>` : ''}
-      <div class="rating">${stars(p.rating)}</div>
-    </article>`;
+      ${p.rating != null ? `<div class="rating">${stars(p.rating)}</div>` : ''}
+    </a>`;
 }
 
-// ---------- Gallery ----------
-const galleryRoot = document.getElementById('gallery-root');
-const filterRoot = document.getElementById('gallery-filters');
+const shuffle = (list) => [...list].sort(() => Math.random() - 0.5);
+
+// ---------- Home: moods ----------
+const moodsRoot = document.getElementById('moods');
+const moodResults = document.getElementById('mood-results');
+moodsRoot.innerHTML = MOODS.map(
+  (m) => `<button class="mood" data-mood="${m.id}"><span aria-hidden="true">${m.icon}</span> ${m.label}</button>`,
+).join('');
+moodsRoot.querySelectorAll('.mood').forEach((btn) =>
+  btn.addEventListener('click', () => {
+    moodsRoot.querySelectorAll('.mood').forEach((b) => b.classList.toggle('active', b === btn));
+    const matches = shuffle(PLACES.filter((p) => p.moods?.includes(btn.dataset.mood))).slice(0, 3);
+    moodResults.innerHTML = matches.length
+      ? matches.map((p) => placeCard(p)).join('')
+      : '<p class="muted">No spots for this mood yet. Know one? Tell me below!</p>';
+  }),
+);
+
+// ---------- Home: picks ----------
+document.getElementById('picks').innerHTML = PLACES.filter((p) => p.pick)
+  .map((p) => placeCard(p))
+  .join('');
+
+// ---------- Home: suggestion form ----------
+const dialog = document.getElementById('suggest-dialog');
+const form = document.getElementById('suggest-form');
+const formMsg = document.getElementById('suggest-msg');
+document.getElementById('open-suggest').addEventListener('click', () => {
+  form.reset();
+  formMsg.hidden = true;
+  dialog.showModal();
+});
+document.getElementById('close-suggest').addEventListener('click', () => dialog.close());
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!SUGGEST_EMAIL) {
+    formMsg.textContent = "Suggestions aren't open yet. Check back soon!";
+    formMsg.hidden = false;
+    return;
+  }
+  const f = new FormData(form);
+  const body = `Café: ${f.get('cafe')}\nTown: ${f.get('town')}\nWhat's good: ${f.get('why')}\nFrom: ${f.get('from')}`;
+  location.href = `mailto:${SUGGEST_EMAIL}?subject=${encodeURIComponent('Saffron Diaries suggestion')}&body=${encodeURIComponent(body)}`;
+  dialog.close();
+});
+
+// ---------- Cafés ----------
+const cafeRoot = document.getElementById('cafe-root');
+const filterRoot = document.getElementById('cafe-filters');
 const AREAS = ['All', ...new Set(PLACES.map((p) => p.area))];
 
-function renderGallery(area = 'All') {
+function renderCafes(area = 'All') {
   filterRoot.innerHTML = AREAS.map(
     (a) => `<button class="filter ${a === area ? 'active' : ''}" data-area="${a}">${a}</button>`,
   ).join('');
-  filterRoot.querySelectorAll('.filter').forEach((b) => b.addEventListener('click', () => renderGallery(b.dataset.area)));
-  const shown = PLACES.filter((p) => area === 'All' || p.area === area).sort(
-    (a, b) => (b.featured ?? false) - (a.featured ?? false),
-  );
-  galleryRoot.innerHTML = shown.map((p) => placeCard(p)).join('');
+  filterRoot.querySelectorAll('.filter').forEach((b) => b.addEventListener('click', () => renderCafes(b.dataset.area)));
+  const shown = PLACES.filter((p) => area === 'All' || p.area === area).sort((a, b) => (b.pick ?? false) - (a.pick ?? false));
+  cafeRoot.innerHTML = shown.map((p) => placeCard(p)).join('');
 }
-renderGallery();
+renderCafes();
 
-// ---------- Quiz ----------
+// ---------- Café diary page ----------
+function renderCafePage(p) {
+  const root = document.getElementById('cafe-page');
+  if (!p) {
+    root.innerHTML = '<p>That café isn\'t here. <a href="#cafes">See all cafés</a></p>';
+    return;
+  }
+  const section = (title, text) => (text ? `<div class="entry"><h3>${title}</h3><p>${text}</p></div>` : '');
+  const photos = (p.photos ?? []).slice(0, 3);
+  const h = HALAL[p.halal] ?? HALAL.ask;
+  const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.name}, ${p.town}, NJ`)}`;
+  root.innerHTML = `
+    <a class="back-link" href="#cafes">← All cafés</a>
+    <article class="diary" style="--pastel: ${pastel(p)}">
+      <p class="diary-date">Dear Diary · ${p.town}</p>
+      <h1>${p.name}</h1>
+      ${p.description ? `<p class="diary-lede">${p.description}</p>` : ''}
+      ${
+        photos.length
+          ? `<div class="diary-photos">${photos.map((ph) => arch(p, ph)).join('')}</div>`
+          : `<div class="diary-photos single">${arch(p)}</div>`
+      }
+      ${section('What I ordered', p.ordered)}
+      ${section("What I'd skip", p.skip)}
+      ${section('Best seat', p.bestSeat)}
+      ${section('Bring your…', p.bringYour)}
+      ${p.note ? `<p class="note">${p.note}</p>` : ''}
+      <dl class="facts">
+        <div><dt>Halal</dt><dd><span class="badge ${h.cls}">${h.label}</span>${p.halalChecked ? ` <span class="checked">checked ${p.halalChecked}</span>` : ''}</dd></div>
+        <div><dt>Town</dt><dd>${p.town}</dd></div>
+        ${p.hours ? `<div><dt>Hours</dt><dd>${p.hours}</dd></div>` : ''}
+        ${p.rating != null ? `<div><dt>Rating</dt><dd>${stars(p.rating)}</dd></div>` : ''}
+      </dl>
+      <a class="btn btn-primary" href="${maps}" target="_blank" rel="noopener">Open in Google Maps</a>
+    </article>`;
+}
+
+// ---------- Find My Spot ----------
 const quizRoot = document.getElementById('quiz-root');
-const QUESTIONS = QUIZ.flatMap((s) => s.questions.map((q) => ({ ...q, section: s.section })));
 let step = 0;
 let answers = []; // one per question: a string, or an array for multi questions
 
 function next() {
   step++;
-  step < QUESTIONS.length ? renderQuestion() : renderResults();
+  step < QUIZ.length ? renderQuestion() : renderResult();
 }
 
 function renderQuestion() {
-  const q = QUESTIONS[step];
+  const q = QUIZ[step];
   const chosen = answers[step] ?? (q.multi ? [] : null);
   const isChosen = (o) => (q.multi ? chosen.includes(o) : chosen === o);
+  let tint = 0;
   quizRoot.innerHTML = `
-    <div class="progress"><div style="width:${(step / QUESTIONS.length) * 100}%"></div></div>
-    <p class="eyebrow">${q.section} · ${step + 1} of ${QUESTIONS.length}</p>
+    <div class="progress"><div style="width:${((step + 1) / (QUIZ.length + 1)) * 100}%"></div></div>
+    <p class="eyebrow">Question ${step + 1} of ${QUIZ.length}</p>
     <h2>${q.question}</h2>
     ${q.multi ? '<p class="muted">Pick as many as you like.</p>' : ''}
     <div class="options ${q.multi ? 'options-multi' : ''}">
-      ${q.options.map((o, i) => `<button class="option ${isChosen(o) ? 'selected' : ''}" data-i="${i}">${o}</button>`).join('')}
+      ${q.options
+        .map((o, i) => {
+          const color = o.green ? 'var(--pastel-5)' : `var(--pastel-${(tint++ % 4) + 1})`;
+          return `<button class="option ${isChosen(o.label) ? 'selected' : ''}" data-i="${i}" style="--pastel: ${color}">
+            <span class="opt-icon" aria-hidden="true">${o.icon}</span>${o.label}</button>`;
+        })
+        .join('')}
     </div>
     <div class="quiz-nav">
-      ${step > 0 ? '<button class="btn btn-ghost" id="back">Back</button>' : '<span></span>'}
-      ${q.multi ? '<button class="btn btn-primary" id="done">See my matches</button>' : ''}
+      <button class="btn btn-ghost" id="back">← Back</button>
+      ${q.multi ? '<button class="btn btn-primary" id="done">Find my spot</button>' : ''}
     </div>`;
 
   quizRoot.querySelectorAll('.option').forEach((btn) =>
     btn.addEventListener('click', () => {
-      const o = q.options[btn.dataset.i];
+      const o = q.options[btn.dataset.i].label;
       if (q.multi) {
         answers[step] = chosen.includes(o) ? chosen.filter((x) => x !== o) : [...chosen, o];
         renderQuestion();
@@ -91,7 +212,8 @@ function renderQuestion() {
       }
     }),
   );
-  quizRoot.querySelector('#back')?.addEventListener('click', () => {
+  quizRoot.querySelector('#back').addEventListener('click', () => {
+    if (step === 0) return (location.hash = 'home');
     step--;
     renderQuestion();
   });
@@ -104,11 +226,9 @@ function renderQuestion() {
 function scorePlace(p) {
   let score = 0;
   const matched = [];
-  QUESTIONS.forEach((q, i) => {
-    const picks = [answers[i] ?? []].flat();
-    for (const pick of picks) {
-      const hit = q.budget ? p.price === pick : p.tags.includes(pick);
-      if (hit) {
+  QUIZ.forEach((q, i) => {
+    for (const pick of [answers[i] ?? []].flat()) {
+      if (q.budget ? p.price === pick : p.tags?.includes(pick)) {
         score += q.multi ? 2 : 1;
         matched.push(pick);
       }
@@ -117,15 +237,26 @@ function scorePlace(p) {
   return { p, score, matched };
 }
 
-function renderResults() {
-  const ranked = PLACES.map(scorePlace)
-    .sort((a, b) => b.score - a.score || (b.p.rating ?? 0) - (a.p.rating ?? 0))
-    .slice(0, 3);
+function renderResult() {
+  const scored = PLACES.map(scorePlace);
+  const best = Math.max(...scored.map((s) => s.score));
+  const { p, matched } = shuffle(scored.filter((s) => s.score === best))[0];
   quizRoot.innerHTML = `
-    <p class="eyebrow">Your matches</p>
-    <h2>We think you'll love…</h2>
-    <div class="results">${ranked.map(({ p, matched }) => placeCard(p, matched)).join('')}</div>
-    <button class="btn btn-ghost" id="restart">Start over</button>`;
+    <div class="progress"><div style="width:100%"></div></div>
+    <p class="eyebrow">All done!</p>
+    <h2>Your spot is…</h2>
+    <div class="spot-card" style="--pastel: ${pastel(p)}">
+      ${arch(p)}
+      <h3>${p.name}</h3>
+      <p class="spot-town">${p.town}</p>
+      ${p.description ? `<p>${p.description}</p>` : ''}
+      ${matched.length ? `<div class="chips">${matched.map((m) => `<span class="chip">✓ ${m}</span>`).join('')}</div>` : ''}
+      <div class="spot-brand"><img src="${BASE}logo.svg" alt="" />Saffron Diaries</div>
+    </div>
+    <div class="quiz-nav">
+      <button class="btn btn-ghost" id="restart">Start over</button>
+      <a class="btn btn-primary" href="#cafe/${p.id}">See the café</a>
+    </div>`;
   document.getElementById('restart').addEventListener('click', startQuiz);
 }
 
@@ -136,4 +267,4 @@ function startQuiz() {
 }
 
 startQuiz();
-showTab();
+route();

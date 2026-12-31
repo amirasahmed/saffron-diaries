@@ -1,19 +1,20 @@
-// All the places on the site. Add a new spot by copying an entry below.
+// All the cafés on the site. Add a new one by copying an entry below.
+// Leave a field empty ('' or []) and it's hidden on the site.
 //
-// `tags` is how the quiz matches people to places: put in the exact answer
-// text from QUIZ below for everything that's true of the place, e.g.
-//   tags: ['Turkish or Yemeni coffee', 'Kunafa', 'Cozy and quiet', 'Warm and dim', 'Open late']
-// Budget comes from `price` automatically, so don't add '$' / '$$' as a tag.
-//
-// Other fields:
-//   area      groups places into the Gallery's filter buttons
-//   featured  true = shown first in the Gallery
-//   halal     true = you've confirmed it's halal (shows a green badge)
-//   rating    1–5, e.g. 4.5. Leave null until you've rated it.
-//   price     '$', '$$' or '$$$'. Leave null if you're not sure yet.
-//   note      a heads-up shown on the card, e.g. "call ahead"
-//   photo     a file in public/photos/, e.g. 'khyber.jpg' (shown at the top of the card)
-//   photoCredit  who took the photo, e.g. 'Khyber Coffee & Tea House' (optional)
+//   area         groups cafés into the Cafés page's filter buttons
+//   pick         true = shown in "Saffron Picks" on the homepage
+//   tags         quiz answers that are true of the café, using the exact answer
+//                text from QUIZ below, e.g. 'Matcha', 'Cozy and quiet', 'Besties'.
+//                Budget comes from `price`, so don't add '$' as a tag.
+//   moods        which "Dear Diary, today I feel..." buttons it shows up under:
+//                'romanticize', 'exam', 'tea', 'sweet', 'late'
+//   halal        'confirmed', 'ask' (ask the café) or 'not-fully'
+//   halalChecked when you checked, e.g. 'Dec 2026'
+//   rating       1–5, e.g. 4.5 (hidden until set)
+//   price        '$', '$$' or '$$$'
+//   note         a heads-up shown on the card
+//   photos       up to 3 files in public/photos/, e.g. ['khyber-1.jpg', 'khyber-2.jpg']
+//   ordered, skip, bestSeat, bringYour, hours   diary page sections
 export const PLACES = [
   // ----- New Brunswick -----
   {
@@ -22,11 +23,11 @@ export const PLACES = [
     town: 'New Brunswick',
     area: 'New Brunswick',
     type: 'Coffee & Tea House',
-    description: "Rooh afza matcha, dirty chai, and late weekend nights.",
+    description: 'Rooh afza matcha, dirty chai, and late weekend nights.',
+    pick: true,
     tags: ['Matcha', 'Cozy and quiet'],
-    featured: true,
-    rating: null,
-    price: null,
+    moods: ['tea', 'late'], // "late weekend nights"
+    halal: 'ask',
   },
   {
     id: 'haraz',
@@ -34,10 +35,10 @@ export const PLACES = [
     town: 'New Brunswick',
     area: 'New Brunswick',
     type: 'Coffee House',
-    description: "Adeni chai, comfy chairs, and a very serious pistachio milk cake.",
-    tags: ['Turkish or Yemeni coffee'],
-    rating: null,
-    price: null,
+    description: 'Adeni chai, comfy chairs, and a very serious pistachio milk cake.',
+    tags: ['Turkish or Yemeni coffee', 'Chai or Adeni tea'],
+    moods: ['romanticize', 'sweet'], // "beautiful decor", pistachio milk cake
+    halal: 'ask',
   },
   {
     id: 'chai-chenak',
@@ -45,10 +46,10 @@ export const PLACES = [
     town: 'New Brunswick',
     area: 'New Brunswick',
     type: 'Café',
-    description: "Chai, hot parathas, and bun kababs like Karachi street food.",
+    description: 'Chai, hot parathas, and bun kababs like Karachi street food.',
     tags: ['Chai or Adeni tea'],
-    rating: null,
-    price: null,
+    moods: [],
+    halal: 'ask',
   },
   {
     id: 'hidden-grounds',
@@ -56,10 +57,10 @@ export const PLACES = [
     town: 'New Brunswick',
     area: 'New Brunswick',
     type: 'Café',
-    description: "Calm and cozy, with a honey rosebud latte.",
-    tags: ['Chai or Adeni tea'],
-    rating: null,
-    price: null,
+    description: 'Calm and cozy, with a honey rosebud latte.',
+    tags: ['Chai or Adeni tea', 'Cozy and quiet'],
+    moods: ['exam'], // "calm and cozy"
+    halal: 'ask',
   },
 
   // ----- North Brunswick -----
@@ -69,11 +70,11 @@ export const PLACES = [
     town: 'North Brunswick',
     area: 'North Brunswick',
     type: 'Brunch Café',
-    description: "Stuffed French toast and Afghan omelets. Bring the girls.",
-    tags: ['Brunch', 'Chai or Adeni tea', 'Prayer space nearby'],
-    featured: true,
-    rating: null,
-    price: null,
+    description: 'Stuffed French toast and Afghan omelets. Bring the girls.',
+    pick: true,
+    tags: ['Chai or Adeni tea', 'Besties', 'Prayer space nearby', 'Fully halal menu'],
+    moods: ['tea'], // "bring the girls"
+    halal: 'confirmed',
   },
 
   // ----- South Brunswick & Franklin -----
@@ -83,11 +84,11 @@ export const PLACES = [
     town: 'Kendall Park',
     area: 'South Brunswick & Franklin',
     type: 'Café',
-    description: "Pink Kashmiri chai with rose petals. Study here once, stay all day.",
-    tags: ['Chai or Adeni tea', 'Studying', 'Study group'],
-    featured: true,
-    rating: null,
-    price: null,
+    description: 'Pink Kashmiri chai with rose petals. Study here once, stay all day.',
+    pick: true,
+    tags: ['Chai or Adeni tea', 'Study group'],
+    moods: ['exam'], // "study here once, stay all day"
+    halal: 'ask',
   },
   {
     id: 'hejaz',
@@ -96,10 +97,10 @@ export const PLACES = [
     area: 'South Brunswick & Franklin',
     type: 'Tea & Coffee Lounge',
     description: "Pure elegance: the scent of oud, stunning latte art, and a room so beautiful you won't want to leave.",
-    tags: ['Fancy', 'Latte art'],
-    featured: true,
-    rating: null,
-    price: null,
+    pick: true,
+    tags: ['Fancy'],
+    moods: ['romanticize'], // "looks like a movie set"
+    halal: 'ask',
   },
   {
     id: 'safwa',
@@ -107,11 +108,11 @@ export const PLACES = [
     town: 'Somerset',
     area: 'South Brunswick & Franklin',
     type: 'Coffee & Teahouse',
-    description: "Mango matcha and cardamom buns. Come early, the buns sell out.",
-    tags: ['Matcha', 'Something sweet'],
-    featured: true,
-    rating: null,
-    price: null,
+    description: 'Mango matcha and cardamom buns. Come early, the buns sell out.',
+    pick: true,
+    tags: ['Matcha'],
+    moods: ['sweet'], // cardamom buns
+    halal: 'ask',
   },
 
   // ----- East Brunswick -----
@@ -121,11 +122,11 @@ export const PLACES = [
     town: 'East Brunswick',
     area: 'East Brunswick',
     type: 'Themed Café',
-    description: "Race car decor, house-made knafeh, piña colada matcha.",
-    tags: ['Kunafa', 'Matcha', 'Something sweet'],
-    featured: true,
-    rating: null,
-    price: null,
+    description: 'Race car decor, house-made knafeh, piña colada matcha.',
+    pick: true,
+    tags: ['Matcha', 'Fruity refresher'],
+    moods: ['sweet'], // house-made knafeh
+    halal: 'ask',
   },
 
   // ----- Kingston -----
@@ -134,11 +135,11 @@ export const PLACES = [
     name: 'Seekers House',
     town: 'Kingston',
     area: 'Kingston',
-    type: 'Café',
-    description: "Halva lattes downstairs, with a little bookstore and a prayer area upstairs.",
+    type: 'Café & Bookstore',
+    description: 'Halva lattes downstairs, with a little bookstore and a prayer area upstairs.',
     tags: ['Prayer space nearby'],
-    rating: null,
-    price: null,
+    moods: [],
+    halal: 'ask',
   },
 
   // ----- Edison -----
@@ -148,10 +149,10 @@ export const PLACES = [
     town: 'Edison',
     area: 'Edison',
     type: 'Coffee & Desserts',
-    description: "Butterscotch lattes and donuts worth the drive.",
-    tags: ['Something sweet'],
-    rating: null,
-    price: null,
+    description: 'Butterscotch lattes and donuts worth the drive.',
+    tags: [],
+    moods: ['sweet'], // donuts
+    halal: 'ask',
   },
   {
     id: 'prince-tea-house',
@@ -159,94 +160,90 @@ export const PLACES = [
     town: 'Edison',
     area: 'Edison',
     type: 'Tea House',
-    description: "Pots of tea and green tea crepe cake.",
+    description: 'Pots of tea and green tea crepe cake.',
     tags: [],
-    rating: null,
-    price: null,
+    moods: ['sweet'], // green tea crepe cake
+    halal: 'not-fully',
     note: 'Not everything on the menu is halal, so ask before you order.',
   },
 ];
 
-// The quiz, grouped into sections. A question with `multi: true` lets people
-// pick more than one answer; those picks count double when matching.
+// "Dear Diary, today I feel..." buttons on the homepage
+export const MOODS = [
+  { id: 'romanticize', label: 'like romanticizing my life', icon: '🌷' },
+  { id: 'exam', label: 'stressed, I have an exam', icon: '📚' },
+  { id: 'tea', label: 'like I have tea to spill', icon: '🫖' },
+  { id: 'sweet', label: 'like a sweet treat', icon: '🍰' },
+  { id: 'late', label: 'wide awake at 10pm', icon: '🌙' },
+];
+
+// Where "Know a spot? Tell me" suggestions go. Set to your email address, or
+// leave empty to show a "coming soon" message.
+export const SUGGEST_EMAIL = '';
+
+// The Find My Spot quiz. `multi: true` lets people pick more than one answer;
+// `green: true` gives an answer the green (mint) color.
 export const QUIZ = [
   {
-    section: 'Food and drinks',
-    questions: [
-      {
-        question: 'What are you sipping?',
-        options: ['Iced latte', 'Matcha', 'Chai or Adeni tea', 'Turkish or Yemeni coffee', 'Fruity refresher', 'Hot chocolate'],
-      },
-      {
-        question: 'What are you craving?',
-        options: ['Something sweet', 'Brunch', 'A full meal', 'Just a drink'],
-      },
-      {
-        question: 'Pick a dessert',
-        options: ['Kunafa', 'Cheesecake', 'Croissant', 'Tiramisu', 'Ice cream'],
-      },
+    question: 'What are you sipping?',
+    options: [
+      { label: 'Iced latte', icon: '🧊' },
+      { label: 'Matcha', icon: '🍵', green: true },
+      { label: 'Chai or Adeni tea', icon: '🫖' },
+      { label: 'Turkish or Yemeni coffee', icon: '☕' },
+      { label: 'Fruity refresher', icon: '🍓' },
+      { label: 'Hot chocolate', icon: '🍫' },
     ],
   },
   {
-    section: 'Vibe and ambiance',
-    questions: [
-      {
-        question: "What's the mood?",
-        options: ['Cozy and quiet', 'Lively and social', 'Fancy', 'Calm and minimal'],
-      },
-      {
-        question: 'What should it sound like?',
-        options: ['Soft music', 'No music', 'Busy chatter'],
-      },
-      {
-        question: 'Pick your lighting',
-        options: ['Big sunny windows', 'Warm and dim', 'Fairy lights', 'Candlelit'],
-      },
+    question: "What's the mood?",
+    options: [
+      { label: 'Cozy and quiet', icon: '🕯️' },
+      { label: 'Lively and social', icon: '🎉' },
+      { label: 'Fancy', icon: '✨' },
+      { label: 'Calm and minimal', icon: '🤍' },
     ],
   },
   {
-    section: 'Prettiness',
-    questions: [
-      {
-        question: 'Pick your aesthetic',
-        options: ['Pink and girly', 'Plants everywhere', 'Modern and neutral', 'Vintage', 'Middle Eastern-inspired'],
-      },
-      {
-        question: 'How photo-worthy should it be?',
-        options: ['Main character photoshoot', 'One cute pic', "I'm just here for the food"],
-      },
-      {
-        question: 'What catches your eye first?',
-        options: ['Latte art', 'Flower walls', 'Cute cups', 'Comfy seating'],
-      },
+    question: 'Pick your aesthetic',
+    options: [
+      { label: 'Pink and girly', icon: '🎀' },
+      { label: 'Plants everywhere', icon: '🪴' },
+      { label: 'Modern and neutral', icon: '🪞' },
+      { label: 'Vintage', icon: '📻' },
+      { label: 'Middle Eastern-inspired', icon: '🕌' },
     ],
   },
   {
-    section: 'The plan',
-    questions: [
-      {
-        question: "Who's coming?",
-        options: ['Just me', 'Besties', 'Family with kids', 'My spouse', 'Study group'],
-      },
-      {
-        question: 'What are you there for?',
-        options: ['Catching up', 'Studying', 'A celebration', 'A late-night hangout'],
-      },
-      {
-        question: "What's your budget?",
-        options: ['$', '$$', '$$$'],
-        budget: true,
-      },
+    question: "Who's coming?",
+    options: [
+      { label: 'Just me', icon: '🙋‍♀️' },
+      { label: 'Besties', icon: '👯‍♀️' },
+      { label: 'Family with kids', icon: '👨‍👩‍👧' },
+      { label: 'My spouse', icon: '💞' },
+      { label: 'Study group', icon: '📚' },
     ],
   },
   {
-    section: 'Must-haves',
-    questions: [
-      {
-        question: 'What do you need?',
-        multi: true,
-        options: ['Prayer space nearby', 'Fully halal menu', 'No alcohol served', 'Private seating', 'Wi-Fi and outlets', 'Open late', 'Parking'],
-      },
+    question: "What's your budget?",
+    budget: true,
+    options: [
+      { label: '$', icon: '🪙' },
+      { label: '$$', icon: '💵' },
+      { label: '$$$', icon: '💎' },
+    ],
+  },
+  {
+    question: 'What do you need?',
+    multi: true,
+    options: [
+      { label: 'Prayer space nearby', icon: '🤲' },
+      { label: 'Fully halal menu', icon: '✅' },
+      { label: 'No alcohol served', icon: '🚫' },
+      { label: 'Private seating', icon: '🛋️' },
+      { label: 'Wi-Fi and outlets', icon: '🔌' },
+      { label: 'Open late', icon: '🌙' },
+      { label: 'Parking', icon: '🅿️' },
     ],
   },
 ];
