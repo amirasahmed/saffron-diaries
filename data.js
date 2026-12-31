@@ -143,6 +143,8 @@ export const PLACES = [
   // ----- East Brunswick -----
   {
     id: 'habibi-motor',
+    logo: 'habibi-motor-logo.jpg',
+    logoFit: 'contain',
     instagram: 'https://www.instagram.com/habibimotorcafe/',
     name: 'Habibi Motor Cafe',
     town: 'East Brunswick',
