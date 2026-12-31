@@ -126,6 +126,7 @@ export const PLACES = [
   },
   {
     id: 'safwa',
+    logo: 'safwa-logo.jpg',
     instagram: 'https://www.instagram.com/safwa_cafe/',
     name: 'Safwa Coffee & Teahouse',
     town: 'Somerset',
