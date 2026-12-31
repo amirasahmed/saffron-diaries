@@ -153,6 +153,8 @@ export const PLACES = [
   },
   {
     id: 'pink-pistachio',
+    logo: 'pink-pistachio-logo.png',
+    logoFit: 'contain',
     name: 'Pink Pistachio Cafe',
     town: 'Somerset',
     area: 'South Brunswick & Franklin',
@@ -230,6 +232,7 @@ export const PLACES = [
   // ----- Metuchen -----
   {
     id: 'faraani',
+    logo: 'faraani-logo.png',
     name: 'Faraani Cafe',
     town: 'Metuchen',
     area: 'Metuchen',
