@@ -39,6 +39,7 @@ export const PLACES = [
   },
   {
     id: 'haraz',
+    logo: 'haraz-mug.jpg', // their branded mug, from their DoorDash menu
     name: 'Haraz Coffee House',
     town: 'New Brunswick',
     area: 'New Brunswick',
