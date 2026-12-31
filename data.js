@@ -198,6 +198,9 @@ export const PLACES = [
   },
   {
     id: 'prince-tea-house',
+    logo: 'prince-tea-house-logo.png',
+    logoFit: 'contain',
+    logoBg: '#fefbf6',
     name: 'Prince Tea House',
     town: 'Edison',
     area: 'Edison',
