@@ -194,6 +194,7 @@ footer .heart { width: 16px; height: 16px; vertical-align: -3px; margin: 0 2px; 
 .card p { margin: 4px 0; line-height: 1.5; }
 .card-top { display: flex; flex-wrap: wrap; gap: 6px; }
 .badge { font-size: 0.75rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, var(--pastel, var(--linen-deep)) 50%, white); }
+.photos-badge { background: var(--paper); border: 1px dashed var(--apricot-dark); }
 .halal-yes { background: color-mix(in srgb, var(--olive) 20%, var(--paper)); border: 1px solid var(--olive); }
 .halal-nomeat { background: color-mix(in srgb, var(--olive) 8%, var(--paper)); border: 1px dashed var(--olive); }
 .halal-ask { background: var(--paper); border: 1px solid var(--stone); }

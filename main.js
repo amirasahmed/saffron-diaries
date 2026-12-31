@@ -64,6 +64,7 @@ function placeCard(p, matched = [], missing = []) {
       <div class="card-top">
         <span class="badge">${p.type}</span>
         ${halalBadge(p)}
+        ${p.peek?.length ? '<span class="badge photos-badge">See photos</span>' : ''}
       </div>
       <h3>${p.name}</h3>
       <p class="muted">${[p.town, p.price].filter(Boolean).join(' · ')}</p>
