@@ -175,9 +175,10 @@ footer .heart { width: 16px; height: 16px; vertical-align: -3px; margin: 0 2px; 
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 80' preserveAspectRatio='none'%3E%3Cpath d='M0 80V40C0 18 28 9 50 0C72 9 100 18 100 40V80Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
   display: grid; place-items: center; overflow: hidden;
 }
-.arch img { width: 100%; height: 100%; object-fit: cover; }
+.arch { position: relative; }
+.arch img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .arch.fit-contain, .diary-photos .arch.fit-contain { background: #fff; }
-.arch.fit-contain img { object-fit: contain; padding: 18% 9% 5%; }
+.arch.fit-contain img { object-fit: contain; padding: 15% 11% 9%; }
 .arch .drink { width: 58%; height: auto; margin-top: 10%; }
 
 /* Café cards */

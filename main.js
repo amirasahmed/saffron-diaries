@@ -36,8 +36,9 @@ function drinkArt(p) {
 }
 
 function arch(p, photo = p.photos?.[0] ?? p.logo) {
-  const fit = photo === p.logo && p.logoFit === 'contain' ? ' fit-contain' : '';
-  return `<div class="arch${fit}">${photo ? `<img src="${BASE}photos/${photo}" alt="${p.name}" loading="lazy" />` : drinkArt(p)}</div>`;
+  const contain = photo === p.logo && p.logoFit === 'contain';
+  const bg = contain && p.logoBg ? ` style="background: ${p.logoBg}"` : '';
+  return `<div class="arch${contain ? ' fit-contain' : ''}"${bg}>${photo ? `<img src="${BASE}photos/${photo}" alt="${p.name}" loading="lazy" />` : drinkArt(p)}</div>`;
 }
 
 const HALAL = {

@@ -17,6 +17,7 @@
 //   note         a heads-up shown on the card
 //   logo         the café's logo in public/photos/, shown in the arch until there are photos
 //   logoFit      'contain' to show the whole logo with padding (for logos with no empty space)
+//   logoBg       background color behind a 'contain' logo, to match the logo's own (default white)
 //   photos       up to 3 files in public/photos/, e.g. ['khyber-1.jpg', 'khyber-2.jpg']
 //   instagram    the café's Instagram profile (a button on its page)
 //   ordered, skip, bestSeat, bringYour, hours   diary page sections
@@ -52,6 +53,9 @@ export const PLACES = [
   },
   {
     id: 'chai-chenak',
+    logo: 'chai-chenak-logo.png',
+    logoFit: 'contain',
+    logoBg: '#c69c6d',
     name: 'Chai Chenak Cafe',
     town: 'New Brunswick',
     area: 'New Brunswick',
@@ -144,7 +148,7 @@ export const PLACES = [
   // ----- East Brunswick -----
   {
     id: 'habibi-motor',
-    logo: 'habibi-motor-logo.jpg',
+    logo: 'habibi-motor-logo.png',
     logoFit: 'contain',
     instagram: 'https://www.instagram.com/habibimotorcafe/',
     name: 'Habibi Motor Cafe',
