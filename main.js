@@ -13,6 +13,7 @@ function route() {
   if (hash === 'gallery') return location.replace('#cafes');
   const [page, id] = hash.split('/');
   if (page === 'cafe') renderCafePage(byId[id]);
+  if (page === 'history') renderHistory();
   document.querySelectorAll('.tab').forEach((s) => s.classList.toggle('active', s.id === `tab-${page}`));
   const navTab = page === 'cafe' ? 'cafes' : page;
   document.querySelectorAll('nav a').forEach((a) => a.classList.toggle('active', a.dataset.tab === navTab));
@@ -183,6 +184,7 @@ let answers = []; // one per question: a string, or an array for multi questions
 function next() {
   step++;
   step < QUIZ.length ? renderQuestion() : renderResult();
+  window.scrollTo(0, 0);
 }
 
 function renderQuestion() {
@@ -264,6 +266,12 @@ function renderResult() {
   );
   const [{ p, matched, missing }, ...rest] = ranked;
   const others = rest.slice(0, 2);
+  saveHistory({
+    date: new Date().toISOString(),
+    spot: p.id,
+    others: others.map((o) => o.p.id),
+    answers: QUIZ.map((q, i) => ({ question: q.question, answer: [answers[i] ?? []].flat() })),
+  });
   quizRoot.innerHTML = `
     <div class="progress"><div style="width:100%"></div></div>
     <p class="eyebrow">All done!</p>
@@ -289,6 +297,63 @@ function renderResult() {
     <h3 class="also-title">You might also like…</h3>
     <div class="results">${others.map((o) => placeCard(o.p, o.matched, o.missing)).join('')}</div>`;
   document.getElementById('restart').addEventListener('click', startQuiz);
+}
+
+// ---------- History (kept in this browser only) ----------
+const HISTORY_KEY = 'saffron-diaries-history';
+
+function loadHistory() {
+  try {
+    return JSON.parse(localStorage.getItem(HISTORY_KEY)) ?? [];
+  } catch {
+    return [];
+  }
+}
+
+function saveHistory(entry) {
+  try {
+    localStorage.setItem(HISTORY_KEY, JSON.stringify([entry, ...loadHistory()].slice(0, 20)));
+  } catch {
+    // Private browsing or storage turned off: just skip saving
+  }
+}
+
+function renderHistory() {
+  const root = document.getElementById('history-root');
+  const history = loadHistory().filter((h) => byId[h.spot]);
+  if (!history.length) {
+    root.innerHTML = `<div class="history-empty">
+      <p>No quiz results yet. Take the quiz and your answers and spots will show up here.</p>
+      <a class="btn btn-primary" href="#quiz">Find my spot</a></div>`;
+    return;
+  }
+  const when = (iso) =>
+    new Date(iso).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  root.innerHTML = `
+    ${history
+      .map((h, i) => {
+        const spot = byId[h.spot];
+        const others = h.others.map((id) => byId[id]).filter(Boolean);
+        return `<article class="history-entry" style="--pastel: ${pastel(spot)}">
+          <p class="history-date">${i === 0 ? 'Last time · ' : ''}${when(h.date)}</p>
+          <h3>Your spot: <a href="#cafe/${spot.id}">${spot.name}</a></h3>
+          ${others.length ? `<p class="history-also">Also: ${others.map((o) => `<a href="#cafe/${o.id}">${o.name}</a>`).join(', ')}</p>` : ''}
+          <div class="history-answers">
+            ${h.answers
+              .filter((a) => a.answer.length)
+              .map((a) => `<div><span class="history-q">${a.question}</span> ${a.answer.join(', ')}</div>`)
+              .join('')}
+          </div>
+        </article>`;
+      })
+      .join('')}
+    <button class="btn btn-ghost" id="clear-history">Clear history</button>`;
+  document.getElementById('clear-history').addEventListener('click', () => {
+    try {
+      localStorage.removeItem(HISTORY_KEY);
+    } catch {}
+    renderHistory();
+  });
 }
 
 function startQuiz() {

@@ -200,6 +200,22 @@ footer .heart { width: 16px; height: 16px; vertical-align: -3px; margin: 0 2px; 
 .rating { margin-top: auto; padding-top: 12px; }
 .stars { color: var(--saffron); letter-spacing: 2px; }
 
+/* History */
+#history-root { display: grid; gap: 16px; max-width: 720px; }
+#history-root > .btn { justify-self: start; }
+.history-entry {
+  background: var(--pastel); border: 1.5px solid color-mix(in srgb, var(--pastel) 70%, var(--charcoal) 8%);
+  border-radius: 20px; padding: 20px 22px;
+}
+.history-date { font-family: 'Fraunces', Georgia, serif; font-style: italic; margin: 0 0 4px; }
+.history-entry h3 { font-size: 1.3rem; margin: 0 0 4px; }
+.history-entry a { text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.history-also { margin: 0 0 10px; }
+.history-answers { display: grid; gap: 4px; font-size: 0.92rem; background: color-mix(in srgb, var(--pastel) 40%, white); border-radius: 12px; padding: 10px 14px; }
+.history-q { font-weight: 600; margin-right: 4px; }
+.history-empty { background: var(--paper); border: 1.5px solid var(--border); border-radius: 20px; padding: 28px; max-width: 560px; }
+.history-empty p { margin: 0 0 16px; line-height: 1.6; }
+
 /* Café diary page */
 .back-link { display: inline-block; font-weight: 600; text-decoration: none; margin-bottom: 18px; }
 .back-link:hover { text-decoration: underline; }
@@ -238,7 +254,7 @@ footer { background: var(--linen-deep); text-align: center; padding: 28px 16px; 
 @media (max-width: 560px) {
   .quiz-card { padding: 22px 18px; }
   .site-header { justify-content: center; }
-  nav a { padding: 8px 12px; }
+  nav a { padding: 8px 10px; font-size: 0.95rem; }
   .grid { grid-template-columns: 1fr; }
   .mood { font-size: 0.95rem; }
   .spot-card .arch { width: 80%; }
