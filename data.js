@@ -92,6 +92,7 @@ export const PLACES = [
   // ----- South Brunswick & Franklin -----
   {
     id: 'manzil',
+    logo: 'manzil-logo.png',
     instagram: 'https://www.instagram.com/manzil.cafe/',
     name: 'Manzil Cafe',
     town: 'Kendall Park',
