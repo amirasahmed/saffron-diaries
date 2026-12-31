@@ -242,6 +242,21 @@ export const PLACES = [
     moods: [],
     halal: 'confirmed',
   },
+
+  // ----- West Windsor -----
+  {
+    id: 'mango-mango',
+    name: 'Mango Mango',
+    town: 'West Windsor',
+    area: 'West Windsor',
+    type: 'Dessert House',
+    logo: 'mango-mango-logo.png',
+    logoFit: 'contain',
+    description: '',
+    tags: [],
+    moods: [],
+    halal: 'ask',
+  },
 ];
 
 // "Dear Diary, today I feel..." buttons on the homepage. `note` shows above the matches.
