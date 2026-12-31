@@ -68,6 +68,8 @@ export const PLACES = [
   },
   {
     id: 'hidden-grounds',
+    logo: 'hidden-grounds-logo.png',
+    logoFit: 'contain',
     name: 'Hidden Grounds',
     town: 'New Brunswick',
     area: 'New Brunswick',
