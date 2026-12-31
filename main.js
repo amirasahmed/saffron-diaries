@@ -174,13 +174,33 @@ function renderCafePage(p) {
         ${p.hours ? `<div><dt>Hours</dt><dd>${p.hours}</dd></div>` : ''}
         ${p.rating != null ? `<div><dt>Rating</dt><dd>${stars(p.rating)}</dd></div>` : ''}
       </dl>
+      ${p.peek?.length ? peekSection(p) : ''}
       <div class="diary-links">
         <a class="btn btn-primary" href="${maps}" target="_blank" rel="noopener">Open in Google Maps</a>
-        ${p.instagram ? `<a class="btn btn-ghost" href="${p.instagram}" target="_blank" rel="noopener">See them on Instagram</a>` : ''}
+        ${p.instagram && !p.peek?.length ? `<a class="btn btn-ghost" href="${p.instagram}" target="_blank" rel="noopener">See them on Instagram</a>` : ''}
       </div>
     </article>`;
 }
 
+
+// "A peek inside": an Instagram-style box with the photos chosen for this café
+function peekSection(p) {
+  const handle = p.instagram?.match(/instagram\.com\/([^/?#]+)/)?.[1];
+  const avatar = p.logo ? `<img src="${BASE}photos/${p.logo}" alt="" />` : drinkArt(p);
+  return `<section class="peek">
+    <h3>A peek inside</h3>
+    <div class="peek-card">
+      <div class="peek-head">
+        <span class="peek-avatar">${avatar}</span>
+        <span class="peek-names"><b>${handle ?? p.name}</b>${handle ? `<span>${p.name}</span>` : ''}</span>
+      </div>
+      <div class="peek-grid">${p.peek
+        .map((ph) => `<a href="${BASE}photos/${ph}" target="_blank" rel="noopener"><img src="${BASE}photos/${ph}" alt="Inside ${p.name}" loading="lazy" /></a>`)
+        .join('')}</div>
+      ${p.instagram ? `<a class="peek-more" href="${p.instagram}" target="_blank" rel="noopener">See more on Instagram</a>` : ''}
+    </div>
+  </section>`;
+}
 
 // ---------- Find My Spot ----------
 const quizRoot = document.getElementById('quiz-root');

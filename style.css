@@ -241,6 +241,24 @@ footer .heart { width: 16px; height: 16px; vertical-align: -3px; margin: 0 2px; 
 .entry h3 { font-style: italic; font-weight: 500; font-size: 1.15rem; margin: 0 0 4px; }
 .entry p { margin: 0; line-height: 1.6; }
 .diary .note { margin-bottom: 20px; }
+.peek { margin: 4px 0 28px; }
+.peek h3 { font-style: italic; font-weight: 500; font-size: 1.3rem; margin: 0 0 12px; }
+.peek-card { max-width: 540px; background: #fff; border: 1px solid #dbdbdb; border-radius: 12px; overflow: hidden; }
+.peek-head { display: flex; align-items: center; gap: 14px; padding: 16px 18px; }
+.peek-avatar {
+  width: 64px; height: 64px; border-radius: 50%; padding: 3px; flex-shrink: 0;
+  background: conic-gradient(from 200deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #feda75);
+}
+.peek-avatar img, .peek-avatar svg { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: #fff; border: 2px solid #fff; }
+.peek-names { display: flex; flex-direction: column; line-height: 1.35; }
+.peek-names b { font-size: 0.95rem; }
+.peek-names span { font-size: 0.95rem; }
+.peek-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+.peek-grid a { display: block; aspect-ratio: 1; overflow: hidden; background: var(--pastel); }
+.peek-grid img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 0.2s; }
+.peek-grid a:hover img { opacity: 0.85; }
+.peek-more { display: block; text-align: center; padding: 14px; font-weight: 600; font-size: 0.95rem; text-decoration: none; border-top: 1px solid #efefef; }
+.peek-more:hover { background: var(--linen); }
 .diary-links { display: flex; flex-wrap: wrap; gap: 10px; }
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin: 0 0 28px; padding: 18px; background: var(--pastel); border-radius: 16px; }
 .facts dt { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }

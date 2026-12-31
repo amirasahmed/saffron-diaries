@@ -18,6 +18,8 @@
 //   logo         the café's logo in public/photos/, shown in the arch until there are photos
 //   logoFit      'contain' to show the whole logo with padding (for logos with no empty space)
 //   logoBg       background color behind a 'contain' logo, to match the logo's own (default white)
+//   peek         photos for the "A peek inside" section on the café's page, files in
+//                public/photos/, e.g. ['khyber-inside.jpg']. Hidden when empty.
 //   photos       up to 3 files in public/photos/, e.g. ['khyber-1.jpg', 'khyber-2.jpg']
 //   instagram    the café's Instagram profile (a button on its page)
 //   ordered, skip, bestSeat, bringYour, hours   diary page sections
@@ -26,6 +28,7 @@ export const PLACES = [
   {
     id: 'khyber',
     logo: 'khyber-logo.jpg',
+    peek: ['khyber-peek-1.jpg', 'khyber-peek-2.jpg', 'khyber-peek-3.jpg'],
     instagram: 'https://www.instagram.com/drink.khyber/',
     name: 'Khyber Coffee & Tea House',
     town: 'New Brunswick',
