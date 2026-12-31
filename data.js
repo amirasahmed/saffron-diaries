@@ -182,14 +182,14 @@ export const PLACES = [
 
 // "Dear Diary, today I feel..." buttons on the homepage. `note` shows above the matches.
 export const MOODS = [
-  { id: 'romanticize', label: 'like romanticizing my life', icon: '🌷' },
-  { id: 'exam', label: 'stressed, I have an exam', icon: '📚' },
-  { id: 'tea', label: 'like I have tea to spill', icon: '🫖' },
-  { id: 'sweet', label: 'like a sweet treat', icon: '🍰' },
+  { id: 'romanticize', label: 'like romanticizing my life', icon: 'tulip' },
+  { id: 'exam', label: 'stressed, I have an exam', icon: 'book' },
+  { id: 'tea', label: 'like I have tea to spill', icon: 'teapot' },
+  { id: 'sweet', label: 'like a sweet treat', icon: 'cake' },
   {
     id: 'late',
     label: 'wide awake at 10pm',
-    icon: '🌙',
+    icon: 'moon',
     note: 'Late nights are mostly Thursday to Saturday, so check the hours first.',
   },
 ];
@@ -198,6 +198,7 @@ export const MOODS = [
 // leave empty to show a "coming soon" message.
 export const SUGGEST_EMAIL = '';
 
+// Icons are names from icons.js.
 // The Find My Spot quiz. `multi: true` lets people pick more than one answer;
 // `mustHave: true` answers are requirements, not just preferences;
 // `green: true` gives an answer the green (mint) color.
@@ -205,50 +206,50 @@ export const QUIZ = [
   {
     question: 'What are you sipping?',
     options: [
-      { label: 'Iced latte', icon: '🧊' },
-      { label: 'Matcha', icon: '🍵', green: true },
-      { label: 'Chai or Adeni tea', icon: '🫖' },
-      { label: 'Turkish or Yemeni coffee', icon: '☕' },
-      { label: 'Fruity refresher', icon: '🍓' },
-      { label: 'Hot chocolate', icon: '🍫' },
+      { label: 'Iced latte', icon: 'icedLatte' },
+      { label: 'Matcha', icon: 'matcha', green: true },
+      { label: 'Chai or Adeni tea', icon: 'chai' },
+      { label: 'Turkish or Yemeni coffee', icon: 'turkishCoffee' },
+      { label: 'Fruity refresher', icon: 'refresher' },
+      { label: 'Hot chocolate', icon: 'hotChocolate' },
     ],
   },
   {
     question: "What's the mood?",
     options: [
-      { label: 'Cozy and quiet', icon: '🕯️' },
-      { label: 'Lively and social', icon: '🎉' },
-      { label: 'Fancy', icon: '✨' },
-      { label: 'Calm and minimal', icon: '🤍' },
+      { label: 'Cozy and quiet', icon: 'candle' },
+      { label: 'Lively and social', icon: 'chat' },
+      { label: 'Fancy', icon: 'sparkle' },
+      { label: 'Calm and minimal', icon: 'leaf' },
     ],
   },
   {
     question: 'Pick your aesthetic',
     options: [
-      { label: 'Pink and girly', icon: '🎀' },
-      { label: 'Plants everywhere', icon: '🪴' },
-      { label: 'Modern and neutral', icon: '🪞' },
-      { label: 'Vintage', icon: '📻' },
-      { label: 'Middle Eastern-inspired', icon: '🕌' },
+      { label: 'Pink and girly', icon: 'bow' },
+      { label: 'Plants everywhere', icon: 'plant' },
+      { label: 'Modern and neutral', icon: 'lamp' },
+      { label: 'Vintage', icon: 'radio' },
+      { label: 'Middle Eastern-inspired', icon: 'lantern' },
     ],
   },
   {
     question: "Who's coming?",
     options: [
-      { label: 'Just me', icon: '🙋‍♀️' },
-      { label: 'Besties', icon: '👯‍♀️' },
-      { label: 'Family with kids', icon: '👨‍👩‍👧' },
-      { label: 'My spouse', icon: '💞' },
-      { label: 'Study group', icon: '📚' },
+      { label: 'Just me', icon: 'person' },
+      { label: 'Besties', icon: 'besties' },
+      { label: 'Family with kids', icon: 'family' },
+      { label: 'My spouse', icon: 'rings' },
+      { label: 'Study group', icon: 'books' },
     ],
   },
   {
     question: "What's your budget?",
     budget: true,
     options: [
-      { label: '$', icon: '🪙' },
-      { label: '$$', icon: '💵' },
-      { label: '$$$', icon: '💎' },
+      { label: '$', icon: 'coin1' },
+      { label: '$$', icon: 'coin2' },
+      { label: '$$$', icon: 'coin3' },
     ],
   },
   {
@@ -256,14 +257,14 @@ export const QUIZ = [
     multi: true,
     mustHave: true,
     options: [
-      { label: 'Prayer space nearby', icon: '🤲' },
-      { label: 'Fully halal menu', icon: '✅' },
-      { label: 'No alcohol served', icon: '🚫' },
-      { label: 'Private seating', icon: '🛋️' },
-      { label: 'Wi-Fi', icon: '📶' },
-      { label: 'Outlets', icon: '🔌' },
-      { label: 'Open late (some nights)', icon: '🌙' },
-      { label: 'Parking', icon: '🅿️' },
+      { label: 'Prayer space nearby', icon: 'prayerMat' },
+      { label: 'Fully halal menu', icon: 'halalPlate' },
+      { label: 'No alcohol served', icon: 'noAlcohol' },
+      { label: 'Private seating', icon: 'armchair' },
+      { label: 'Wi-Fi', icon: 'wifi' },
+      { label: 'Outlets', icon: 'plug' },
+      { label: 'Open late (some nights)', icon: 'lateNight' },
+      { label: 'Parking', icon: 'parking' },
     ],
   },
 ];

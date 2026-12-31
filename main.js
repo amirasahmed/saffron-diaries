@@ -1,4 +1,5 @@
 import { PLACES, MOODS, QUIZ, SUGGEST_EMAIL } from './data.js';
+import { ICONS } from './icons.js';
 
 const BASE = import.meta.env.BASE_URL;
 const byId = Object.fromEntries(PLACES.map((p) => [p.id, p]));
@@ -41,7 +42,9 @@ const HALAL = {
   ask: { label: 'Ask the café', cls: 'halal-ask' },
   'not-fully': { label: 'Not fully halal', cls: 'halal-no' },
 };
+// Confirmed cafés don't need a badge; the others get a heads-up
 const halalBadge = (p) => {
+  if (p.halal === 'confirmed') return '';
   const h = HALAL[p.halal] ?? HALAL.ask;
   return `<span class="badge ${h.cls}">${h.label}</span>`;
 };
@@ -75,7 +78,7 @@ const moodsRoot = document.getElementById('moods');
 const moodResults = document.getElementById('mood-results');
 const moodNote = document.getElementById('mood-note');
 moodsRoot.innerHTML = MOODS.map(
-  (m) => `<button class="mood" data-mood="${m.id}"><span aria-hidden="true">${m.icon}</span> ${m.label}</button>`,
+  (m) => `<button class="mood" data-mood="${m.id}"><span class="icon">${ICONS[m.icon]}</span>${m.label}</button>`,
 ).join('');
 moodsRoot.querySelectorAll('.mood').forEach((btn) =>
   btn.addEventListener('click', () => {
@@ -142,7 +145,6 @@ function renderCafePage(p) {
   }
   const section = (title, text) => (text ? `<div class="entry"><h3>${title}</h3><p>${text}</p></div>` : '');
   const photos = (p.photos ?? []).slice(0, 3);
-  const h = HALAL[p.halal] ?? HALAL.ask;
   const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.name}, ${p.town}, NJ`)}`;
   root.innerHTML = `
     <a class="back-link" href="#cafes">← All cafés</a>
@@ -161,7 +163,7 @@ function renderCafePage(p) {
       ${section('Bring your…', p.bringYour)}
       ${p.note ? `<p class="note">${p.note}</p>` : ''}
       <dl class="facts">
-        <div><dt>Halal</dt><dd><span class="badge ${h.cls}">${h.label}</span>${p.halalChecked ? ` <span class="checked">checked ${p.halalChecked}</span>` : ''}</dd></div>
+        ${p.halal !== 'confirmed' ? `<div><dt>Halal</dt><dd>${halalBadge(p)}${p.halalChecked ? ` <span class="checked">checked ${p.halalChecked}</span>` : ''}</dd></div>` : ''}
         <div><dt>Town</dt><dd>${p.town}</dd></div>
         ${p.hours ? `<div><dt>Hours</dt><dd>${p.hours}</dd></div>` : ''}
         ${p.rating != null ? `<div><dt>Rating</dt><dd>${stars(p.rating)}</dd></div>` : ''}
@@ -195,7 +197,7 @@ function renderQuestion() {
         .map((o, i) => {
           const color = o.green ? 'var(--pastel-5)' : `var(--pastel-${(tint++ % 4) + 1})`;
           return `<button class="option ${isChosen(o.label) ? 'selected' : ''}" data-i="${i}" style="--pastel: ${color}">
-            <span class="opt-icon" aria-hidden="true">${o.icon}</span>${o.label}</button>`;
+            <span class="icon opt-icon">${ICONS[o.icon]}</span>${o.label}</button>`;
         })
         .join('')}
     </div>
