@@ -280,6 +280,9 @@ export const PLACES = [
   // ----- Metuchen -----
   {
     id: 'motw',
+    logo: 'motw-logo.png',
+    logoFit: 'contain',
+    logoBg: '#000000',
     name: 'MOTW Coffee and Pastries',
     town: 'Metuchen',
     address: '349 Lake Ave Unit 105, Metuchen, NJ',
