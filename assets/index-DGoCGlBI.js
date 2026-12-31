@@ -94,13 +94,11 @@
         ${e.hours?`<div><dt>Hours</dt><dd>${e.hours}</dd></div>`:``}
         ${e.rating==null?``:`<div><dt>Rating</dt><dd>${y(e.rating)}</dd></div>`}
       </dl>
-      <a class="btn btn-primary" href="${i}" target="_blank" rel="noopener">Open in Google Maps</a>
-      ${e.instagram?`<section class="peek">
-              <h3>A peek inside</h3>
-              <blockquote class="instagram-media" data-instgrm-permalink="${e.instagram}" data-instgrm-version="14"></blockquote>
-              <a class="btn btn-ghost" href="${e.instagram}" target="_blank" rel="noopener">See more on Instagram</a>
-            </section>`:``}
-    </article>`,e.instagram&&function(){if(window.instgrm)return window.instgrm.Embeds.process();if(document.getElementById(`instagram-embed`))return;let e=document.createElement(`script`);e.id=`instagram-embed`,e.async=!0,e.src=`https://www.instagram.com/embed.js`,document.body.appendChild(e)}()}(p[n]),t===`history`&&V(),document.querySelectorAll(`.tab`).forEach(e=>e.classList.toggle(`active`,e.id===`tab-${t}`));let r=t===`cafe`?`cafes`:t;document.querySelectorAll(`nav a`).forEach(e=>e.classList.toggle(`active`,e.dataset.tab===r)),window.scrollTo(0,0)}window.addEventListener(`hashchange`,h);function g(e,t=e.photos?.[0]){return`<div class="arch">${t?`<img src="${f}photos/${t}" alt="${e.name}" loading="lazy" />`:function(e){let t=e.tags??[];return`<svg viewBox="0 0 100 80" class="drink" aria-hidden="true">
+      <div class="diary-links">
+        <a class="btn btn-primary" href="${i}" target="_blank" rel="noopener">Open in Google Maps</a>
+        ${e.instagram?`<a class="btn btn-ghost" href="${e.instagram}" target="_blank" rel="noopener">See them on Instagram</a>`:``}
+      </div>
+    </article>`}(p[n]),t===`history`&&V(),document.querySelectorAll(`.tab`).forEach(e=>e.classList.toggle(`active`,e.id===`tab-${t}`));let r=t===`cafe`?`cafes`:t;document.querySelectorAll(`nav a`).forEach(e=>e.classList.toggle(`active`,e.dataset.tab===r)),window.scrollTo(0,0)}window.addEventListener(`hashchange`,h);function g(e,t=e.photos?.[0]){return`<div class="arch">${t?`<img src="${f}photos/${t}" alt="${e.name}" loading="lazy" />`:function(e){let t=e.tags??[];return`<svg viewBox="0 0 100 80" class="drink" aria-hidden="true">
     <ellipse cx="50" cy="66" rx="27" ry="4" fill="#2b2a27" opacity=".12"/>
     <path d="M44 30 C40 25 48 22 44 16 M56 30 C52 25 60 22 56 16" fill="none" stroke="#2b2a27" stroke-width="1.8" stroke-linecap="round" opacity=".45"/>
     <path d="M68 42 C77 42 77 55 67 55" fill="none" stroke="#2b2a27" stroke-width="2.2" stroke-linecap="round"/>
@@ -112,7 +110,6 @@
       <div class="card-top">
         <span class="badge">${e.type}</span>
         ${v(e)}
-        ${e.instagram?`<span class="badge photos-badge">See photos</span>`:``}
       </div>
       <h3>${e.name}</h3>
       <p class="muted">${[e.town,e.price].filter(Boolean).join(` · `)}</p>
