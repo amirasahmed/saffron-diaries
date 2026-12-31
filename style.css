@@ -144,6 +144,9 @@ dialog input, dialog textarea {
 .spot-town { font-weight: 600; margin: 4px 0 10px; }
 .spot-card p { line-height: 1.5; }
 .spot-card .chips { justify-content: center; }
+.chips.missing .chip { background: var(--paper); border: 1px dashed var(--apricot-dark); }
+.mood-note { max-width: 560px; margin: 0 0 18px; }
+#tab-quiz .note { margin: 0 0 4px; }
 .spot-brand {
   display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 20px;
   font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 1.05rem;

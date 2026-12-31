@@ -5,8 +5,9 @@
 //   pick         true = shown in "Saffron Picks" on the homepage
 //   tags         quiz answers that are true of the café, using the exact answer
 //                text from QUIZ below, e.g. 'Matcha', 'Cozy and quiet', 'Besties'.
-//                Budget comes from `price`, so don't add '$' as a tag.
-//   moods        which "Dear Diary, today I feel..." buttons it shows up under:
+//                Budget comes from `price`, and 'Fully halal menu' from halal:
+//                'confirmed', so don't add those as tags.
+//   moods        which "Dear Diary, today I feel..." buttons it shows up under
 //                'romanticize', 'exam', 'tea', 'sweet', 'late'
 //   halal        'confirmed', 'ask' (ask the café) or 'not-fully'
 //   halalChecked when you checked, e.g. 'Dec 2026'
@@ -25,8 +26,9 @@ export const PLACES = [
     type: 'Coffee & Tea House',
     description: 'Rooh afza matcha, dirty chai, and late weekend nights.',
     pick: true,
-    tags: ['Matcha', 'Cozy and quiet'],
-    moods: ['tea', 'late'], // "late weekend nights"
+    tags: ['Matcha', 'Cozy and quiet', 'Open late (some nights)'],
+    moods: ['tea', 'late'],
+    price: '$$',
     halal: 'ask',
   },
   {
@@ -36,8 +38,9 @@ export const PLACES = [
     area: 'New Brunswick',
     type: 'Coffee House',
     description: 'Adeni chai, comfy chairs, and a very serious pistachio milk cake.',
-    tags: ['Turkish or Yemeni coffee', 'Chai or Adeni tea'],
-    moods: ['romanticize', 'sweet'], // "beautiful decor", pistachio milk cake
+    tags: ['Turkish or Yemeni coffee', 'Chai or Adeni tea', 'Middle Eastern-inspired', 'Open late (some nights)'],
+    moods: ['romanticize', 'sweet'],
+    price: '$$',
     halal: 'ask',
   },
   {
@@ -49,6 +52,7 @@ export const PLACES = [
     description: 'Chai, hot parathas, and bun kababs like Karachi street food.',
     tags: ['Chai or Adeni tea'],
     moods: [],
+    price: '$',
     halal: 'ask',
   },
   {
@@ -58,8 +62,9 @@ export const PLACES = [
     area: 'New Brunswick',
     type: 'Café',
     description: 'Calm and cozy, with a honey rosebud latte.',
-    tags: ['Chai or Adeni tea', 'Cozy and quiet'],
-    moods: ['exam'], // "calm and cozy"
+    tags: ['Cozy and quiet'],
+    moods: ['exam'],
+    price: '$',
     halal: 'ask',
   },
 
@@ -72,8 +77,9 @@ export const PLACES = [
     type: 'Brunch Café',
     description: 'Stuffed French toast and Afghan omelets. Bring the girls.',
     pick: true,
-    tags: ['Chai or Adeni tea', 'Besties', 'Prayer space nearby', 'Fully halal menu'],
-    moods: ['tea'], // "bring the girls"
+    tags: ['Chai or Adeni tea', 'Besties', 'Prayer space nearby', 'Open late (some nights)'],
+    moods: ['tea', 'late'],
+    price: '$$',
     halal: 'confirmed',
   },
 
@@ -86,8 +92,9 @@ export const PLACES = [
     type: 'Café',
     description: 'Pink Kashmiri chai with rose petals. Study here once, stay all day.',
     pick: true,
-    tags: ['Chai or Adeni tea', 'Study group'],
-    moods: ['exam'], // "study here once, stay all day"
+    tags: ['Chai or Adeni tea', 'Cozy and quiet'],
+    moods: ['exam'],
+    price: '$',
     halal: 'ask',
   },
   {
@@ -98,8 +105,9 @@ export const PLACES = [
     type: 'Tea & Coffee Lounge',
     description: "Pure elegance: the scent of oud, stunning latte art, and a room so beautiful you won't want to leave.",
     pick: true,
-    tags: ['Fancy'],
-    moods: ['romanticize'], // "looks like a movie set"
+    tags: ['Fancy', 'Middle Eastern-inspired', 'Open late (some nights)'],
+    moods: ['romanticize', 'tea'],
+    price: '$',
     halal: 'ask',
   },
   {
@@ -110,8 +118,9 @@ export const PLACES = [
     type: 'Coffee & Teahouse',
     description: 'Mango matcha and cardamom buns. Come early, the buns sell out.',
     pick: true,
-    tags: ['Matcha'],
-    moods: ['sweet'], // cardamom buns
+    tags: ['Matcha', 'Open late (some nights)'],
+    moods: ['sweet', 'late'],
+    price: '$',
     halal: 'ask',
   },
 
@@ -125,7 +134,8 @@ export const PLACES = [
     description: 'Race car decor, house-made knafeh, piña colada matcha.',
     pick: true,
     tags: ['Matcha', 'Fruity refresher'],
-    moods: ['sweet'], // house-made knafeh
+    moods: ['sweet'],
+    price: '$',
     halal: 'ask',
   },
 
@@ -137,8 +147,9 @@ export const PLACES = [
     area: 'Kingston',
     type: 'Café & Bookstore',
     description: 'Halva lattes downstairs, with a little bookstore and a prayer area upstairs.',
-    tags: ['Prayer space nearby'],
-    moods: [],
+    tags: ['Calm and minimal', 'Modern and neutral', 'Prayer space nearby', 'Parking'],
+    moods: ['romanticize', 'exam'],
+    price: '$',
     halal: 'ask',
   },
 
@@ -151,7 +162,8 @@ export const PLACES = [
     type: 'Coffee & Desserts',
     description: 'Butterscotch lattes and donuts worth the drive.',
     tags: [],
-    moods: ['sweet'], // donuts
+    moods: [],
+    price: '$',
     halal: 'ask',
   },
   {
@@ -161,20 +173,25 @@ export const PLACES = [
     area: 'Edison',
     type: 'Tea House',
     description: 'Pots of tea and green tea crepe cake.',
-    tags: [],
-    moods: ['sweet'], // green tea crepe cake
+    tags: ['Open late (some nights)', 'Outlets'],
+    moods: [],
     halal: 'not-fully',
     note: 'Not everything on the menu is halal, so ask before you order.',
   },
 ];
 
-// "Dear Diary, today I feel..." buttons on the homepage
+// "Dear Diary, today I feel..." buttons on the homepage. `note` shows above the matches.
 export const MOODS = [
   { id: 'romanticize', label: 'like romanticizing my life', icon: '🌷' },
   { id: 'exam', label: 'stressed, I have an exam', icon: '📚' },
   { id: 'tea', label: 'like I have tea to spill', icon: '🫖' },
   { id: 'sweet', label: 'like a sweet treat', icon: '🍰' },
-  { id: 'late', label: 'wide awake at 10pm', icon: '🌙' },
+  {
+    id: 'late',
+    label: 'wide awake at 10pm',
+    icon: '🌙',
+    note: 'Late nights are mostly Thursday to Saturday, so check the hours first.',
+  },
 ];
 
 // Where "Know a spot? Tell me" suggestions go. Set to your email address, or
@@ -182,6 +199,7 @@ export const MOODS = [
 export const SUGGEST_EMAIL = '';
 
 // The Find My Spot quiz. `multi: true` lets people pick more than one answer;
+// `mustHave: true` answers are requirements, not just preferences;
 // `green: true` gives an answer the green (mint) color.
 export const QUIZ = [
   {
@@ -236,13 +254,15 @@ export const QUIZ = [
   {
     question: 'What do you need?',
     multi: true,
+    mustHave: true,
     options: [
       { label: 'Prayer space nearby', icon: '🤲' },
       { label: 'Fully halal menu', icon: '✅' },
       { label: 'No alcohol served', icon: '🚫' },
       { label: 'Private seating', icon: '🛋️' },
-      { label: 'Wi-Fi and outlets', icon: '🔌' },
-      { label: 'Open late', icon: '🌙' },
+      { label: 'Wi-Fi', icon: '📶' },
+      { label: 'Outlets', icon: '🔌' },
+      { label: 'Open late (some nights)', icon: '🌙' },
       { label: 'Parking', icon: '🅿️' },
     ],
   },

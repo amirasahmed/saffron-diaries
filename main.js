@@ -73,13 +73,17 @@ const shuffle = (list) => [...list].sort(() => Math.random() - 0.5);
 // ---------- Home: moods ----------
 const moodsRoot = document.getElementById('moods');
 const moodResults = document.getElementById('mood-results');
+const moodNote = document.getElementById('mood-note');
 moodsRoot.innerHTML = MOODS.map(
   (m) => `<button class="mood" data-mood="${m.id}"><span aria-hidden="true">${m.icon}</span> ${m.label}</button>`,
 ).join('');
 moodsRoot.querySelectorAll('.mood').forEach((btn) =>
   btn.addEventListener('click', () => {
     moodsRoot.querySelectorAll('.mood').forEach((b) => b.classList.toggle('active', b === btn));
-    const matches = shuffle(PLACES.filter((p) => p.moods?.includes(btn.dataset.mood))).slice(0, 3);
+    const mood = MOODS.find((m) => m.id === btn.dataset.mood);
+    const matches = shuffle(PLACES.filter((p) => p.moods?.includes(mood.id))).slice(0, 3);
+    moodNote.textContent = mood.note ?? '';
+    moodNote.hidden = !mood.note;
     moodResults.innerHTML = matches.length
       ? matches.map((p) => placeCard(p)).join('')
       : '<p class="muted">No spots for this mood yet. Know one? Tell me below!</p>';
@@ -223,34 +227,54 @@ function renderQuestion() {
   });
 }
 
+// Does a café have this quiz answer? Budget comes from price, and a fully
+// halal menu from a confirmed halal status.
+function hasAnswer(p, q, answer) {
+  if (q.budget) return p.price === answer;
+  if (answer === 'Fully halal menu') return p.halal === 'confirmed';
+  return p.tags?.includes(answer) ?? false;
+}
+
 function scorePlace(p) {
   let score = 0;
   const matched = [];
+  const missing = [];
   QUIZ.forEach((q, i) => {
-    for (const pick of [answers[i] ?? []].flat()) {
-      if (q.budget ? p.price === pick : p.tags?.includes(pick)) {
-        score += q.multi ? 2 : 1;
-        matched.push(pick);
+    for (const answer of [answers[i] ?? []].flat()) {
+      if (hasAnswer(p, q, answer)) {
+        score += 1;
+        matched.push(answer);
+      } else if (q.mustHave) {
+        missing.push(answer);
       }
     }
   });
-  return { p, score, matched };
+  return { p, score, matched, missing };
 }
 
 function renderResult() {
   const scored = PLACES.map(scorePlace);
-  const best = Math.max(...scored.map((s) => s.score));
-  const { p, matched } = shuffle(scored.filter((s) => s.score === best))[0];
+  // Cafés with every must-have win; otherwise the one missing the fewest
+  const fewestMissing = Math.min(...scored.map((s) => s.missing.length));
+  const contenders = scored.filter((s) => s.missing.length === fewestMissing);
+  const best = Math.max(...contenders.map((s) => s.score));
+  const { p, matched, missing } = shuffle(contenders.filter((s) => s.score === best))[0];
   quizRoot.innerHTML = `
     <div class="progress"><div style="width:100%"></div></div>
     <p class="eyebrow">All done!</p>
     <h2>Your spot is…</h2>
+    ${
+      missing.length
+        ? `<p class="note">No café has every must-have you picked yet, so here's the closest one.</p>`
+        : ''
+    }
     <div class="spot-card" style="--pastel: ${pastel(p)}">
       ${arch(p)}
       <h3>${p.name}</h3>
-      <p class="spot-town">${p.town}</p>
+      <p class="spot-town">${[p.town, p.price].filter(Boolean).join(' · ')}</p>
       ${p.description ? `<p>${p.description}</p>` : ''}
       ${matched.length ? `<div class="chips">${matched.map((m) => `<span class="chip">✓ ${m}</span>`).join('')}</div>` : ''}
+      ${missing.length ? `<div class="chips missing">${missing.map((m) => `<span class="chip">✗ No ${m.toLowerCase()}</span>`).join('')}</div>` : ''}
       <div class="spot-brand"><img src="${BASE}logo.svg" alt="" />Saffron Diaries</div>
     </div>
     <div class="quiz-nav">
