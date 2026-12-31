@@ -93,7 +93,7 @@ export const PLACES = [
     town: 'Franklin Park',
     area: 'South Brunswick & Franklin',
     type: 'Tea & Coffee Lounge',
-    description: "Smells like oud, looks like a movie set.",
+    description: "Pure elegance: the scent of oud, stunning latte art, and a room so beautiful you won't want to leave.",
     tags: ['Fancy', 'Latte art'],
     featured: true,
     rating: null,
