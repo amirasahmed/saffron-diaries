@@ -191,6 +191,7 @@ footer .heart { width: 16px; height: 16px; vertical-align: -3px; margin: 0 2px; 
 .card p { margin: 4px 0; line-height: 1.5; }
 .card-top { display: flex; flex-wrap: wrap; gap: 6px; }
 .badge { font-size: 0.75rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, var(--pastel, var(--linen-deep)) 50%, white); }
+.photos-badge { background: var(--paper); border: 1px dashed var(--apricot-dark); }
 .halal-yes { background: color-mix(in srgb, var(--olive) 20%, var(--paper)); border: 1px solid var(--olive); }
 .halal-ask { background: var(--paper); border: 1px solid var(--stone); }
 .halal-no { background: color-mix(in srgb, var(--apricot) 45%, var(--paper)); border: 1px solid var(--apricot-dark); }
@@ -235,6 +236,9 @@ footer .heart { width: 16px; height: 16px; vertical-align: -3px; margin: 0 2px; 
 .entry h3 { font-style: italic; font-weight: 500; font-size: 1.15rem; margin: 0 0 4px; }
 .entry p { margin: 0; line-height: 1.6; }
 .diary .note { margin-bottom: 20px; }
+.peek { margin-top: 32px; }
+.peek h3 { font-style: italic; font-weight: 500; font-size: 1.3rem; margin: 0 0 12px; }
+.peek .instagram-media { margin: 0 0 14px !important; min-width: 0 !important; width: 100% !important; max-width: 540px !important; }
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin: 0 0 28px; padding: 18px; background: var(--pastel); border-radius: 16px; }
 .facts dt { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
 .facts dd { margin: 0; }

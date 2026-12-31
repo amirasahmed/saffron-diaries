@@ -62,6 +62,7 @@ function placeCard(p, matched = [], missing = []) {
       <div class="card-top">
         <span class="badge">${p.type}</span>
         ${halalBadge(p)}
+        ${p.instagram ? '<span class="badge photos-badge">See photos</span>' : ''}
       </div>
       <h3>${p.name}</h3>
       <p class="muted">${[p.town, p.price].filter(Boolean).join(' · ')}</p>
@@ -173,7 +174,28 @@ function renderCafePage(p) {
         ${p.rating != null ? `<div><dt>Rating</dt><dd>${stars(p.rating)}</dd></div>` : ''}
       </dl>
       <a class="btn btn-primary" href="${maps}" target="_blank" rel="noopener">Open in Google Maps</a>
+      ${
+        p.instagram
+          ? `<section class="peek">
+              <h3>A peek inside</h3>
+              <blockquote class="instagram-media" data-instgrm-permalink="${p.instagram}" data-instgrm-version="14"></blockquote>
+              <a class="btn btn-ghost" href="${p.instagram}" target="_blank" rel="noopener">See more on Instagram</a>
+            </section>`
+          : ''
+      }
     </article>`;
+  if (p.instagram) loadInstagram();
+}
+
+// Instagram's official embed script, loaded only when a café page needs it
+function loadInstagram() {
+  if (window.instgrm) return window.instgrm.Embeds.process();
+  if (document.getElementById('instagram-embed')) return;
+  const script = document.createElement('script');
+  script.id = 'instagram-embed';
+  script.async = true;
+  script.src = 'https://www.instagram.com/embed.js';
+  document.body.appendChild(script);
 }
 
 // ---------- Find My Spot ----------

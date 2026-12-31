@@ -15,11 +15,13 @@
 //   price        '$', '$$' or '$$$'
 //   note         a heads-up shown on the card
 //   photos       up to 3 files in public/photos/, e.g. ['khyber-1.jpg', 'khyber-2.jpg']
+//   instagram    the café's Instagram profile, shown as "A peek inside" on its page
 //   ordered, skip, bestSeat, bringYour, hours   diary page sections
 export const PLACES = [
   // ----- New Brunswick -----
   {
     id: 'khyber',
+    instagram: 'https://www.instagram.com/drink.khyber/',
     name: 'Khyber Coffee & Tea House',
     town: 'New Brunswick',
     area: 'New Brunswick',
@@ -71,6 +73,7 @@ export const PLACES = [
   // ----- North Brunswick -----
   {
     id: 'shir-chai',
+    instagram: 'https://www.instagram.com/shirchaico/',
     name: 'Shir Chai Co',
     town: 'North Brunswick',
     area: 'North Brunswick',
@@ -86,6 +89,7 @@ export const PLACES = [
   // ----- South Brunswick & Franklin -----
   {
     id: 'manzil',
+    instagram: 'https://www.instagram.com/manzil.cafe/',
     name: 'Manzil Cafe',
     town: 'Kendall Park',
     area: 'South Brunswick & Franklin',
@@ -99,6 +103,7 @@ export const PLACES = [
   },
   {
     id: 'hejaz',
+    instagram: 'https://www.instagram.com/hejaz.cafe/',
     name: 'Hejaz Tea and Coffee Lounge',
     town: 'Franklin Park',
     area: 'South Brunswick & Franklin',
@@ -112,6 +117,7 @@ export const PLACES = [
   },
   {
     id: 'safwa',
+    instagram: 'https://www.instagram.com/safwa_cafe/',
     name: 'Safwa Coffee & Teahouse',
     town: 'Somerset',
     area: 'South Brunswick & Franklin',
@@ -127,6 +133,7 @@ export const PLACES = [
   // ----- East Brunswick -----
   {
     id: 'habibi-motor',
+    instagram: 'https://www.instagram.com/habibimotorcafe/',
     name: 'Habibi Motor Cafe',
     town: 'East Brunswick',
     area: 'East Brunswick',
