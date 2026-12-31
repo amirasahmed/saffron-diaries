@@ -127,6 +127,19 @@ export const PLACES = [
     price: null,
   },
 
+  // ----- Princeton -----
+  {
+    id: 'seekers-house',
+    name: 'Seekers House',
+    town: 'Princeton',
+    area: 'Princeton',
+    type: 'Café',
+    description: '',
+    tags: [],
+    rating: null,
+    price: null,
+  },
+
   // ----- Edison -----
   {
     id: 'frappe-joe',
@@ -149,6 +162,18 @@ export const PLACES = [
     tags: [],
     rating: null,
     price: null,
+  },
+  {
+    id: 'prince-tea-house',
+    name: 'Prince Tea House',
+    town: 'Edison',
+    area: 'Edison',
+    type: 'Tea House',
+    description: '',
+    tags: [],
+    rating: null,
+    price: null,
+    note: 'Not everything on the menu is halal, so ask before you order.',
   },
 ];
 

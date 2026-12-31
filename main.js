@@ -26,7 +26,7 @@ function placeCard(p, matched = []) {
       </div>
       <h3>${p.name}</h3>
       <p class="muted">${[p.town, p.price].filter(Boolean).join(' · ')}</p>
-      <p>${p.description}</p>
+      ${p.description ? `<p>${p.description}</p>` : ''}
       ${p.note ? `<p class="note">${p.note}</p>` : ''}
       ${matched.length ? `<div class="chips">${matched.map((m) => `<span class="chip">✓ ${m}</span>`).join('')}</div>` : ''}
       <div class="rating">${stars(p.rating)}</div>
