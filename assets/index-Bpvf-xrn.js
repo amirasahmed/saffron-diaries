@@ -101,7 +101,7 @@
     <path d="M68 42 C77 42 77 55 67 55" fill="none" stroke="#2b2a27" stroke-width="2.2" stroke-linecap="round"/>
     <path d="M32 38 H68 V46 C68 58 60 64 50 64 C40 64 32 58 32 46 Z" fill="#fff" stroke="#2b2a27" stroke-width="2.2" stroke-linejoin="round"/>
     <ellipse cx="50" cy="38" rx="18" ry="3.6" fill="${t.includes(`Matcha`)?`#a9c08e`:t.includes(`Chai or Adeni tea`)?`#d8a56f`:`#b07a52`}" stroke="#2b2a27" stroke-width="2.2"/>
-  </svg>`}(e)}</div>`}var _={confirmed:{label:`✓ Halal confirmed`,cls:`halal-yes`},ask:{label:`Ask if halal`,cls:`halal-ask`},"not-fully":{label:`Not fully halal`,cls:`halal-no`}},v=e=>{if(e.halal===`confirmed`)return``;let t=_[e.halal]??_.ask;return`<span class="badge ${t.cls}">${t.label}</span>`};function y(e){let t=Math.round(e);return`<span class="stars" aria-label="${e} out of 5">${`★`.repeat(t)}${`☆`.repeat(5-t)}</span> ${e}`}function b(e,t=[]){return`
+  </svg>`}(e)}</div>`}var _={confirmed:{label:`✓ Halal confirmed`,cls:`halal-yes`},ask:{label:`Ask if halal`,cls:`halal-ask`},"not-fully":{label:`Not fully halal`,cls:`halal-no`}},v=e=>{if(e.halal===`confirmed`)return``;let t=_[e.halal]??_.ask;return`<span class="badge ${t.cls}">${t.label}</span>`};function y(e){let t=Math.round(e);return`<span class="stars" aria-label="${e} out of 5">${`★`.repeat(t)}${`☆`.repeat(5-t)}</span> ${e}`}function b(e,t=[],n=[]){return`
     <a class="card" href="#cafe/${e.id}" style="--pastel: ${m(e)}">
       ${g(e)}
       <div class="card-top">
@@ -113,25 +113,28 @@
       ${e.description?`<p>${e.description}</p>`:``}
       ${e.note?`<p class="note">${e.note}</p>`:``}
       ${t.length?`<div class="chips">${t.map(e=>`<span class="chip">✓ ${e}</span>`).join(``)}</div>`:``}
+      ${n.length?`<div class="chips missing">${n.map(e=>`<span class="chip">✗ No ${e.toLowerCase()}</span>`).join(``)}</div>`:``}
       ${e.rating==null?``:`<div class="rating">${y(e.rating)}</div>`}
-    </a>`}var x=e=>[...e].sort(()=>Math.random()-.5),S=document.getElementById(`moods`),C=document.getElementById(`mood-results`),w=document.getElementById(`mood-note`);S.innerHTML=t.map(e=>`<button class="mood" data-mood="${e.id}"><span class="icon">${d[e.icon]}</span>${e.label}</button>`).join(``),S.querySelectorAll(`.mood`).forEach(n=>n.addEventListener(`click`,()=>{S.querySelectorAll(`.mood`).forEach(e=>e.classList.toggle(`active`,e===n));let r=t.find(e=>e.id===n.dataset.mood),i=x(e.filter(e=>e.moods?.includes(r.id))).slice(0,3);w.textContent=r.note??``,w.hidden=!r.note,C.innerHTML=i.length?i.map(e=>b(e)).join(``):`<p class="muted">No spots for this mood yet. Know one? Tell me below!</p>`})),document.getElementById(`picks`).innerHTML=e.filter(e=>e.pick).map(e=>b(e)).join(``);var T=document.getElementById(`suggest-dialog`),E=document.getElementById(`suggest-form`),D=document.getElementById(`suggest-msg`);document.querySelectorAll(`[data-open-suggest]`).forEach(e=>e.addEventListener(`click`,()=>{E.reset(),D.hidden=!0,T.showModal()})),document.getElementById(`close-suggest`).addEventListener(`click`,()=>T.close()),E.addEventListener(`submit`,e=>{e.preventDefault(),D.textContent=`Suggestions aren't open yet. Check back soon!`,D.hidden=!1});var O=document.getElementById(`cafe-root`),k=document.getElementById(`cafe-filters`),A=[`All`,...new Set(e.map(e=>e.area))];function j(t=`All`){k.innerHTML=A.map(e=>`<button class="filter ${e===t?`active`:``}" data-area="${e}">${e}</button>`).join(``),k.querySelectorAll(`.filter`).forEach(e=>e.addEventListener(`click`,()=>j(e.dataset.area))),O.innerHTML=e.filter(e=>t===`All`||e.area===t).sort((e,t)=>(t.pick??!1)-(e.pick??!1)).map(e=>b(e)).join(``)}j();var M=document.getElementById(`quiz-root`),N=0,P=[];function F(){++N<n.length?I():function(){let t=e.map(R),n=Math.min(...t.map(e=>e.missing.length)),r=t.filter(e=>e.missing.length===n),i=Math.max(...r.map(e=>e.score)),{p:a,matched:o,missing:s}=x(r.filter(e=>e.score===i))[0];M.innerHTML=`
+    </a>`}var x=e=>[...e].sort(()=>Math.random()-.5),S=document.getElementById(`moods`),C=document.getElementById(`mood-results`),w=document.getElementById(`mood-note`);S.innerHTML=t.map(e=>`<button class="mood" data-mood="${e.id}"><span class="icon">${d[e.icon]}</span>${e.label}</button>`).join(``),S.querySelectorAll(`.mood`).forEach(n=>n.addEventListener(`click`,()=>{S.querySelectorAll(`.mood`).forEach(e=>e.classList.toggle(`active`,e===n));let r=t.find(e=>e.id===n.dataset.mood),i=x(e.filter(e=>e.moods?.includes(r.id))).slice(0,3);w.textContent=r.note??``,w.hidden=!r.note,C.innerHTML=i.length?i.map(e=>b(e)).join(``):`<p class="muted">No spots for this mood yet. Know one? Tell me below!</p>`})),document.getElementById(`picks`).innerHTML=e.filter(e=>e.pick).map(e=>b(e)).join(``);var T=document.getElementById(`suggest-dialog`),E=document.getElementById(`suggest-form`),D=document.getElementById(`suggest-msg`);document.querySelectorAll(`[data-open-suggest]`).forEach(e=>e.addEventListener(`click`,()=>{E.reset(),D.hidden=!0,T.showModal()})),document.getElementById(`close-suggest`).addEventListener(`click`,()=>T.close()),E.addEventListener(`submit`,e=>{e.preventDefault(),D.textContent=`Suggestions aren't open yet. Check back soon!`,D.hidden=!1});var O=document.getElementById(`cafe-root`),k=document.getElementById(`cafe-filters`),A=[`All`,...new Set(e.map(e=>e.area))];function j(t=`All`){k.innerHTML=A.map(e=>`<button class="filter ${e===t?`active`:``}" data-area="${e}">${e}</button>`).join(``),k.querySelectorAll(`.filter`).forEach(e=>e.addEventListener(`click`,()=>j(e.dataset.area))),O.innerHTML=e.filter(e=>t===`All`||e.area===t).sort((e,t)=>(t.pick??!1)-(e.pick??!1)).map(e=>b(e)).join(``)}j();var M=document.getElementById(`quiz-root`),N=0,P=[];function F(){++N<n.length?I():function(){let[{p:t,matched:n,missing:r},...i]=x(e.map(R)).sort((e,t)=>e.missing.length-t.missing.length||t.score-e.score),a=i.slice(0,2);M.innerHTML=`
     <div class="progress"><div style="width:100%"></div></div>
     <p class="eyebrow">All done!</p>
     <h2>Your spot is…</h2>
-    ${s.length?`<p class="note">No café has every must-have you picked yet, so here's the closest one.</p>`:``}
-    <div class="spot-card" style="--pastel: ${m(a)}">
-      ${g(a)}
-      <h3>${a.name}</h3>
-      <p class="spot-town">${[a.town,a.price].filter(Boolean).join(` · `)}</p>
-      ${a.description?`<p>${a.description}</p>`:``}
-      ${o.length?`<div class="chips">${o.map(e=>`<span class="chip">✓ ${e}</span>`).join(``)}</div>`:``}
-      ${s.length?`<div class="chips missing">${s.map(e=>`<span class="chip">✗ No ${e.toLowerCase()}</span>`).join(``)}</div>`:``}
+    ${r.length?`<p class="note">No café has every must-have you picked yet, so here's the closest one.</p>`:``}
+    <div class="spot-card" style="--pastel: ${m(t)}">
+      ${g(t)}
+      <h3>${t.name}</h3>
+      <p class="spot-town">${[t.town,t.price].filter(Boolean).join(` · `)}</p>
+      ${t.description?`<p>${t.description}</p>`:``}
+      ${n.length?`<div class="chips">${n.map(e=>`<span class="chip">✓ ${e}</span>`).join(``)}</div>`:``}
+      ${r.length?`<div class="chips missing">${r.map(e=>`<span class="chip">✗ No ${e.toLowerCase()}</span>`).join(``)}</div>`:``}
       <div class="spot-brand"><img src="${f}logo.svg" alt="" />Saffron Diaries</div>
     </div>
     <div class="quiz-nav">
       <button class="btn btn-ghost" id="restart">Start over</button>
-      <a class="btn btn-primary" href="#cafe/${a.id}">See the café</a>
-    </div>`,document.getElementById(`restart`).addEventListener(`click`,z)}()}function I(){let e=n[N],t=P[N]??(e.multi?[]:null),r=0;M.innerHTML=`
+      <a class="btn btn-primary" href="#cafe/${t.id}">See the café</a>
+    </div>
+    <h3 class="also-title">You might also like…</h3>
+    <div class="results">${a.map(e=>b(e.p,e.matched,e.missing)).join(``)}</div>`,document.getElementById(`restart`).addEventListener(`click`,z)}()}function I(){let e=n[N],t=P[N]??(e.multi?[]:null),r=0;M.innerHTML=`
     <div class="progress"><div style="width:${(N+1)/(n.length+1)*100}%"></div></div>
     <p class="eyebrow">Question ${N+1} of ${n.length}</p>
     <h2>${e.question}</h2>
