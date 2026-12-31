@@ -40,7 +40,9 @@ export const PLACES = [
   },
   {
     id: 'haraz',
-    logo: 'haraz-mug.jpg', // their branded mug, from their DoorDash menu
+    logo: 'haraz-logo.png',
+    logoFit: 'contain',
+    logoBg: '#020202',
     name: 'Haraz Coffee House',
     town: 'New Brunswick',
     area: 'New Brunswick',
@@ -193,8 +195,7 @@ export const PLACES = [
     tags: ['No alcohol served'],
     moods: [],
     price: '$',
-    halal: 'ask',
-    note: 'The shop has said its meat is halal.',
+    halal: 'confirmed',
   },
   {
     id: 'prince-tea-house',
