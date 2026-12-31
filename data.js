@@ -168,6 +168,7 @@ export const PLACES = [
   // ----- Kingston -----
   {
     id: 'seekers-house',
+    logo: 'seekers-house-logo.jpg', // a still from their brand artwork
     name: 'Seekers House',
     town: 'Kingston',
     area: 'Kingston',
