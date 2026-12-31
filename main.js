@@ -54,7 +54,7 @@ function stars(rating) {
   return `<span class="stars" aria-label="${rating} out of 5">${'★'.repeat(full)}${'☆'.repeat(5 - full)}</span> ${rating}`;
 }
 
-function placeCard(p, matched = []) {
+function placeCard(p, matched = [], missing = []) {
   return `
     <a class="card" href="#cafe/${p.id}" style="--pastel: ${pastel(p)}">
       ${arch(p)}
@@ -67,6 +67,7 @@ function placeCard(p, matched = []) {
       ${p.description ? `<p>${p.description}</p>` : ''}
       ${p.note ? `<p class="note">${p.note}</p>` : ''}
       ${matched.length ? `<div class="chips">${matched.map((m) => `<span class="chip">✓ ${m}</span>`).join('')}</div>` : ''}
+      ${missing.length ? `<div class="chips missing">${missing.map((m) => `<span class="chip">✗ No ${m.toLowerCase()}</span>`).join('')}</div>` : ''}
       ${p.rating != null ? `<div class="rating">${stars(p.rating)}</div>` : ''}
     </a>`;
 }
@@ -257,12 +258,12 @@ function scorePlace(p) {
 }
 
 function renderResult() {
-  const scored = PLACES.map(scorePlace);
-  // Cafés with every must-have win; otherwise the one missing the fewest
-  const fewestMissing = Math.min(...scored.map((s) => s.missing.length));
-  const contenders = scored.filter((s) => s.missing.length === fewestMissing);
-  const best = Math.max(...contenders.map((s) => s.score));
-  const { p, matched, missing } = shuffle(contenders.filter((s) => s.score === best))[0];
+  // Cafés with every must-have come first, then the most matches; ties are shuffled
+  const ranked = shuffle(PLACES.map(scorePlace)).sort(
+    (a, b) => a.missing.length - b.missing.length || b.score - a.score,
+  );
+  const [{ p, matched, missing }, ...rest] = ranked;
+  const others = rest.slice(0, 2);
   quizRoot.innerHTML = `
     <div class="progress"><div style="width:100%"></div></div>
     <p class="eyebrow">All done!</p>
@@ -284,7 +285,9 @@ function renderResult() {
     <div class="quiz-nav">
       <button class="btn btn-ghost" id="restart">Start over</button>
       <a class="btn btn-primary" href="#cafe/${p.id}">See the café</a>
-    </div>`;
+    </div>
+    <h3 class="also-title">You might also like…</h3>
+    <div class="results">${others.map((o) => placeCard(o.p, o.matched, o.missing)).join('')}</div>`;
   document.getElementById('restart').addEventListener('click', startQuiz);
 }
 
