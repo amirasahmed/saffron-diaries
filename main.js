@@ -3,7 +3,7 @@ import { PLACES, QUIZ } from './data.js';
 // ---------- Tabs ----------
 function showTab() {
   const id = location.hash.slice(1) || 'home';
-  document.querySelectorAll('.tab').forEach((s) => s.classList.toggle('active', s.id === id));
+  document.querySelectorAll('.tab').forEach((s) => s.classList.toggle('active', s.id === `tab-${id}`));
   document.querySelectorAll('nav a').forEach((a) => a.classList.toggle('active', a.dataset.tab === id));
   window.scrollTo(0, 0);
 }
