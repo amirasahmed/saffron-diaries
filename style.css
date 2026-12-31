@@ -11,6 +11,13 @@
   --saffron: #e3a33b; /* rating stars, logo threads */
   --olive: #7f8466; /* "halal confirmed" badge */
 
+  /* Pastels the gallery cards cycle through */
+  --pastel-1: #fbe3d2; /* peach */
+  --pastel-2: #e3ecf2; /* powder blue */
+  --pastel-3: #ece6f2; /* lilac */
+  --pastel-4: #faf1d6; /* butter */
+  --pastel-5: #e8eee1; /* mint */
+
   /* Roles */
   --text: var(--charcoal);
   --text-on-accent: var(--charcoal);
@@ -114,6 +121,14 @@ h2 { font-size: 2rem; margin: 0 0 8px; }
 .note { font-size: 0.88rem; background: var(--linen); border-left: 3px solid var(--apricot); padding: 6px 10px; border-radius: 6px; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: -8px 0 24px; }
 .filter { font-size: 0.9rem; font-weight: 500; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--border); background: var(--paper); }
+#gallery-root .card { background: var(--pastel); border-color: color-mix(in srgb, var(--pastel) 70%, var(--charcoal) 8%); }
+#gallery-root .card .badge:first-child { background: color-mix(in srgb, var(--pastel) 60%, white); }
+#gallery-root .card .note { background: color-mix(in srgb, var(--pastel) 40%, white); }
+#gallery-root .card:nth-child(5n + 1) { --pastel: var(--pastel-1); }
+#gallery-root .card:nth-child(5n + 2) { --pastel: var(--pastel-2); }
+#gallery-root .card:nth-child(5n + 3) { --pastel: var(--pastel-3); }
+#gallery-root .card:nth-child(5n + 4) { --pastel: var(--pastel-4); }
+#gallery-root .card:nth-child(5n + 5) { --pastel: var(--pastel-5); }
 .rating { margin-top: auto; padding-top: 12px; }
 .stars { color: var(--saffron); letter-spacing: 2px; }
 
