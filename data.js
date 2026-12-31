@@ -72,7 +72,6 @@ export const PLACES = [
     featured: true,
     rating: null,
     price: null,
-    note: 'Reviewers call it halal. Double-check with the café.',
   },
 
   // ----- South Brunswick & Franklin -----
