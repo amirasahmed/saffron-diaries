@@ -127,21 +127,6 @@ export const PLACES = [
     price: null,
   },
 
-  // ----- Princeton -----
-  {
-    id: 'house-of-ihsan',
-    name: 'House of Ihsan',
-    town: 'Princeton',
-    area: 'Princeton',
-    type: 'Café',
-    description: 'Chic and cozy, with rose lattes and fig ricotta toast.',
-    tags: ['Cozy and quiet', 'Brunch'],
-    featured: true,
-    rating: null,
-    price: null,
-    note: "Google shows no hours, so check that it's still open.",
-  },
-
   // ----- Edison -----
   {
     id: 'frappe-joe',
