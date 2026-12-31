@@ -255,7 +255,8 @@ export const PLACES = [
     description: '',
     tags: [],
     moods: [],
-    halal: 'ask',
+    halal: 'not-fully',
+    note: 'Lots of halal options, but not everything is halal, so ask before you order.',
   },
 ];
 
