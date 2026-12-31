@@ -7,7 +7,7 @@
 //
 // Other fields:
 //   area      groups places into the Gallery's filter buttons
-//   featured  true = a Saffron Pick (shown first, with a ⭐ badge)
+//   featured  true = shown first in the Gallery
 //   halal     true = you've confirmed it's halal (shows a green badge)
 //   rating    1–5, e.g. 4.5. Leave null until you've rated it.
 //   price     '$', '$$' or '$$$'. Leave null if you're not sure yet.
@@ -133,8 +133,8 @@ export const PLACES = [
     town: 'Kingston',
     area: 'Kingston',
     type: 'Café',
-    description: "Halva lattes downstairs, a little bookstore upstairs.",
-    tags: [],
+    description: "Halva lattes downstairs, with a little bookstore and a prayer area upstairs.",
+    tags: ['Prayer space nearby'],
     rating: null,
     price: null,
   },

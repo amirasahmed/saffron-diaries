@@ -21,7 +21,6 @@ function placeCard(p, matched = []) {
     <article class="card">
       <div class="card-top">
         <span class="badge">${p.type}</span>
-        ${p.featured ? '<span class="badge badge-pick">⭐ Saffron Pick</span>' : ''}
         ${p.halal ? '<span class="badge badge-halal">✓ Halal confirmed</span>' : ''}
       </div>
       <h3>${p.name}</h3>
