@@ -16,6 +16,7 @@
 //   price        '$', '$$' or '$$$'
 //   note         a heads-up shown on the card
 //   logo         the café's logo in public/photos/, shown in the arch until there are photos
+//   logoFit      'contain' to show the whole logo with padding (for logos with no empty space)
 //   photos       up to 3 files in public/photos/, e.g. ['khyber-1.jpg', 'khyber-2.jpg']
 //   instagram    the café's Instagram profile (a button on its page)
 //   ordered, skip, bestSeat, bringYour, hours   diary page sections
@@ -77,6 +78,8 @@ export const PLACES = [
   // ----- North Brunswick -----
   {
     id: 'shir-chai',
+    logo: 'shir-chai-logo.png',
+    logoFit: 'contain',
     instagram: 'https://www.instagram.com/shirchaico/',
     name: 'Shir Chai Co',
     town: 'North Brunswick',
@@ -108,6 +111,7 @@ export const PLACES = [
   },
   {
     id: 'hejaz',
+    logo: 'hejaz-logo.jpg',
     instagram: 'https://www.instagram.com/hejaz.cafe/',
     name: 'Hejaz Tea and Coffee Lounge',
     town: 'Franklin Park',
