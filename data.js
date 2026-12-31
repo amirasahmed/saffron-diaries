@@ -9,7 +9,8 @@
 //                'confirmed', so don't add those as tags.
 //   moods        which "Dear Diary, today I feel..." buttons it shows up under
 //                'romanticize', 'exam', 'tea', 'sweet', 'late'
-//   halal        'confirmed', 'ask' (ask if halal) or 'not-fully'
+//   halal        'confirmed', 'no-meat' (no meat, no alcohol), 'ask' (ask if halal)
+//                or 'not-fully'
 //   halalChecked when you checked, e.g. 'Dec 2026'
 //   rating       1–5, e.g. 4.5 (hidden until set)
 //   price        '$', '$$' or '$$$'
@@ -31,7 +32,7 @@ export const PLACES = [
     tags: ['Matcha', 'Cozy and quiet', 'Open late (some nights)'],
     moods: ['tea', 'late'],
     price: '$$',
-    halal: 'ask',
+    halal: 'confirmed',
   },
   {
     id: 'haraz',
@@ -43,7 +44,7 @@ export const PLACES = [
     tags: ['Turkish or Yemeni coffee', 'Chai or Adeni tea', 'Middle Eastern-inspired', 'Open late (some nights)'],
     moods: ['romanticize', 'sweet'],
     price: '$$',
-    halal: 'ask',
+    halal: 'confirmed',
   },
   {
     id: 'chai-chenak',
@@ -55,7 +56,7 @@ export const PLACES = [
     tags: ['Chai or Adeni tea'],
     moods: [],
     price: '$',
-    halal: 'ask',
+    halal: 'confirmed',
   },
   {
     id: 'hidden-grounds',
@@ -67,7 +68,7 @@ export const PLACES = [
     tags: ['Cozy and quiet'],
     moods: ['exam'],
     price: '$',
-    halal: 'ask',
+    halal: 'confirmed',
   },
 
   // ----- North Brunswick -----
@@ -99,7 +100,7 @@ export const PLACES = [
     tags: ['Chai or Adeni tea', 'Cozy and quiet'],
     moods: ['exam'],
     price: '$',
-    halal: 'ask',
+    halal: 'confirmed',
   },
   {
     id: 'hejaz',
@@ -154,10 +155,10 @@ export const PLACES = [
     area: 'Kingston',
     type: 'Café & Bookstore',
     description: 'Halva lattes downstairs, with a little bookstore and a prayer area upstairs.',
-    tags: ['Calm and minimal', 'Modern and neutral', 'Prayer space nearby', 'Parking'],
+    tags: ['Calm and minimal', 'Modern and neutral', 'Prayer space nearby', 'Parking', 'No alcohol served'],
     moods: ['romanticize', 'exam'],
     price: '$',
-    halal: 'ask',
+    halal: 'no-meat',
   },
 
   // ----- Edison -----
@@ -168,10 +169,10 @@ export const PLACES = [
     area: 'Edison',
     type: 'Coffee & Desserts',
     description: 'Butterscotch lattes and donuts worth the drive.',
-    tags: [],
+    tags: ['No alcohol served'],
     moods: [],
     price: '$',
-    halal: 'ask',
+    halal: 'no-meat',
   },
   {
     id: 'prince-tea-house',
@@ -183,7 +184,7 @@ export const PLACES = [
     tags: ['Open late (some nights)', 'Outlets'],
     moods: [],
     halal: 'not-fully',
-    note: 'Not everything on the menu is halal, so ask before you order.',
+    note: 'Only a few things on the menu are halal, so ask before you order.',
   },
 ];
 

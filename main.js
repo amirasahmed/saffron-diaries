@@ -40,12 +40,11 @@ function arch(p, photo = p.photos?.[0]) {
 
 const HALAL = {
   confirmed: { label: '✓ Halal confirmed', cls: 'halal-yes' },
+  'no-meat': { label: 'No meat, no alcohol', cls: 'halal-nomeat' },
   ask: { label: 'Ask if halal', cls: 'halal-ask' },
   'not-fully': { label: 'Not fully halal', cls: 'halal-no' },
 };
-// Confirmed cafés don't need a badge; the others get a heads-up
 const halalBadge = (p) => {
-  if (p.halal === 'confirmed') return '';
   const h = HALAL[p.halal] ?? HALAL.ask;
   return `<span class="badge ${h.cls}">${h.label}</span>`;
 };
@@ -168,7 +167,7 @@ function renderCafePage(p) {
       ${section('Bring your…', p.bringYour)}
       ${p.note ? `<p class="note">${p.note}</p>` : ''}
       <dl class="facts">
-        ${p.halal !== 'confirmed' ? `<div><dt>Halal</dt><dd>${halalBadge(p)}${p.halalChecked ? ` <span class="checked">checked ${p.halalChecked}</span>` : ''}</dd></div>` : ''}
+        <div><dt>Halal</dt><dd>${halalBadge(p)}${p.halalChecked ? ` <span class="checked">checked ${p.halalChecked}</span>` : ''}</dd></div>
         <div><dt>Town</dt><dd>${p.town}</dd></div>
         ${p.hours ? `<div><dt>Hours</dt><dd>${p.hours}</dd></div>` : ''}
         ${p.rating != null ? `<div><dt>Rating</dt><dd>${stars(p.rating)}</dd></div>` : ''}
