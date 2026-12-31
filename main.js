@@ -39,7 +39,7 @@ function arch(p, photo = p.photos?.[0]) {
 
 const HALAL = {
   confirmed: { label: '✓ Halal confirmed', cls: 'halal-yes' },
-  ask: { label: 'Ask the café', cls: 'halal-ask' },
+  ask: { label: 'Ask if halal', cls: 'halal-ask' },
   'not-fully': { label: 'Not fully halal', cls: 'halal-no' },
 };
 // Confirmed cafés don't need a badge; the others get a heads-up
@@ -102,11 +102,13 @@ document.getElementById('picks').innerHTML = PLACES.filter((p) => p.pick)
 const dialog = document.getElementById('suggest-dialog');
 const form = document.getElementById('suggest-form');
 const formMsg = document.getElementById('suggest-msg');
-document.getElementById('open-suggest').addEventListener('click', () => {
-  form.reset();
-  formMsg.hidden = true;
-  dialog.showModal();
-});
+document.querySelectorAll('[data-open-suggest]').forEach((btn) =>
+  btn.addEventListener('click', () => {
+    form.reset();
+    formMsg.hidden = true;
+    dialog.showModal();
+  }),
+);
 document.getElementById('close-suggest').addEventListener('click', () => dialog.close());
 form.addEventListener('submit', (e) => {
   e.preventDefault();

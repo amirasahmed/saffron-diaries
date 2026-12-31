@@ -96,6 +96,13 @@ h2 { font-size: 2rem; margin: 0 0 8px; }
   font: inherit; font-weight: 500; padding: 10px 16px; border-radius: 999px; cursor: pointer; color: var(--text);
   border: 1.5px solid var(--border); background: var(--paper); transition: background 0.15s;
 }
+.halal-info { background: var(--pastel-5); border-radius: 22px; padding: 32px; }
+.halal-info .lede { margin-bottom: 18px; max-width: 640px; }
+.halal-legend { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 12px; }
+.halal-legend li { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; line-height: 1.5; }
+.halal-legend .badge { font-size: 0.85rem; padding: 5px 12px; min-width: 9.5rem; text-align: center; }
+.fine-print { font-size: 0.9rem; margin: 0; }
+.link-btn { font: inherit; font-weight: 600; color: inherit; background: none; border: none; padding: 0; text-decoration: underline; cursor: pointer; }
 .why { background: var(--paper); border: 1.5px solid var(--border); border-radius: 22px; padding: 32px; }
 .why p { line-height: 1.7; margin: 10px 0 0; max-width: 680px; }
 .suggest { text-align: center; background: var(--linen-deep); border-radius: 22px; padding: 40px 24px; }
@@ -220,7 +227,7 @@ footer { background: var(--linen-deep); text-align: center; padding: 28px 16px; 
   .hero { grid-template-columns: 1fr; padding: 36px 24px; }
   .hero-art { width: 200px; height: 200px; }
   .home-block { margin-top: 40px; }
-  .why { padding: 24px; }
+  .why, .halal-info { padding: 24px; }
   .diary { padding: 28px 20px 28px 36px; }
   .diary::before { left: 20px; }
   .diary-photos { grid-template-columns: 1fr 1fr; }

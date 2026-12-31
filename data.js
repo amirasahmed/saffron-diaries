@@ -9,7 +9,7 @@
 //                'confirmed', so don't add those as tags.
 //   moods        which "Dear Diary, today I feel..." buttons it shows up under
 //                'romanticize', 'exam', 'tea', 'sweet', 'late'
-//   halal        'confirmed', 'ask' (ask the café) or 'not-fully'
+//   halal        'confirmed', 'ask' (ask if halal) or 'not-fully'
 //   halalChecked when you checked, e.g. 'Dec 2026'
 //   rating       1–5, e.g. 4.5 (hidden until set)
 //   price        '$', '$$' or '$$$'
