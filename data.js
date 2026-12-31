@@ -317,6 +317,7 @@ export const SUGGEST_EMAIL = '';
 // Icons are names from icons.js.
 // The Find My Spot quiz. `multi: true` lets people pick more than one answer;
 // `mustHave: true` answers are requirements, not just preferences;
+// `only: true` on an answer means picking it shows only the cafés that match it;
 // `green: true` gives an answer the green (mint) color.
 export const QUIZ = [
   {
@@ -342,7 +343,7 @@ export const QUIZ = [
   {
     question: 'Pick your aesthetic',
     options: [
-      { label: 'Pink and girly', icon: 'bow' },
+      { label: 'Pink and girly', icon: 'bow', only: true },
       { label: 'Plants everywhere', icon: 'plant' },
       { label: 'Modern and neutral', icon: 'lamp' },
       { label: 'Vintage', icon: 'radio' },

@@ -325,6 +325,12 @@ function knownMissing(p, answer) {
   return null;
 }
 
+// Rarer answers say more about what someone wants, so they count for more
+const answerWeight = (q, answer) => {
+  const matches = PLACES.filter((p) => hasAnswer(p, q, answer)).length || 1;
+  return Math.log((PLACES.length + 1) / matches);
+};
+
 function scorePlace(p) {
   let score = 0;
   const matched = [];
@@ -332,7 +338,7 @@ function scorePlace(p) {
   ASKED.forEach((q, i) => {
     for (const answer of [answers[i] ?? []].flat()) {
       if (hasAnswer(p, q, answer)) {
-        score += 1;
+        score += answerWeight(q, answer);
         matched.push(answer);
       } else if (q.mustHave) {
         missing.push(knownMissing(p, answer) ?? `Not sure about ${answer.toLowerCase()}, ask the café`);
@@ -343,9 +349,14 @@ function scorePlace(p) {
 }
 
 function renderResult() {
-  // Cafés with every must-have come first, then the most matches; ties are shuffled
-  const ranked = shuffle(PLACES.map(scorePlace)).sort(
-    (a, b) => a.missing.length - b.missing.length || b.score - a.score,
+  // An "only" answer (like Pink and girly) limits the results to cafés that match it
+  const onlyPicks = ASKED.flatMap((q, i) =>
+    q.options.filter((o) => o.only && [answers[i] ?? []].flat().includes(o.label)).map((o) => ({ q, label: o.label })),
+  );
+  const pool = onlyPicks.length ? PLACES.filter((p) => onlyPicks.every(({ q, label }) => hasAnswer(p, q, label))) : PLACES;
+  // Cafés with every must-have come first, then the best matches; ties are shuffled
+  const ranked = shuffle(pool.map(scorePlace)).sort(
+    (a, b) => (onlyPicks.length ? 0 : a.missing.length - b.missing.length) || b.score - a.score,
   );
   const [{ p, matched, missing }, ...rest] = ranked;
   const others = rest.slice(0, 2);
@@ -360,7 +371,7 @@ function renderResult() {
     <p class="eyebrow">All done!</p>
     <h2>Your spot is…</h2>
     ${
-      missing.length
+      missing.length && !onlyPicks.length
         ? `<p class="note">I'm not sure any café has every must-have you picked, so here's the closest one.</p>`
         : ''
     }
@@ -377,8 +388,12 @@ function renderResult() {
       <button class="btn btn-ghost" id="restart">Start over</button>
       <a class="btn btn-primary" href="#cafe/${p.id}">See the café</a>
     </div>
-    <h3 class="also-title">You might also like…</h3>
-    <div class="results">${others.map((o) => placeCard(o.p, o.matched, o.missing)).join('')}</div>`;
+    ${
+      others.length
+        ? `<h3 class="also-title">You might also like…</h3>
+    <div class="results">${others.map((o) => placeCard(o.p, o.matched, o.missing)).join('')}</div>`
+        : ''
+    }`;
   document.getElementById('restart').addEventListener('click', startQuiz);
 }
 
