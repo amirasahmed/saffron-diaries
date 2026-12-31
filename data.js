@@ -68,7 +68,7 @@ export const PLACES = [
     tags: ['Cozy and quiet'],
     moods: ['exam'],
     price: '$',
-    halal: 'confirmed',
+    halal: 'not-fully',
   },
 
   // ----- North Brunswick -----
