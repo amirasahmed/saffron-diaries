@@ -183,6 +183,8 @@ export const PLACES = [
   // ----- Edison -----
   {
     id: 'frappe-joe',
+    logo: 'frappe-joe-logo.png',
+    logoFit: 'contain',
     name: 'Frappe Joe Coffee',
     town: 'Edison',
     area: 'Edison',
