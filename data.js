@@ -10,7 +10,7 @@
 //                Budget comes from `price`, and 'Fully halal menu' from halal:
 //                'confirmed', so don't add those as tags.
 //   moods        which "Dear Diary, today I feel..." buttons it shows up under
-//                'romanticize', 'exam', 'tea', 'sweet', 'late'
+//                'exam', 'tea', 'sweet', 'late'
 //   halal        'confirmed', 'no-meat' (no meat, no alcohol), 'ask' (ask if halal)
 //                or 'not-fully'
 //   halalChecked when you checked, e.g. 'Dec 2026'
@@ -61,7 +61,7 @@ export const PLACES = [
     type: 'Coffee House',
     description: 'Adeni chai, comfy chairs, and a very serious pistachio milk cake.',
     tags: ['Iced latte', 'Turkish or Yemeni coffee', 'Chai or Adeni tea', 'Middle Eastern-inspired', 'Open late (some nights)'],
-    moods: ['romanticize', 'sweet'],
+    moods: ['sweet'],
     price: '$$',
     halal: 'confirmed',
   },
@@ -143,7 +143,7 @@ export const PLACES = [
     description: "Pure elegance: the scent of oud, stunning latte art, and a room so beautiful you won't want to leave.",
     pick: true,
     tags: ['Iced latte', 'Chai or Adeni tea', 'Fancy', 'Middle Eastern-inspired', 'Besties', 'Open late (some nights)'],
-    moods: ['romanticize', 'tea'],
+    moods: ['tea'],
     price: '$',
     halal: 'ask',
   },
@@ -205,7 +205,7 @@ export const PLACES = [
     type: 'Café & Bookstore',
     description: 'Halva lattes downstairs, with a little bookstore and a prayer area upstairs.',
     tags: ['Iced latte', 'Calm and minimal', 'Modern and neutral', 'Prayer space nearby', 'Parking', 'No alcohol served'],
-    moods: ['romanticize', 'exam'],
+    moods: ['exam'],
     price: '$',
     halal: 'no-meat',
   },
@@ -294,11 +294,23 @@ export const PLACES = [
     moods: ['sweet'],
     halal: 'ask',
   },
+
+  // ----- Highland Park -----
+  {
+    id: 'laila-sweets',
+    name: 'Laila Sweets',
+    town: 'Highland Park',
+    area: 'Highland Park',
+    type: 'Sweets',
+    description: '',
+    tags: ['Pink and girly'],
+    moods: [],
+    halal: 'ask',
+  },
 ];
 
 // "Dear Diary, today I feel..." buttons on the homepage. `note` shows above the matches.
 export const MOODS = [
-  { id: 'romanticize', label: 'like romanticizing my life', icon: 'tulip' },
   { id: 'exam', label: 'stressed, I have an exam', icon: 'book' },
   { id: 'tea', label: 'like I have tea to spill', icon: 'teapot' },
   { id: 'sweet', label: 'like a sweet treat', icon: 'cake' },
