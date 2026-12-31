@@ -236,10 +236,10 @@ export const QUIZ = [
   {
     question: "Who's coming?",
     options: [
-      { label: 'Just me', icon: 'person' },
-      { label: 'Besties', icon: 'besties' },
-      { label: 'Family with kids', icon: 'family' },
-      { label: 'My spouse', icon: 'rings' },
+      { label: 'Just me', icon: 'cup' },
+      { label: 'Besties', icon: 'cheers' },
+      { label: 'Family with kids', icon: 'bigLittleCups' },
+      { label: 'My spouse', icon: 'cupsHeart' },
       { label: 'Study group', icon: 'books' },
     ],
   },

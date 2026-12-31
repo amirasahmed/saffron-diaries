@@ -16,28 +16,19 @@ const steam = (x) => `<path d="M${x} 9c-1.2-1.4 1.2-2.4 0-4.2M${x + 4} 9c-1.2-1.
 const moon = `<path d="M20 5.5a10.5 10.5 0 1 0 6.5 17.2A8.5 8.5 0 0 1 20 5.5z" ${shape(C.butter)}/>
   <path d="M8 6.5l.6 1.4 1.4.6-1.4.6L8 10.5l-.6-1.4L6 8.5l1.4-.6z" fill="${INK}"/>`;
 
-// A little person with a face. variant 'hijab' or 'hair'; x, y, scale place them.
-const BLUSH = '#f2a7a5';
-const HAIR = '#5b4636';
-function girl({ variant = 'hijab', x = 0, y = 0, scale = 1, scarf = C.pink, top = C.blue }) {
-  const w = (1.5 / scale).toFixed(2);
-  const st = (fill) => `fill="${fill}" stroke="${INK}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`;
-  const head =
-    variant === 'hijab'
-      ? `<path d="M9 15c0-5 3-8.5 7-8.5s7 3.5 7 8.5c0 3-1.2 5.3-3 6.5h-8c-1.8-1.2-3-3.5-3-6.5z" ${st(scarf)}/>
-         <ellipse cx="16" cy="14.8" rx="4.2" ry="4.6" ${st(C.peach)}/>`
-      : `<circle cx="16" cy="6.2" r="2.6" ${st(HAIR)}/>
-         <path d="M10 15.5c0-5.2 2.7-8.6 6-8.6s6 3.4 6 8.6v4.5H10z" ${st(HAIR)}/>
-         <ellipse cx="16" cy="14.8" rx="4.2" ry="4.6" ${st(C.peach)}/>
-         <path d="M11.9 13.2c.4-2.9 2-4.3 4.1-4.3s3.7 1.4 4.1 4.3c-2.4-1.1-5.8-1.1-8.2 0z" fill="${HAIR}"/>`;
+// A mug for the "Who's coming?" icons; x, y, scale place it.
+function mug({ fill, x = 0, y = 0, scale = 1, steam = true }) {
+  const w = (1.8 / scale).toFixed(2);
+  const st = (f) => `fill="${f}" stroke="${INK}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`;
+  const ln = `fill="none" stroke="${INK}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`;
   return `<g transform="translate(${x} ${y}) scale(${scale})">
-    <path d="M7 28c0-5.5 4-8.5 9-8.5s9 3 9 8.5z" ${st(top)}/>
-    ${head}
-    <circle cx="14.4" cy="14.5" r=".85" fill="${INK}"/><circle cx="17.6" cy="14.5" r=".85" fill="${INK}"/>
-    <path d="M14.9 16.8c.6.6 1.6.6 2.2 0" fill="none" stroke="${INK}" stroke-width="${(1.2 / scale).toFixed(2)}" stroke-linecap="round"/>
-    <circle cx="13.1" cy="16.5" r=".85" fill="${BLUSH}"/><circle cx="18.9" cy="16.5" r=".85" fill="${BLUSH}"/>
+    ${steam ? `<path d="M13 9.5c-1.1-1.3 1.1-2.2 0-3.9M17 9.5c-1.1-1.3 1.1-2.2 0-3.9" ${ln}/>` : ''}
+    <path d="M21 14.5h1.6a2.9 2.9 0 0 1 0 5.8H21" ${ln}/>
+    <path d="M8.5 12.5h12.5v7.5a5.5 5.5 0 0 1-5.5 5.5h-1.5A5.5 5.5 0 0 1 8.5 20z" ${st(fill)}/>
   </g>`;
 }
+const smallHeart = (x, y, scale) =>
+  `<g transform="translate(${x} ${y}) scale(${scale})"><path d="M16 26s-9.5-5.6-9.5-12.2A5 5 0 0 1 16 11a5 5 0 0 1 9.5 2.8C25.5 20.4 16 26 16 26z" fill="${C.pink}" stroke="${INK}" stroke-width="${(1.8 / scale).toFixed(2)}" stroke-linejoin="round"/></g>`;
 
 export const ICONS = {
   // "Dear Diary" moods
@@ -117,14 +108,18 @@ export const ICONS = {
     <path d="M16 9v14M9.5 15.5h13" stroke="${INK}" stroke-width="1.2" stroke-linecap="round"/>
     <path d="M12 23h8l-1 3h-6z" ${shape(C.cream)}/>`),
 
-  // Who's coming
-  person: svg(`${girl({ variant: 'hijab', scarf: C.pink, top: C.blue })}`),
-  besties: svg(`${girl({ variant: 'hijab', x: -1.4, y: 7.8, scale: 0.72, scarf: C.pink, top: C.butter })}
-    ${girl({ variant: 'hair', x: 10.4, y: 7.8, scale: 0.72, top: C.blue })}`),
-  family: svg(`${girl({ variant: 'hijab', x: -2.4, y: 5, scale: 0.82, scarf: C.mint, top: C.blue })}
-    ${girl({ variant: 'hair', x: 13.2, y: 12.6, scale: 0.55, top: C.pink })}`),
-  rings: svg(`<circle cx="12.5" cy="19" r="6.5" ${line}/><circle cx="19.5" cy="19" r="6.5" ${line}/>
-    <path d="M12.5 12.5l-2-2.5 2-2.5 2 2.5z" ${shape(C.butter)}/>`),
+  // Who's coming (cups instead of people)
+  cup: svg(`${mug({ fill: C.peach, x: 0.5, y: 2 })}
+    <path d="M8 28h16" ${line}/>`),
+  cheers: svg(`<g transform="rotate(-14 9 20)">${mug({ fill: C.pink, x: -3, y: 6, scale: 0.72, steam: false })}</g>
+    <g transform="rotate(14 23 20)">${mug({ fill: C.butter, x: 11, y: 6, scale: 0.72, steam: false })}</g>
+    <path d="M16 4l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" fill="${INK}"/>`),
+  bigLittleCups: svg(`${mug({ fill: C.blue, x: -3, y: 3, scale: 0.85 })}
+    ${mug({ fill: C.pink, x: 14, y: 12, scale: 0.55, steam: false })}
+    <path d="M4 28h24" ${line}/>`),
+  cupsHeart: svg(`${mug({ fill: C.peach, x: -3, y: 8, scale: 0.66, steam: false })}
+    ${mug({ fill: C.blue, x: 12, y: 8, scale: 0.66, steam: false })}
+    ${smallHeart(9.5, 0, 0.42)}`),
   books: svg(`<rect x="5.5" y="21.5" width="21" height="5" rx="1.2" ${shape(C.blue)}/>
     <rect x="7.5" y="16.5" width="18" height="5" rx="1.2" ${shape(C.pink)}/>
     <rect x="6.5" y="11.5" width="18" height="5" rx="1.2" transform="rotate(-5 15.5 14)" ${shape(C.butter)}/>`),
