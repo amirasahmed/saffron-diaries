@@ -22,11 +22,13 @@
 //                public/photos/, e.g. ['khyber-inside.jpg']. Hidden when empty.
 //   photos       up to 3 files in public/photos/, e.g. ['khyber-1.jpg', 'khyber-2.jpg']
 //   instagram    the café's Instagram profile (a button on its page)
+//   menu         link to the café's menu (a button on its page)
 //   ordered, skip, bestSeat, bringYour, hours   diary page sections
 export const PLACES = [
   // ----- New Brunswick -----
   {
     id: 'khyber',
+    menu: 'https://www.doordash.com/store/khyber-coffee-&-tea-house-new-brunswick-26068524/',
     logo: 'khyber-logo.jpg',
     peek: ['khyber-peek-1.jpg', 'khyber-peek-2.jpg', 'khyber-peek-3.jpg'],
     instagram: 'https://www.instagram.com/drink.khyber/',
@@ -58,6 +60,7 @@ export const PLACES = [
   },
   {
     id: 'chai-chenak',
+    menu: 'https://chaichenakcafe.com/#cafe_menu',
     logo: 'chai-chenak-logo.png',
     logoFit: 'contain',
     logoBg: '#c69c6d',
@@ -73,6 +76,7 @@ export const PLACES = [
   },
   {
     id: 'hidden-grounds',
+    menu: 'https://order.online/store/hidden-grounds-coffee-new-brunswick-625379/',
     logo: 'hidden-grounds-logo.png',
     logoFit: 'contain',
     name: 'Hidden Grounds',
@@ -90,6 +94,7 @@ export const PLACES = [
   // ----- North Brunswick -----
   {
     id: 'shir-chai',
+    menu: 'https://shirchaico.com/menu/',
     logo: 'shir-chai-logo.png',
     logoFit: 'contain',
     instagram: 'https://www.instagram.com/shirchaico/',
@@ -108,6 +113,7 @@ export const PLACES = [
   // ----- South Brunswick & Franklin -----
   {
     id: 'manzil',
+    menu: 'https://www.ubereats.com/store/manzil-cafe-3010-state-route-27/ofhN_SKtQvCkQ0yT-wLACQ',
     logo: 'manzil-logo.png',
     instagram: 'https://www.instagram.com/manzil.cafe/',
     name: 'Manzil Cafe',
@@ -123,6 +129,7 @@ export const PLACES = [
   },
   {
     id: 'hejaz',
+    menu: 'https://hejazcafe.com/#menu',
     logo: 'hejaz-logo.jpg',
     instagram: 'https://www.instagram.com/hejaz.cafe/',
     name: 'Hejaz Tea and Coffee Lounge',
@@ -188,6 +195,7 @@ export const PLACES = [
   // ----- Edison -----
   {
     id: 'frappe-joe',
+    menu: 'https://www.toasttab.com/local/order/frappe-joe-coffee',
     logo: 'frappe-joe-logo.png',
     logoFit: 'contain',
     name: 'Frappe Joe Coffee',
@@ -202,6 +210,7 @@ export const PLACES = [
   },
   {
     id: 'prince-tea-house',
+    menu: 'https://www.princeteahouse.com/our-signature-menu',
     logo: 'prince-tea-house-logo.png',
     logoFit: 'contain',
     logoBg: '#fefbf6',

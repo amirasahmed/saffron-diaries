@@ -178,6 +178,7 @@ function renderCafePage(p) {
       ${p.peek?.length ? peekSection(p) : ''}
       <div class="diary-links">
         <a class="btn btn-primary" href="${maps}" target="_blank" rel="noopener">Open in Google Maps</a>
+        ${p.menu ? `<a class="btn btn-ghost" href="${p.menu}" target="_blank" rel="noopener">See the menu</a>` : ''}
         ${p.instagram && !p.peek?.length ? `<a class="btn btn-ghost" href="${p.instagram}" target="_blank" rel="noopener">See them on Instagram</a>` : ''}
       </div>
     </article>`;
