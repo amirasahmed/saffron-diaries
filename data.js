@@ -243,6 +243,7 @@ export const PLACES = [
   // ----- Metuchen -----
   {
     id: 'faraani',
+    instagram: 'https://www.instagram.com/faraanicafe/',
     logo: 'faraani-logo.png',
     name: 'Faraani Cafe',
     town: 'Metuchen',
