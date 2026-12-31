@@ -121,6 +121,7 @@
       <div class="card-top">
         <span class="badge">${e.type}</span>
         ${y(e)}
+        ${e.peek?.length?`<span class="badge photos-badge">See photos</span>`:``}
       </div>
       <h3>${e.name}</h3>
       <p class="muted">${[e.town,e.price].filter(Boolean).join(` · `)}</p>
