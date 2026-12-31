@@ -19,6 +19,8 @@ function stars(rating) {
 function placeCard(p, matched = []) {
   return `
     <article class="card">
+      ${p.photo ? `<img class="card-photo" src="${import.meta.env.BASE_URL}photos/${p.photo}" alt="${p.name}" loading="lazy" />` : ''}
+      ${p.photoCredit ? `<p class="photo-credit">Photo: ${p.photoCredit}</p>` : ''}
       <div class="card-top">
         <span class="badge">${p.type}</span>
         ${p.halal ? '<span class="badge badge-halal">✓ Halal confirmed</span>' : ''}

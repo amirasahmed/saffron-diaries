@@ -12,6 +12,8 @@
 //   rating    1–5, e.g. 4.5. Leave null until you've rated it.
 //   price     '$', '$$' or '$$$'. Leave null if you're not sure yet.
 //   note      a heads-up shown on the card, e.g. "call ahead"
+//   photo     a file in public/photos/, e.g. 'khyber.jpg' (shown at the top of the card)
+//   photoCredit  who took the photo, e.g. 'Khyber Coffee & Tea House' (optional)
 export const PLACES = [
   // ----- New Brunswick -----
   {
