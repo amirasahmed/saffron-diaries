@@ -16,7 +16,7 @@
 //   price        '$', '$$' or '$$$'
 //   note         a heads-up shown on the card
 //   photos       up to 3 files in public/photos/, e.g. ['khyber-1.jpg', 'khyber-2.jpg']
-//   instagram    the café's Instagram profile, shown as "A peek inside" on its page
+//   instagram    the café's Instagram profile (a button on its page)
 //   ordered, skip, bestSeat, bringYour, hours   diary page sections
 export const PLACES = [
   // ----- New Brunswick -----
