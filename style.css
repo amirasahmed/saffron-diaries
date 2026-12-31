@@ -7,7 +7,7 @@
   --olive: #8a9270; /* halal confirmed */
 
   /* Tints mixed from the palette */
-  --muted: color-mix(in srgb, var(--ink) 72%, var(--cream));
+  --muted: color-mix(in srgb, var(--ink) 65%, var(--cream));
   --card: #fffdf8;
   --line: color-mix(in srgb, var(--rose) 45%, var(--cream));
   --rose-soft: color-mix(in srgb, var(--rose) 40%, var(--cream));
@@ -37,7 +37,7 @@ nav a {
   text-decoration: none; padding: 8px 14px; border-radius: 999px; font-weight: 500; color: var(--muted);
 }
 nav a:hover { color: var(--ink); }
-nav a.active { background: var(--ink); color: var(--cream); }
+nav a.active { background: var(--saffron); color: var(--ink); }
 
 /* Tabs */
 .tab { display: none; padding: 32px 0 64px; }
@@ -54,12 +54,12 @@ h2 { font-size: 2rem; margin: 0 0 8px; }
 /* Buttons */
 .btn {
   display: inline-block; padding: 12px 22px; border-radius: 999px; font: inherit; font-weight: 600;
-  text-decoration: none; cursor: pointer; border: 2px solid var(--ink);
+  text-decoration: none; cursor: pointer; border: 2px solid var(--rose);
 }
 .btn-primary { background: var(--saffron); border-color: var(--saffron); color: var(--ink); }
 .btn-primary:hover { background: color-mix(in srgb, var(--saffron) 85%, white); border-color: color-mix(in srgb, var(--saffron) 85%, white); }
 .btn-ghost { background: transparent; }
-.btn-ghost:hover { background: var(--ink); color: var(--cream); }
+.btn-ghost:hover { background: var(--rose-soft); }
 
 /* Quiz */
 .quiz-card {
@@ -101,7 +101,7 @@ h2 { font-size: 2rem; margin: 0 0 8px; }
   border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
 }
 .filter:hover { border-color: var(--saffron); }
-.filter.active { background: var(--ink); border-color: var(--ink); color: var(--cream); }
+.filter.active { background: var(--rose); border-color: var(--rose); }
 .muted { color: var(--muted); }
 .rating { margin-top: auto; padding-top: 12px; }
 .stars { color: var(--saffron); letter-spacing: 2px; }
