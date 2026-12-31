@@ -151,6 +151,17 @@ export const PLACES = [
     price: '$',
     halal: 'ask',
   },
+  {
+    id: 'pink-pistachio',
+    name: 'Pink Pistachio Cafe',
+    town: 'Somerset',
+    area: 'South Brunswick & Franklin',
+    type: 'Café',
+    description: '',
+    tags: ['No alcohol served'],
+    moods: [],
+    halal: 'confirmed',
+  },
 
   // ----- East Brunswick -----
   {
@@ -214,6 +225,19 @@ export const PLACES = [
     moods: [],
     halal: 'not-fully',
     note: 'Only a few things on the menu are halal, so ask before you order.',
+  },
+
+  // ----- Metuchen -----
+  {
+    id: 'faraani',
+    name: 'Faraani Cafe',
+    town: 'Metuchen',
+    area: 'Metuchen',
+    type: 'Café',
+    description: '',
+    tags: ['No alcohol served'],
+    moods: [],
+    halal: 'confirmed',
   },
 ];
 
