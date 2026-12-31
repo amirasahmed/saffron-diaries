@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400"><style>@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;display=swap');</style><defs>
+    <linearGradient id="l3bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2CF7A"/><stop offset=".55" stop-color="#B4822B"/><stop offset="1" stop-color="#F2CF7A"/></linearGradient>
+    <linearGradient id="l3bt" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#E8962E"/><stop offset="1" stop-color="#C93A2A"/></linearGradient>
+    <linearGradient id="l3bpt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9B5592"/><stop offset="1" stop-color="#5C2550"/></linearGradient>
+    <radialGradient id="l3bglow" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#FCEDE9"/><stop offset="1" stop-color="#F8DDD7"/></radialGradient>
+    <pattern id="l3bpat" width="26" height="26" patternUnits="userSpaceOnUse"><polygon points="13.00,7.00 14.22,10.04 17.24,8.76 15.96,11.78 19.00,13.00 15.96,14.22 17.24,17.24 14.22,15.96 13.00,19.00 11.78,15.96 8.76,17.24 10.04,14.22 7.00,13.00 10.04,11.78 8.76,8.76 11.78,10.04" fill="#F2CF7A"/></pattern>
+  </defs>
+    <g transform="rotate(22.5 200 200)">
+      <rect x="62" y="62" width="276" height="276" rx="14" fill="#5C2550"/>
+      <rect x="62" y="62" width="276" height="276" rx="14" fill="#5C2550" transform="rotate(45 200 200)"/>
+    </g>
+    <circle cx="368.1" cy="269.6" r="5" fill="url(#l3bg)"/><circle cx="269.6" cy="368.1" r="5" fill="url(#l3bg)"/><circle cx="130.4" cy="368.1" r="5" fill="url(#l3bg)"/><circle cx="31.9" cy="269.6" r="5" fill="url(#l3bg)"/><circle cx="31.9" cy="130.4" r="5" fill="url(#l3bg)"/><circle cx="130.4" cy="31.9" r="5" fill="url(#l3bg)"/><circle cx="269.6" cy="31.9" r="5" fill="url(#l3bg)"/><circle cx="368.1" cy="130.4" r="5" fill="url(#l3bg)"/>
+    <circle cx="200" cy="200" r="150" fill="none" stroke="url(#l3bg)" stroke-width="3"/>
+    <circle cx="200" cy="200" r="142" fill="#F8DDD7"/>
+    <circle cx="200" cy="200" r="142" fill="url(#l3bpat)" opacity=".18"/>
+    <circle cx="200" cy="200" r="134" fill="none" stroke="#5C2550" stroke-width="1.2" stroke-dasharray="2 5" stroke-linecap="round"/>
+    <g transform="translate(132 62) scale(.68)"><g transform="translate(0 8)">
+    <path d="M100 172 L94 192 L100 186 L106 192 L100 172Z" fill="#C93A2A"/>
+    <path d="M10 88 L20 82 V150 C52 142 82 146 100 158 C118 146 148 142 180 150 V82 L190 88 V164 C156 156 122 160 100 172 C78 160 44 156 10 164Z" fill="#5C2550" stroke="url(#l3bg)" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M100 84 C80 70 46 68 20 78 V152 C46 144 80 146 100 158Z" fill="#FFF9F5" stroke="url(#l3bg)" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M100 84 C120 70 154 68 180 78 V152 C154 144 120 146 100 158Z" fill="#FFF9F5" stroke="url(#l3bg)" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M100 84 V158" stroke="#B4822B" stroke-width="2"/>
+    <path d="M32 98 C52 92 74 92 90 98" fill="none" stroke="#B4822B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/><path d="M32 110 C52 104 74 104 90 110" fill="none" stroke="#B4822B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/><path d="M32 122 C52 116 74 116 90 122" fill="none" stroke="#B4822B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/><path d="M32 134 C52 128 74 128 90 134" fill="none" stroke="#B4822B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/><path d="M32 146 C52 140 74 140 90 146" fill="none" stroke="#B4822B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/>
+    <path d="M110 98 C126 92 150 92 168 98" fill="none" stroke="#B4822B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/><path d="M110 110 C126 104 150 104 168 110" fill="none" stroke="#B4822B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/>
+    <polygon points="140.00,119.00 142.68,125.53 149.19,122.81 146.47,129.32 153.00,132.00 146.47,134.68 149.19,141.19 142.68,138.47 140.00,145.00 137.32,138.47 130.81,141.19 133.53,134.68 127.00,132.00 133.53,129.32 130.81,122.81 137.32,125.53" fill="none" stroke="#C93A2A" stroke-width="1.8"/>
+    <circle cx="140" cy="132" r="3" fill="#C93A2A"/>
+    <g transform="translate(100 86) scale(.48) translate(-100 -150)">
+    <path d="M100 150 C70 128 70 80 100 46 C130 80 130 128 100 150Z" fill="#5C2550" transform="rotate(-52 100 150) scale(1 .95)" />
+    <path d="M100 150 C70 128 70 80 100 46 C130 80 130 128 100 150Z" fill="#5C2550" transform="rotate(52 100 150) scale(1 .95)" />
+    <g transform="rotate(-24 100 150)"><path d="M100 150 C70 128 70 80 100 46 C130 80 130 128 100 150Z" fill="url(#l3bpt)" stroke="#5C2550" stroke-width="1.5"/></g>
+    <g transform="rotate(24 100 150)"><path d="M100 150 C70 128 70 80 100 46 C130 80 130 128 100 150Z" fill="url(#l3bpt)" stroke="#5C2550" stroke-width="1.5"/></g>
+    <path d="M118 140 C98 132 92 112 100 54" fill="none"/>
+    <path d="M110 124 L105 92 M90 124 L95 92" fill="none" stroke="#F2CF7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="105" cy="90" r="3" fill="#F2CF7A"/><circle cx="95" cy="90" r="3" fill="#F2CF7A"/>
+    <path d="M100 140 C98 116 88 94 76 74" fill="none" stroke="#C93A2A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M100 140 C100 112 100 88 100 62" fill="none" stroke="#C93A2A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M100 140 C102 116 112 94 124 74" fill="none" stroke="#C93A2A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M0 0 C-4.5 -3 -5.5 -11 -2.2 -15 L2.2 -15 C5.5 -11 4.5 -3 0 0Z" fill="#C93A2A" transform="translate(76 74) rotate(-34) scale(1.2)"/><path d="M0 0 C-4.5 -3 -5.5 -11 -2.2 -15 L2.2 -15 C5.5 -11 4.5 -3 0 0Z" fill="#C93A2A" transform="translate(100 62) rotate(0) scale(1.2)"/><path d="M0 0 C-4.5 -3 -5.5 -11 -2.2 -15 L2.2 -15 C5.5 -11 4.5 -3 0 0Z" fill="#C93A2A" transform="translate(124 74) rotate(34) scale(1.2)"/></g>
+    <path d="M100 86 V96" fill="none" stroke="#7E9C6E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M30 36 Q30 44 38 44 Q30 44 30 52 Q30 44 22 44 Q30 44 30 36Z" fill="url(#l3bg)"/><path d="M170 33 Q170 40 177 40 Q170 40 170 47 Q170 40 163 40 Q170 40 170 33Z" fill="url(#l3bg)"/>
+    <circle cx="52" cy="24" r="2.5" fill="#F2CF7A"/><circle cx="152" cy="16" r="2" fill="#F2CF7A"/></g></g>
+    <text x="200" y="244" font-family="'Playfair Display', Georgia, serif" font-style="italic" font-weight="600" font-size="29" fill="#5C2550" text-anchor="middle">Saffron Diaries</text>
+    <path d="M126 258 H180 M220 258 H274" fill="none" stroke="url(#l3bg)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><polygon points="200.00,252.00 201.45,255.49 204.95,254.05 203.51,257.55 207.00,259.00 203.51,260.45 204.95,263.95 201.45,262.51 200.00,266.00 198.55,262.51 195.05,263.95 196.49,260.45 193.00,259.00 196.49,257.55 195.05,254.05 198.55,255.49" fill="url(#l3bg)"/>
+    <text x="200" y="280" font-family="'Playfair Display', Georgia, serif" font-weight="500" font-size="10" letter-spacing="2.6" fill="#5C2550" text-anchor="middle">HALAL CAFÉS · CENTRAL NJ</text></svg>
