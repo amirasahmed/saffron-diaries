@@ -114,7 +114,7 @@ export const PLACES = [
     type: 'Tea & Coffee Lounge',
     description: "Pure elegance: the scent of oud, stunning latte art, and a room so beautiful you won't want to leave.",
     pick: true,
-    tags: ['Fancy', 'Middle Eastern-inspired', 'Besties', 'Open late (some nights)'],
+    tags: ['Chai or Adeni tea', 'Fancy', 'Middle Eastern-inspired', 'Besties', 'Open late (some nights)'],
     moods: ['romanticize', 'tea'],
     price: '$',
     halal: 'ask',
