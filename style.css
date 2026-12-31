@@ -255,9 +255,20 @@ footer .heart { width: 16px; height: 16px; vertical-align: -3px; margin: 0 2px; 
 .peek-names b { font-size: 0.95rem; }
 .peek-names span { font-size: 0.95rem; }
 .peek-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
-.peek-grid a { display: block; aspect-ratio: 1; overflow: hidden; background: var(--pastel); }
+.peek-grid button { display: block; aspect-ratio: 1; overflow: hidden; background: var(--pastel); border: none; padding: 0; cursor: zoom-in; }
 .peek-grid img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 0.2s; }
-.peek-grid a:hover img { opacity: 0.85; }
+.peek-grid button:hover img { opacity: 0.85; }
+
+/* Photo viewer */
+.lightbox { padding: 0; border: none; background: transparent; max-width: 100vw; max-height: 100vh; overflow: visible; }
+.lightbox::backdrop { background: rgba(20, 18, 16, 0.85); }
+.lightbox img { display: block; max-width: min(92vw, 900px); max-height: 82vh; border-radius: 14px; object-fit: contain; }
+.lightbox-credit { color: #f3efe8; font-size: 0.85rem; text-align: center; margin: 10px 0 0; min-height: 1em; }
+.lightbox button { position: fixed; border: none; cursor: pointer; color: var(--charcoal); background: rgba(255, 255, 255, 0.92); border-radius: 999px; font: 600 1.6rem/1 Inter, sans-serif; width: 44px; height: 44px; display: grid; place-items: center; }
+.lightbox-close { top: 16px; right: 16px; }
+.lightbox-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+.lightbox-next { right: 16px; top: 50%; transform: translateY(-50%); }
+.lightbox button[hidden] { display: none; }
 .peek-more { display: block; text-align: center; padding: 14px; font-weight: 600; font-size: 0.95rem; text-decoration: none; border-top: 1px solid #efefef; }
 .peek-more:hover { background: var(--linen); }
 .diary-links { display: flex; flex-wrap: wrap; gap: 10px; }

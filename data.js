@@ -19,7 +19,8 @@
 //   logoFit      'contain' to show the whole logo with padding (for logos with no empty space)
 //   logoBg       background color behind a 'contain' logo, to match the logo's own (default white)
 //   peek         photos for the "A peek inside" section on the café's page, files in
-//                public/photos/, e.g. ['khyber-inside.jpg']. Hidden when empty.
+//                public/photos/, e.g. ['khyber-inside.jpg'], or { src, credit } to credit
+//                whoever took it. Hidden when empty.
 //   photos       up to 3 files in public/photos/, e.g. ['khyber-1.jpg', 'khyber-2.jpg']
 //   instagram    the café's Instagram profile (a button on its page)
 //   ordered, skip, bestSeat, bringYour, hours   diary page sections
@@ -28,7 +29,12 @@ export const PLACES = [
   {
     id: 'khyber',
     logo: 'khyber-logo.jpg',
-    peek: ['khyber-peek-1.jpg', 'khyber-peek-2.jpg', 'khyber-peek-3.jpg'],
+    peek: [
+      'khyber-peek-1.jpg',
+      'khyber-peek-2.jpg',
+      'khyber-peek-3.jpg',
+      { src: 'khyber-peek-4.jpg', credit: 'Boozy Burbs' },
+    ],
     instagram: 'https://www.instagram.com/drink.khyber/',
     name: 'Khyber Coffee & Tea House',
     town: 'New Brunswick',
@@ -43,6 +49,7 @@ export const PLACES = [
   },
   {
     id: 'haraz',
+    instagram: 'https://www.instagram.com/harazcoffeehouse/',
     logo: 'haraz-logo.png',
     logoFit: 'contain',
     logoBg: '#020202',
@@ -58,6 +65,7 @@ export const PLACES = [
   },
   {
     id: 'chai-chenak',
+    instagram: 'https://www.instagram.com/chaichenakcafe/',
     logo: 'chai-chenak-logo.png',
     logoFit: 'contain',
     logoBg: '#c69c6d',
@@ -73,6 +81,7 @@ export const PLACES = [
   },
   {
     id: 'hidden-grounds',
+    instagram: 'https://www.instagram.com/hiddengroundscoffee/',
     logo: 'hidden-grounds-logo.png',
     logoFit: 'contain',
     name: 'Hidden Grounds',
@@ -201,6 +210,7 @@ export const PLACES = [
   // ----- Edison -----
   {
     id: 'frappe-joe',
+    instagram: 'https://www.instagram.com/frappe_joe/',
     logo: 'frappe-joe-logo.png',
     logoFit: 'contain',
     name: 'Frappe Joe Coffee',
@@ -215,6 +225,7 @@ export const PLACES = [
   },
   {
     id: 'prince-tea-house',
+    instagram: 'https://www.instagram.com/princeteahouse/',
     logo: 'prince-tea-house-logo.png',
     logoFit: 'contain',
     logoBg: '#fefbf6',

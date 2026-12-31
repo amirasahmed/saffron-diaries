@@ -181,8 +181,41 @@ function renderCafePage(p) {
         ${p.instagram && !p.peek?.length ? `<a class="btn btn-ghost" href="${p.instagram}" target="_blank" rel="noopener">See them on Instagram</a>` : ''}
       </div>
     </article>`;
+  root.querySelectorAll('[data-peek]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      lightboxPhotos = peekPhotos(p);
+      showLightbox(Number(btn.dataset.peek));
+    }),
+  );
 }
 
+
+// Peek photos can be a file name or { src, credit }
+const peekPhotos = (p) => (p.peek ?? []).map((ph) => (typeof ph === 'string' ? { src: ph } : ph));
+
+// Opens peek photos large on the page instead of in a new tab
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = lightbox.querySelector('img');
+const lightboxCredit = lightbox.querySelector('.lightbox-credit');
+let lightboxPhotos = [];
+let lightboxIndex = 0;
+
+function showLightbox(i) {
+  lightboxIndex = (i + lightboxPhotos.length) % lightboxPhotos.length;
+  const ph = lightboxPhotos[lightboxIndex];
+  lightboxImg.src = `${BASE}photos/${ph.src}`;
+  lightboxCredit.textContent = ph.credit ? `Photo: ${ph.credit}` : '';
+  lightbox.querySelectorAll('.lightbox-nav').forEach((b) => (b.hidden = lightboxPhotos.length < 2));
+  if (!lightbox.open) lightbox.showModal();
+}
+lightbox.querySelector('.lightbox-prev').addEventListener('click', () => showLightbox(lightboxIndex - 1));
+lightbox.querySelector('.lightbox-next').addEventListener('click', () => showLightbox(lightboxIndex + 1));
+lightbox.querySelector('.lightbox-close').addEventListener('click', () => lightbox.close());
+lightbox.addEventListener('click', (e) => e.target === lightbox && lightbox.close());
+lightbox.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') showLightbox(lightboxIndex - 1);
+  if (e.key === 'ArrowRight') showLightbox(lightboxIndex + 1);
+});
 
 // "A peek inside": an Instagram-style box with the photos chosen for this café
 function peekSection(p) {
@@ -195,8 +228,8 @@ function peekSection(p) {
         <span class="peek-avatar">${avatar}</span>
         <span class="peek-names"><b>${handle ?? p.name}</b>${handle ? `<span>${p.name}</span>` : ''}</span>
       </div>
-      <div class="peek-grid">${p.peek
-        .map((ph) => `<a href="${BASE}photos/${ph}" target="_blank" rel="noopener"><img src="${BASE}photos/${ph}" alt="Inside ${p.name}" loading="lazy" /></a>`)
+      <div class="peek-grid">${peekPhotos(p)
+        .map((ph, i) => `<button type="button" data-peek="${i}" aria-label="Open photo ${i + 1}"><img src="${BASE}photos/${ph.src}" alt="Inside ${p.name}" loading="lazy" /></button>`)
         .join('')}</div>
       ${p.instagram ? `<a class="peek-more" href="${p.instagram}" target="_blank" rel="noopener">See more on Instagram</a>` : ''}
     </div>
