@@ -68,7 +68,7 @@ export const PLACES = [
     area: 'North Brunswick',
     type: 'Brunch Café',
     description: "Stuffed French toast and Afghan omelets. Bring the girls.",
-    tags: ['Brunch', 'Chai or Adeni tea'],
+    tags: ['Brunch', 'Chai or Adeni tea', 'Prayer space nearby'],
     featured: true,
     rating: null,
     price: null,
