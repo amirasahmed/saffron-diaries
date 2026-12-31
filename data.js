@@ -127,12 +127,12 @@ export const PLACES = [
     price: null,
   },
 
-  // ----- Princeton -----
+  // ----- Kingston -----
   {
     id: 'seekers-house',
     name: 'Seekers House',
-    town: 'Princeton',
-    area: 'Princeton',
+    town: 'Kingston',
+    area: 'Kingston',
     type: 'Café',
     description: '',
     tags: [],
