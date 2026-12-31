@@ -1,9 +1,9 @@
 :root {
   /* Brand palette: change these to re-theme the whole site */
-  --deep-olive: #3f4a32; /* all text, the name, logo cup, footer background */
-  --soft-olive: #8a9270; /* borders, icons, decorative shapes, large blocks (never small text) */
-  --sage: #e4e8d8; /* section backgrounds, "halal confirmed" badge */
-  --rose: #e3b7a8; /* main buttons, tags, highlights (never small text) */
+  --deep-olive: #3f4a32; /* all text and the name */
+  --soft-olive: #8a9270; /* small icons and the halal badge border (never small text) */
+  --sage: #e4e8d8; /* "halal confirmed" badge and notes */
+  --rose: #e3b7a8; /* main buttons, tags, borders, highlights (never small text) */
   --blush: #f8e6df; /* cards, alternate section backgrounds */
   --cream: #fff8ec; /* main page background */
   --saffron: #e89b2c; /* tiny accents only: logo threads, rating stars */
@@ -11,8 +11,8 @@
   /* Roles */
   --text: var(--deep-olive);
   --text-on-dark: var(--cream);
-  --border: var(--soft-olive);
-  --border-light: color-mix(in srgb, var(--soft-olive) 35%, var(--cream));
+  --border: var(--rose);
+  --border-light: color-mix(in srgb, var(--rose) 55%, var(--cream));
 
   font-family: 'Inter', system-ui, sans-serif;
   color: var(--text);
@@ -54,18 +54,14 @@ nav a.active { background: var(--rose); }
 /* Hero */
 .hero {
   display: grid; grid-template-columns: 1.4fr 1fr; align-items: center; gap: 32px;
-  background: var(--sage); border-radius: 28px; padding: 56px 48px; overflow: hidden;
+  background: var(--blush); border-radius: 28px; padding: 56px 48px; overflow: hidden;
 }
-.hero-art { position: relative; justify-self: center; width: 240px; height: 280px; }
-.hero-art .arch {
-  position: absolute; inset: 0; background: var(--soft-olive);
-  border-radius: 120px 120px 20px 20px;
-}
+.hero-art { position: relative; justify-self: center; width: 260px; height: 260px; }
 .hero-art .disc {
-  position: absolute; left: 30px; right: 30px; top: 40px; aspect-ratio: 1; border-radius: 50%;
-  background: var(--blush); display: grid; place-items: center;
+  position: absolute; inset: 0; border-radius: 50%;
+  background: var(--cream); display: grid; place-items: center;
 }
-.hero-art .disc img { width: 70%; }
+.hero-art .disc img { width: 78%; }
 .hero-art .dot { position: absolute; border-radius: 50%; background: var(--rose); }
 .eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.78rem; font-weight: 600; margin: 0 0 12px; }
 h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.05; margin: 0 0 20px; }
@@ -84,8 +80,8 @@ h2 { font-size: 2rem; margin: 0 0 8px; }
   border-radius: 22px; padding: 32px;
 }
 .results { display: grid; gap: 16px; margin: 24px 0; }
-.progress { height: 8px; background: var(--sage); border-radius: 999px; overflow: hidden; margin-bottom: 24px; }
-.progress div { height: 100%; background: var(--soft-olive); transition: width 0.25s; }
+.progress { height: 8px; background: var(--cream); border-radius: 999px; overflow: hidden; margin-bottom: 24px; }
+.progress div { height: 100%; background: var(--rose); transition: width 0.25s; }
 .options { display: grid; gap: 12px; margin-top: 24px; }
 .options-multi { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
 .option {
@@ -96,7 +92,7 @@ h2 { font-size: 2rem; margin: 0 0 8px; }
 .options-multi .option.selected::before { content: '✓ '; }
 .quiz-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 28px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.chip { font-size: 0.78rem; padding: 3px 10px; border-radius: 999px; background: var(--sage); border: 1px solid var(--border); }
+.chip { font-size: 0.78rem; padding: 3px 10px; border-radius: 999px; background: var(--blush); border: 1px solid var(--border); }
 .results .card { background: var(--cream); }
 
 /* Gallery */
@@ -110,7 +106,7 @@ h2 { font-size: 2rem; margin: 0 0 8px; }
 .card-top { display: flex; flex-wrap: wrap; gap: 6px; }
 .badge { font-size: 0.75rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--rose); }
 .badge-pick { background: var(--cream); border: 1px solid var(--rose); }
-.badge-halal { background: var(--sage); border: 1px solid var(--border); }
+.badge-halal { background: var(--sage); border: 1px solid var(--soft-olive); }
 .note { font-size: 0.88rem; background: var(--sage); border-left: 3px solid var(--soft-olive); padding: 6px 10px; border-radius: 6px; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: -8px 0 24px; }
 .filter { font-size: 0.9rem; font-weight: 500; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--border); background: var(--cream); }
@@ -118,12 +114,11 @@ h2 { font-size: 2rem; margin: 0 0 8px; }
 .rating { margin-top: auto; padding-top: 12px; }
 .stars { color: var(--saffron); letter-spacing: 2px; }
 
-footer { background: var(--deep-olive); color: var(--text-on-dark); text-align: center; padding: 28px 16px; font-size: 0.9rem; }
+footer { background: var(--blush); border-top: 2px solid var(--border-light); text-align: center; padding: 28px 16px; font-size: 0.9rem; }
 
 @media (max-width: 720px) {
   .hero { grid-template-columns: 1fr; padding: 36px 24px; }
-  .hero-art { width: 180px; height: 210px; }
-  .hero-art .disc { left: 22px; right: 22px; top: 30px; }
+  .hero-art { width: 200px; height: 200px; }
 }
 @media (max-width: 560px) {
   .quiz-card { padding: 22px; }
