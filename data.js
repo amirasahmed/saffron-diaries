@@ -15,6 +15,7 @@
 //   rating       1–5, e.g. 4.5 (hidden until set)
 //   price        '$', '$$' or '$$$'
 //   note         a heads-up shown on the card
+//   logo         the café's logo in public/photos/, shown in the arch until there are photos
 //   photos       up to 3 files in public/photos/, e.g. ['khyber-1.jpg', 'khyber-2.jpg']
 //   instagram    the café's Instagram profile (a button on its page)
 //   ordered, skip, bestSeat, bringYour, hours   diary page sections
@@ -22,6 +23,7 @@ export const PLACES = [
   // ----- New Brunswick -----
   {
     id: 'khyber',
+    logo: 'khyber-logo.jpg',
     instagram: 'https://www.instagram.com/drink.khyber/',
     name: 'Khyber Coffee & Tea House',
     town: 'New Brunswick',

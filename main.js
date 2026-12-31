@@ -34,7 +34,7 @@ function drinkArt(p) {
   </svg>`;
 }
 
-function arch(p, photo = p.photos?.[0]) {
+function arch(p, photo = p.photos?.[0] ?? p.logo) {
   return `<div class="arch">${photo ? `<img src="${BASE}photos/${photo}" alt="${p.name}" loading="lazy" />` : drinkArt(p)}</div>`;
 }
 
