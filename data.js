@@ -71,6 +71,7 @@ export const PLACES = [
     moods: ['exam'],
     price: '$',
     halal: 'not-fully',
+    note: 'Not everything on the menu is halal, so ask before you order.',
   },
 
   // ----- North Brunswick -----
@@ -175,7 +176,8 @@ export const PLACES = [
     tags: ['No alcohol served'],
     moods: [],
     price: '$',
-    halal: 'no-meat',
+    halal: 'ask',
+    note: 'The shop has said its meat is halal.',
   },
   {
     id: 'prince-tea-house',

@@ -13,14 +13,15 @@ find warm, welcoming cafés to grab a coffee, share a meal, or just hang out.
   budget, must-haves) that ends with "Your spot is…" plus two more ideas
 - **Cafés:** every café with its town, price and halal status. Each one opens
   its own diary-style page with a Google Maps button
-- **History:** your past quiz answers and results, saved in your own browser
+- **My Spots:** your past quiz answers and results, saved in your own browser
 
 ## Halal statuses
 
 | Badge | Meaning |
 | --- | --- |
-| Halal confirmed | We checked, and it's halal |
-| Ask if halal | We haven't confirmed it yet, so ask before you order |
+| Halal confirmed | I checked, and it's halal |
+| Ask if halal | I haven't confirmed it yet, so ask before you order |
+| No meat, no alcohol | There's no meat on the menu and no alcohol served |
 | Not fully halal | Some things on the menu aren't halal |
 
 Menus change, so it's always okay to double-check with the café.

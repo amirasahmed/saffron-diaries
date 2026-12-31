@@ -11,9 +11,10 @@ const pastel = (p) => `var(--pastel-${(PLACES.indexOf(p) % 5) + 1})`;
 function route() {
   const hash = location.hash.slice(1) || 'home';
   if (hash === 'gallery') return location.replace('#cafes');
+  if (hash === 'history') return location.replace('#my-spots');
   const [page, id] = hash.split('/');
   if (page === 'cafe') renderCafePage(byId[id]);
-  if (page === 'history') renderHistory();
+  if (page === 'my-spots') renderHistory();
   document.querySelectorAll('.tab').forEach((s) => s.classList.toggle('active', s.id === `tab-${page}`));
   const navTab = page === 'cafe' ? 'cafes' : page;
   document.querySelectorAll('nav a').forEach((a) => a.classList.toggle('active', a.dataset.tab === navTab));
@@ -67,7 +68,7 @@ function placeCard(p, matched = [], missing = []) {
       ${p.description ? `<p>${p.description}</p>` : ''}
       ${p.note ? `<p class="note">${p.note}</p>` : ''}
       ${matched.length ? `<div class="chips">${matched.map((m) => `<span class="chip">✓ ${m}</span>`).join('')}</div>` : ''}
-      ${missing.length ? `<div class="chips missing">${missing.map((m) => `<span class="chip">✗ No ${m.toLowerCase()}</span>`).join('')}</div>` : ''}
+      ${missing.length ? `<div class="chips missing">${missing.map((m) => `<span class="chip">${m}</span>`).join('')}</div>` : ''}
       ${p.rating != null ? `<div class="rating">${stars(p.rating)}</div>` : ''}
     </a>`;
 }
@@ -181,23 +182,28 @@ function renderCafePage(p) {
 
 // ---------- Find My Spot ----------
 const quizRoot = document.getElementById('quiz-root');
+
+// Only show answers at least one café matches, and questions with a real choice
+const ASKED = QUIZ.map((q) => ({ ...q, options: q.options.filter((o) => PLACES.some((p) => hasAnswer(p, q, o.label))) })).filter(
+  (q) => q.options.length >= 2,
+);
 let step = 0;
 let answers = []; // one per question: a string, or an array for multi questions
 
 function next() {
   step++;
-  step < QUIZ.length ? renderQuestion() : renderResult();
+  step < ASKED.length ? renderQuestion() : renderResult();
   window.scrollTo(0, 0);
 }
 
 function renderQuestion() {
-  const q = QUIZ[step];
+  const q = ASKED[step];
   const chosen = answers[step] ?? (q.multi ? [] : null);
   const isChosen = (o) => (q.multi ? chosen.includes(o) : chosen === o);
   let tint = 0;
   quizRoot.innerHTML = `
-    <div class="progress"><div style="width:${((step + 1) / (QUIZ.length + 1)) * 100}%"></div></div>
-    <p class="eyebrow">Question ${step + 1} of ${QUIZ.length}</p>
+    <div class="progress"><div style="width:${((step + 1) / (ASKED.length + 1)) * 100}%"></div></div>
+    <p class="eyebrow">Question ${step + 1} of ${ASKED.length}</p>
     <h2>${q.question}</h2>
     ${q.multi ? '<p class="muted">Pick as many as you like.</p>' : ''}
     <div class="options ${q.multi ? 'options-multi' : ''}">
@@ -245,17 +251,23 @@ function hasAnswer(p, q, answer) {
   return p.tags?.includes(answer) ?? false;
 }
 
+// Only say a café lacks something when that's actually known
+function knownMissing(p, answer) {
+  if (answer === 'Fully halal menu' && p.halal === 'not-fully') return 'Not fully halal';
+  return null;
+}
+
 function scorePlace(p) {
   let score = 0;
   const matched = [];
   const missing = [];
-  QUIZ.forEach((q, i) => {
+  ASKED.forEach((q, i) => {
     for (const answer of [answers[i] ?? []].flat()) {
       if (hasAnswer(p, q, answer)) {
         score += 1;
         matched.push(answer);
       } else if (q.mustHave) {
-        missing.push(answer);
+        missing.push(knownMissing(p, answer) ?? `Not sure about ${answer.toLowerCase()}, ask the café`);
       }
     }
   });
@@ -273,7 +285,7 @@ function renderResult() {
     date: new Date().toISOString(),
     spot: p.id,
     others: others.map((o) => o.p.id),
-    answers: QUIZ.map((q, i) => ({ question: q.question, answer: [answers[i] ?? []].flat() })),
+    answers: ASKED.map((q, i) => ({ question: q.question, answer: [answers[i] ?? []].flat() })),
   });
   quizRoot.innerHTML = `
     <div class="progress"><div style="width:100%"></div></div>
@@ -281,7 +293,7 @@ function renderResult() {
     <h2>Your spot is…</h2>
     ${
       missing.length
-        ? `<p class="note">No café has every must-have you picked yet, so here's the closest one.</p>`
+        ? `<p class="note">I'm not sure any café has every must-have you picked, so here's the closest one.</p>`
         : ''
     }
     <div class="spot-card" style="--pastel: ${pastel(p)}">
@@ -290,7 +302,7 @@ function renderResult() {
       <p class="spot-town">${[p.town, p.price].filter(Boolean).join(' · ')}</p>
       ${p.description ? `<p>${p.description}</p>` : ''}
       ${matched.length ? `<div class="chips">${matched.map((m) => `<span class="chip">✓ ${m}</span>`).join('')}</div>` : ''}
-      ${missing.length ? `<div class="chips missing">${missing.map((m) => `<span class="chip">✗ No ${m.toLowerCase()}</span>`).join('')}</div>` : ''}
+      ${missing.length ? `<div class="chips missing">${missing.map((m) => `<span class="chip">${m}</span>`).join('')}</div>` : ''}
       <div class="spot-brand"><img src="${BASE}logo.svg" alt="" />Saffron Diaries</div>
     </div>
     <div class="quiz-nav">
@@ -302,7 +314,7 @@ function renderResult() {
   document.getElementById('restart').addEventListener('click', startQuiz);
 }
 
-// ---------- History (kept in this browser only) ----------
+// ---------- My Spots: past quiz results (kept in this browser only) ----------
 const HISTORY_KEY = 'saffron-diaries-history';
 
 function loadHistory() {
@@ -326,7 +338,7 @@ function renderHistory() {
   const history = loadHistory().filter((h) => byId[h.spot]);
   if (!history.length) {
     root.innerHTML = `<div class="history-empty">
-      <p>No quiz results yet. Take the quiz and your answers and spots will show up here.</p>
+      <p>No spots yet. Take the quiz and your answers and spots will show up here.</p>
       <a class="btn btn-primary" href="#quiz">Find my spot</a></div>`;
     return;
   }
