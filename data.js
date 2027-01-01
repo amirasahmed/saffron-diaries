@@ -145,7 +145,7 @@ export const PLACES = [
     tags: ['Iced latte', 'Chai or Adeni tea', 'Fancy', 'Middle Eastern-inspired', 'Besties', 'Open late (some nights)'],
     moods: ['tea'],
     price: '$',
-    halal: 'ask',
+    halal: 'confirmed',
   },
   {
     id: 'safwa',
@@ -160,7 +160,7 @@ export const PLACES = [
     tags: ['Iced latte', 'Matcha', 'Open late (some nights)'],
     moods: ['sweet', 'late'],
     price: '$',
-    halal: 'ask',
+    halal: 'confirmed',
   },
   {
     id: 'pink-pistachio',
@@ -192,7 +192,7 @@ export const PLACES = [
     tags: ['Iced latte', 'Matcha', 'Fruity refresher'],
     moods: ['sweet'],
     price: '$',
-    halal: 'ask',
+    halal: 'confirmed',
   },
 
   // ----- Kingston -----
@@ -292,7 +292,7 @@ export const PLACES = [
     price: '$',
     tags: ['Iced latte', 'Open late (some nights)'],
     moods: ['sweet'],
-    halal: 'ask',
+    halal: 'confirmed',
   },
 
   // ----- Highland Park -----
