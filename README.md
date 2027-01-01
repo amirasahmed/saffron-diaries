@@ -19,9 +19,8 @@ find warm, welcoming cafés to grab a coffee, share a meal, or just hang out.
 
 | Badge | Meaning |
 | --- | --- |
-| Halal confirmed | I checked, and it's halal |
+| Halal | I checked, and it's halal |
 | Ask if halal | I haven't confirmed it yet, so ask before you order |
-| Halal | There's no meat on the menu, so everything is halal |
 | Not fully halal | Some things on the menu aren't halal |
 
 Menus change, so it's always okay to double-check with the café.
