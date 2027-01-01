@@ -9,7 +9,7 @@ find warm, welcoming cafés to grab a coffee, share a meal, or just hang out.
 
 - **Home:** "Dear Diary, today I feel…" mood buttons that suggest cafés,
   Saffron Picks, an "Is it halal?" guide, and a form to suggest a spot
-- **Find My Spot:** a 6-question quiz (drink, mood, aesthetic, who's coming,
+- **Find My Spot:** a 6-question quiz (drink, craving, mood, aesthetic,
   budget, must-haves) that ends with "Your spot is…" plus two more ideas
 - **Cafés:** every café with its town, price and halal status. Each one opens
   its own diary-style page with a Google Maps button
@@ -42,6 +42,7 @@ Other files:
 | --- | --- |
 | `index.html` | Page layout and the homepage text |
 | `main.js` | How the pages, quiz and history work |
+| `quiz.js` | How Find My Spot picks a café |
 | `style.css` | Colors and layout (the palette is at the top) |
 | `icons.js` | The hand-drawn icons |
 | `public/logo.svg` | The arch window logo |

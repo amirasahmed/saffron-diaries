@@ -1,5 +1,6 @@
-import { PLACES, MOODS, QUIZ, SUGGEST_EMAIL } from './data.js';
+import { PLACES, MOODS, SUGGEST_EMAIL } from './data.js';
 import { ICONS } from './icons.js';
+import { ASKED, rankPlaces, shuffle } from './quiz.js';
 
 const BASE = import.meta.env.BASE_URL;
 const byId = Object.fromEntries(PLACES.map((p) => [p.id, p]));
@@ -82,8 +83,6 @@ const townLabel = (p) => locations(p).map((l) => l.town).join(' & ');
 const areasOf = (p) => [p.area].flat();
 const mapsUrl = (p, l) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.address ? `${p.name}, ${l.address}` : `${p.name}, ${l.town}, NJ`)}`;
-
-const shuffle = (list) => [...list].sort(() => Math.random() - 0.5);
 
 // ---------- Home: moods ----------
 const moodsRoot = document.getElementById('moods');
@@ -251,10 +250,6 @@ function peekSection(p) {
 // ---------- Find My Spot ----------
 const quizRoot = document.getElementById('quiz-root');
 
-// Only show answers at least one café matches, and questions with a real choice
-const ASKED = QUIZ.map((q) => ({ ...q, options: q.options.filter((o) => PLACES.some((p) => hasAnswer(p, q, o.label))) })).filter(
-  (q) => q.options.length >= 2,
-);
 let step = 0;
 let answers = []; // one per question: a string, or an array for multi questions
 
@@ -311,53 +306,8 @@ function renderQuestion() {
   });
 }
 
-// Does a café have this quiz answer? Budget comes from price, and a fully
-// halal menu from a confirmed halal status.
-function hasAnswer(p, q, answer) {
-  if (q.budget) return p.price === answer;
-  if (answer === 'Fully halal menu') return p.halal === 'confirmed';
-  return p.tags?.includes(answer) ?? false;
-}
-
-// Only say a café lacks something when that's actually known
-function knownMissing(p, answer) {
-  if (answer === 'Fully halal menu' && p.halal === 'not-fully') return 'Not fully halal';
-  return null;
-}
-
-// Rarer answers say more about what someone wants, so they count for more
-const answerWeight = (q, answer) => {
-  const matches = PLACES.filter((p) => hasAnswer(p, q, answer)).length || 1;
-  return Math.log((PLACES.length + 1) / matches);
-};
-
-function scorePlace(p) {
-  let score = 0;
-  const matched = [];
-  const missing = [];
-  ASKED.forEach((q, i) => {
-    for (const answer of [answers[i] ?? []].flat()) {
-      if (hasAnswer(p, q, answer)) {
-        score += answerWeight(q, answer);
-        matched.push(answer);
-      } else if (q.mustHave) {
-        missing.push(knownMissing(p, answer) ?? `Not sure about ${answer.toLowerCase()}, ask the café`);
-      }
-    }
-  });
-  return { p, score, matched, missing };
-}
-
 function renderResult() {
-  // An "only" answer (like Pink and girly) limits the results to cafés that match it
-  const onlyPicks = ASKED.flatMap((q, i) =>
-    q.options.filter((o) => o.only && [answers[i] ?? []].flat().includes(o.label)).map((o) => ({ q, label: o.label })),
-  );
-  const pool = onlyPicks.length ? PLACES.filter((p) => onlyPicks.every(({ q, label }) => hasAnswer(p, q, label))) : PLACES;
-  // Cafés with every must-have come first, then the best matches; ties are shuffled
-  const ranked = shuffle(pool.map(scorePlace)).sort(
-    (a, b) => (onlyPicks.length ? 0 : a.missing.length - b.missing.length) || b.score - a.score,
-  );
+  const { ranked, onlyPick } = rankPlaces(answers);
   const [{ p, matched, missing }, ...rest] = ranked;
   const others = rest.slice(0, 2);
   saveHistory({
@@ -371,7 +321,7 @@ function renderResult() {
     <p class="eyebrow">All done!</p>
     <h2>Your spot is…</h2>
     ${
-      missing.length && !onlyPicks.length
+      missing.length && !onlyPick
         ? `<p class="note">I'm not sure any café has every must-have you picked, so here's the closest one.</p>`
         : ''
     }
@@ -379,7 +329,9 @@ function renderResult() {
       ${arch(p)}
       <h3>${p.name}</h3>
       <p class="spot-town">${[townLabel(p), p.price].filter(Boolean).join(' · ')}</p>
+      <div class="spot-halal">${halalBadge(p)}</div>
       ${p.description ? `<p>${p.description}</p>` : ''}
+      ${p.note ? `<p class="note">${p.note}</p>` : ''}
       ${matched.length ? `<div class="chips">${matched.map((m) => `<span class="chip">✓ ${m}</span>`).join('')}</div>` : ''}
       ${missing.length ? `<div class="chips missing">${missing.map((m) => `<span class="chip">${m}</span>`).join('')}</div>` : ''}
       <div class="spot-brand"><img src="${BASE}logo.svg" alt="" />Saffron Diaries</div>

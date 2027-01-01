@@ -107,6 +107,20 @@ export const ICONS = {
     <path d="M11 9h10l2 6.5-2 7.5H11l-2-7.5z" ${shape(C.peach)}/>
     <path d="M16 9v14M9.5 15.5h13" stroke="${INK}" stroke-width="1.2" stroke-linecap="round"/>
     <path d="M12 23h8l-1 3h-6z" ${shape(C.cream)}/>`),
+  house: svg(`<path d="M5.5 15L16 6l10.5 9" ${line}/>
+    <path d="M8 13.5V26a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 24 26V13.5L16 7z" ${shape(C.peach)}/>
+    <path d="M16 23s-3.2-1.9-3.2-4a1.7 1.7 0 0 1 3.2-1 1.7 1.7 0 0 1 3.2 1c0 2.1-3.2 4-3.2 4z" fill="${C.pink}" stroke="${INK}" stroke-width="1.1" stroke-linejoin="round"/>`),
+  confetti: svg(`<path d="M6 27l5-14 8.5 8.5z" ${shape(C.butter)}/>
+    <path d="M9.2 18.2l4.6 4.6" stroke="${INK}" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M17 11c1-2.5 3.5-2.5 3.5-5M21 14.5c2-1.6 4.2-.6 6-2.5" ${line}/>
+    <circle cx="24.5" cy="6.5" r="1.6" fill="${C.pink}" stroke="${INK}" stroke-width="1.1"/>
+    <circle cx="14" cy="6" r="1.3" fill="${C.blue}" stroke="${INK}" stroke-width="1.1"/>
+    <circle cx="26" cy="19" r="1.3" fill="${C.mint}" stroke="${INK}" stroke-width="1.1"/>`),
+
+  // Cravings
+  plate: svg(`<circle cx="16" cy="17" r="8.5" ${shape(C.cream)}/><circle cx="16" cy="17" r="5" ${shape(C.peach)}/>
+    <path d="M4.5 8v5.5a1.5 1.5 0 0 0 3 0V8M6 14.5V27" ${line}/>
+    <path d="M27 27V8c-2 1-2.6 3.5-2.6 6.5 0 1.2.6 2 1.6 2H27" ${line}/>`),
 
   // Who's coming (cups instead of people)
   cup: svg(`${mug({ fill: C.peach, x: 0.5, y: 2 })}

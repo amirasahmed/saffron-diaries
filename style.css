@@ -156,6 +156,8 @@ footer .heart { width: 16px; height: 16px; vertical-align: -3px; margin: 0 2px; 
 .spot-card h3 { font-size: 1.8rem; margin: 0; }
 .spot-town { font-weight: 600; margin: 4px 0 10px; }
 .spot-card p { line-height: 1.5; }
+.spot-halal { margin-bottom: 8px; }
+.spot-card .note { text-align: left; max-width: 420px; margin: 10px auto; }
 .spot-card .chips { justify-content: center; }
 .also-title { font-size: 1.4rem; margin: 36px 0 14px; }
 .results { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
