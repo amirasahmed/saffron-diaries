@@ -12,10 +12,10 @@ export function shuffle(list) {
 }
 
 // Does a café have this quiz answer? Budget comes from price, and a fully
-// halal menu from a confirmed halal status.
+// halal menu from a Halal status.
 export function hasAnswer(p, q, answer) {
   if (q.budget) return p.price === answer;
-  if (answer === 'Fully halal menu') return p.halal === 'confirmed';
+  if (answer === 'Fully halal menu') return p.halal === 'confirmed' || p.halal === 'no-meat';
   return p.tags?.includes(answer) ?? false;
 }
 

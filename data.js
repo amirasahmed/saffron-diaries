@@ -11,7 +11,7 @@
 //                'confirmed', so don't add those as tags.
 //   moods        which "Dear Diary, today I feel..." buttons it shows up under
 //                'exam', 'tea', 'sweet', 'late'
-//   halal        'confirmed', 'no-meat' (no meat, no alcohol), 'ask' (ask if halal)
+//   halal        'confirmed', 'no-meat' (shows as Halal: no meat on the menu), 'ask' (ask if halal)
 //                or 'not-fully'
 //   halalChecked when you checked, e.g. 'Dec 2026'
 //   rating       1–5, e.g. 4.5 (hidden until set)

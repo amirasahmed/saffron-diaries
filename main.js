@@ -45,7 +45,7 @@ function arch(p, photo = p.photos?.[0] ?? p.logo) {
 
 const HALAL = {
   confirmed: { label: '✓ Halal confirmed', cls: 'halal-yes' },
-  'no-meat': { label: 'No meat, no alcohol', cls: 'halal-nomeat' },
+  'no-meat': { label: 'Halal', cls: 'halal-nomeat' },
   ask: { label: 'Ask if halal', cls: 'halal-ask' },
   'not-fully': { label: 'Not fully halal', cls: 'halal-no' },
 };
