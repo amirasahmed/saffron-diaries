@@ -307,7 +307,7 @@ export const PLACES = [
     description: 'Dubai chocolate crepes, waffles on a stick, and the cutest pink room.',
     tags: ['Pink and girly'],
     moods: [],
-    halal: 'ask',
+    halal: 'confirmed',
   },
 ];
 
