@@ -240,6 +240,7 @@ export const PLACES = [
     tags: ['Open late (some nights)', 'Outlets'],
     moods: [],
     halal: 'not-fully',
+    price: '$$',
     note: 'Only a few things on the menu are halal, so ask before you order.',
   },
 
@@ -274,6 +275,7 @@ export const PLACES = [
     tags: [],
     moods: ['sweet'],
     halal: 'not-fully',
+    price: '$$',
     note: 'Lots of halal options, but not everything is halal, so ask before you order.',
   },
 
@@ -308,6 +310,7 @@ export const PLACES = [
     tags: ['Pink and girly'],
     moods: [],
     halal: 'confirmed',
+    price: '$$',
   },
 ];
 
