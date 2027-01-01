@@ -388,7 +388,6 @@ export const QUIZ = [
     options: [
       { label: 'Prayer space nearby', icon: 'prayerMat' },
       { label: 'Fully halal menu', icon: 'halalPlate' },
-      { label: 'No alcohol served', icon: 'noAlcohol' },
       { label: 'Private seating', icon: 'armchair' },
       { label: 'Wi-Fi', icon: 'wifi' },
       { label: 'Outlets', icon: 'plug' },
