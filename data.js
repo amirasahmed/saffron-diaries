@@ -134,7 +134,8 @@ export const PLACES = [
   },
   {
     id: 'hejaz',
-    logo: 'hejaz-logo.jpg',
+    logo: 'hejaz-logo.png',
+    logoFit: 'contain',
     instagram: 'https://www.instagram.com/hejaz.cafe/',
     name: 'Hejaz Tea and Coffee Lounge',
     town: 'Franklin Park',
