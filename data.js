@@ -366,7 +366,7 @@ export const QUIZ = [
   {
     question: 'Pick your aesthetic',
     options: [
-      { label: 'Pink and girly', icon: 'bow', only: true },
+      { label: 'Pink and girly', icon: 'bow' },
       { label: 'Modern and neutral', icon: 'lamp' },
       { label: 'Middle Eastern-inspired', icon: 'lantern' },
       { label: 'Warm and homey', icon: 'house' },

@@ -328,7 +328,7 @@ function renderQuestion() {
 }
 
 function renderResult() {
-  const { ranked, onlyPick } = rankPlaces(answers);
+  const ranked = rankPlaces(answers);
   const [{ p, matched, missing }, ...rest] = ranked;
   const others = rest.slice(0, 2);
   saveHistory({
@@ -342,7 +342,7 @@ function renderResult() {
     <p class="eyebrow">All done!</p>
     <h2>Your spot is…</h2>
     ${
-      missing.length && !onlyPick
+      missing.length
         ? `<p class="note">I'm not sure any café has every must-have you picked, so here's the closest one.</p>`
         : ''
     }
