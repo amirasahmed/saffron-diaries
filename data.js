@@ -31,12 +31,6 @@ export const PLACES = [
   {
     id: 'khyber',
     logo: 'khyber-logo.jpg',
-    peek: [
-      'khyber-peek-1.jpg',
-      'khyber-peek-2.jpg',
-      'khyber-peek-3.jpg',
-      { src: 'khyber-peek-4.jpg', credit: 'Boozy Burbs' },
-    ],
     instagram: 'https://www.instagram.com/drink.khyber/',
     name: 'Khyber Coffee & Tea House',
     town: 'New Brunswick',
