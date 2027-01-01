@@ -1,6 +1,7 @@
 import { PLACES, MOODS, SUGGEST_EMAIL } from './data.js';
 import { ICONS } from './icons.js';
 import { ASKED, rankPlaces, shuffle } from './quiz.js';
+import GALLERY from './gallery.json';
 
 const BASE = import.meta.env.BASE_URL;
 const byId = Object.fromEntries(PLACES.map((p) => [p.id, p]));
@@ -181,7 +182,7 @@ function renderCafePage(p) {
         ${p.hours ? `<div><dt>Hours</dt><dd>${p.hours}</dd></div>` : ''}
         ${p.rating != null ? `<div><dt>Rating</dt><dd>${stars(p.rating)}</dd></div>` : ''}
       </dl>
-      ${p.peek?.length ? peekSection(p) : ''}
+      ${GALLERY[p.id]?.length ? gallerySection(p) : p.peek?.length ? peekSection(p) : ''}
       <div class="diary-links">
         ${locs
           .map(
@@ -189,12 +190,12 @@ function renderCafePage(p) {
               `<a class="btn btn-primary" href="${mapsUrl(p, l)}" target="_blank" rel="noopener">${locs.length > 1 ? `Maps: ${l.town}` : 'Open in Google Maps'}</a>`,
           )
           .join('')}
-        ${p.instagram && !p.peek?.length ? `<a class="btn btn-ghost" href="${p.instagram}" target="_blank" rel="noopener">See them on Instagram</a>` : ''}
+        ${p.instagram ? `<a class="btn btn-ghost btn-small" href="${p.instagram}" target="_blank" rel="noopener">Instagram</a>` : ''}
       </div>
     </article>`;
   root.querySelectorAll('[data-peek]').forEach((btn) =>
     btn.addEventListener('click', () => {
-      lightboxPhotos = peekPhotos(p);
+      lightboxPhotos = GALLERY[p.id]?.length ? GALLERY[p.id] : peekPhotos(p);
       showLightbox(Number(btn.dataset.peek));
     }),
   );
@@ -204,7 +205,7 @@ function renderCafePage(p) {
 // Peek photos can be a file name or { src, credit }
 const peekPhotos = (p) => (p.peek ?? []).map((ph) => (typeof ph === 'string' ? { src: ph } : ph));
 
-// Opens peek photos large on the page instead of in a new tab
+// Opens photos large on the page instead of in a new tab
 const lightbox = document.getElementById('lightbox');
 const lightboxImg = lightbox.querySelector('img');
 const lightboxCredit = lightbox.querySelector('.lightbox-credit');
@@ -215,6 +216,8 @@ function showLightbox(i) {
   lightboxIndex = (i + lightboxPhotos.length) % lightboxPhotos.length;
   const ph = lightboxPhotos[lightboxIndex];
   lightboxImg.src = `${BASE}photos/${ph.src}`;
+  if (ph.w) [lightboxImg.width, lightboxImg.height] = [ph.w, ph.h];
+  else ['width', 'height'].forEach((a) => lightboxImg.removeAttribute(a));
   lightboxCredit.textContent = ph.credit ? `Photo: ${ph.credit}` : '';
   lightbox.querySelectorAll('.lightbox-nav').forEach((b) => (b.hidden = lightboxPhotos.length < 2));
   if (!lightbox.open) lightbox.showModal();
@@ -226,7 +229,26 @@ lightbox.addEventListener('click', (e) => e.target === lightbox && lightbox.clos
 lightbox.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowLeft') showLightbox(lightboxIndex - 1);
   if (e.key === 'ArrowRight') showLightbox(lightboxIndex + 1);
+  if (e.key === 'Escape') lightbox.close();
 });
+// Swipe left or right on phones
+let swipeX = null;
+lightbox.addEventListener('touchstart', (e) => (swipeX = e.touches[0].clientX), { passive: true });
+lightbox.addEventListener('touchend', (e) => {
+  const dx = e.changedTouches[0].clientX - (swipeX ?? 0);
+  if (swipeX != null && Math.abs(dx) > 40 && lightboxPhotos.length > 1) showLightbox(lightboxIndex + (dx < 0 ? 1 : -1));
+  swipeX = null;
+});
+
+// "A peek inside": a photo grid from the café's photo folder (see scripts/photos.py)
+function gallerySection(p) {
+  return `<section class="peek">
+    <h3>A peek inside</h3>
+    <div class="gallery-grid">${GALLERY[p.id]
+      .map((ph, i) => `<button type="button" data-peek="${i}" aria-label="Open photo ${i + 1}"><img src="${BASE}photos/${ph.thumb}" alt="Inside ${p.name}" loading="lazy" /></button>`)
+      .join('')}</div>
+  </section>`;
+}
 
 // "A peek inside": an Instagram-style box with the photos chosen for this café
 function peekSection(p) {
@@ -242,7 +264,6 @@ function peekSection(p) {
       <div class="peek-grid">${peekPhotos(p)
         .map((ph, i) => `<button type="button" data-peek="${i}" aria-label="Open photo ${i + 1}"><img src="${BASE}photos/${ph.src}" alt="Inside ${p.name}" loading="lazy" /></button>`)
         .join('')}</div>
-      ${p.instagram ? `<a class="peek-more" href="${p.instagram}" target="_blank" rel="noopener">See more on Instagram</a>` : ''}
     </div>
   </section>`;
 }

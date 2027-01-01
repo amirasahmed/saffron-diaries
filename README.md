@@ -70,5 +70,16 @@ This builds the site and publishes it to GitHub Pages.
 
 ## Photos
 
+To add a photo gallery to a café's page, put its photos in a folder named
+after the café (like `~/Desktop/cafe-photos/khyber` or `~/Desktop/Khyber`), then run:
+
+```sh
+npm run photos
+npm run deploy
+```
+
+This shrinks the photos so they load fast and removes hidden data like
+location. Any café with photos in its folder gets the gallery.
+
 Only use photos you took yourself or have permission to use. Restaurant
 photos from Google, Yelp or Instagram belong to whoever took them.
