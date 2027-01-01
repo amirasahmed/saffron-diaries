@@ -16,6 +16,7 @@
 //   halalChecked when you checked, e.g. 'Dec 2026'
 //   rating       1–5, e.g. 4.5 (hidden until set)
 //   price        '$', '$$' or '$$$'
+//   boost        extra points in Find My Spot, to nudge a favorite up (or down, if negative)
 //   note         a heads-up shown on the card
 //   logo         the café's logo in public/photos/, shown in the arch until there are photos
 //   logoFit      'contain' to show the whole logo with padding (for logos with no empty space)
@@ -88,6 +89,7 @@ export const PLACES = [
     tags: ['Iced latte', 'Chai or Adeni tea', 'Just a drink', 'Cozy and quiet', 'Calm and minimal', 'Warm and homey'],
     moods: ['exam'],
     price: '$',
+    boost: -0.5,
     halal: 'not-fully',
     note: 'Not everything on the menu is halal, so ask before you order.',
   },
@@ -269,6 +271,7 @@ export const PLACES = [
     description: 'Mango crepe cake, sago, and fluffy mango clouds.',
     tags: ['Fruity drink', 'Something sweet', 'Fun with friends', 'Modern and neutral'],
     moods: ['sweet'],
+    boost: 1,
     halal: 'not-fully',
     price: '$$',
     note: 'Lots of halal options, but not everything is halal, so ask before you order.',

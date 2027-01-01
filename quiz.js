@@ -45,6 +45,8 @@ function scorePlace(p, answers) {
       }
     }
   });
+  // My favorites get a little nudge, only when they already match something
+  if (score > 0) score += p.boost ?? 0;
   return { p, score, matched, missing };
 }
 
