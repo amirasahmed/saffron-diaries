@@ -16,6 +16,7 @@
 //   halalChecked when you checked, e.g. 'Dec 2026'
 //   rating       1–5, e.g. 4.5 (hidden until set)
 //   price        '$', '$$' or '$$$'
+//   vegetarian   true = shows a "Vegetarian-friendly" label
 //   boost        extra points in Find My Spot, to nudge a favorite up (or down, if negative)
 //   note         a heads-up shown on the card
 //   logo         the café's logo in public/photos/, shown in the arch until there are photos
@@ -42,6 +43,7 @@ export const PLACES = [
     tags: ['Iced latte', 'Matcha', 'Chai or Adeni tea', 'Real food', 'Cozy and quiet', 'Warm and homey', 'Open late (some nights)'],
     moods: ['tea', 'late'],
     price: '$$',
+    vegetarian: true,
     halal: 'confirmed',
   },
   {
@@ -74,6 +76,7 @@ export const PLACES = [
     tags: ['Iced latte', 'Matcha', 'Chai or Adeni tea', 'Real food', 'Fun with friends', 'Warm and homey'],
     moods: [],
     price: '$',
+    vegetarian: true,
     halal: 'confirmed',
   },
   {
@@ -204,6 +207,7 @@ export const PLACES = [
     tags: ['Iced latte', 'Just a drink', 'Calm and minimal', 'Modern and neutral', 'Prayer space nearby', 'Parking'],
     moods: ['exam'],
     price: '$',
+    vegetarian: true,
     halal: 'no-meat',
   },
 
@@ -221,6 +225,7 @@ export const PLACES = [
     tags: ['Iced latte', 'Fruity drink', 'Something sweet', 'Real food', 'Fun with friends', 'Fun and different'],
     moods: [],
     price: '$',
+    vegetarian: true,
     halal: 'confirmed',
   },
   {

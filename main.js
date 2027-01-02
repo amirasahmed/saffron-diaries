@@ -49,6 +49,18 @@ const HALAL = {
   ask: { label: 'Ask if halal', cls: 'halal-ask' },
   'not-fully': { label: 'Not fully halal', cls: 'halal-no' },
 };
+// Softer labels next to the halal one. Cards show 2 at most, picked in this order.
+const EXTRAS = [
+  { label: 'Prayer space', icon: 'prayerMat', has: (p) => p.tags?.includes('Prayer space nearby') },
+  { label: 'Vegetarian-friendly', icon: 'leaf', has: (p) => p.vegetarian },
+  { label: 'Open late', icon: 'moon', has: (p) => p.tags?.includes('Open late (some nights)') },
+];
+const extraBadges = (p, max = EXTRAS.length) =>
+  EXTRAS.filter((x) => x.has(p))
+    .slice(0, max)
+    .map((x) => `<span class="badge extra-badge"><span class="extra-icon">${ICONS[x.icon]}</span>${x.label}</span>`)
+    .join('');
+
 const halalBadge = (p) => {
   const h = HALAL[p.halal] ?? HALAL.ask;
   return `<span class="badge ${h.cls}">${h.label}</span>`;
@@ -66,6 +78,7 @@ function placeCard(p, matched = [], missing = []) {
       <div class="card-top">
         <span class="badge">${p.type}</span>
         ${halalBadge(p)}
+        ${extraBadges(p, 2)}
         ${p.peek?.length ? '<span class="badge photos-badge">See photos</span>' : ''}
       </div>
       <h3>${p.name}</h3>
@@ -140,12 +153,25 @@ const cafeRoot = document.getElementById('cafe-root');
 const filterRoot = document.getElementById('cafe-filters');
 const AREAS = ['All', ...new Set(PLACES.flatMap(areasOf))];
 
-function renderCafes(area = 'All') {
+const featureRoot = document.getElementById('feature-filters');
+
+// One town and (optionally) one label at a time; click a label again to clear it
+function renderCafes(area = 'All', feature = null) {
   filterRoot.innerHTML = AREAS.map(
     (a) => `<button class="filter ${a === area ? 'active' : ''}" data-area="${a}">${a}</button>`,
   ).join('');
-  filterRoot.querySelectorAll('.filter').forEach((b) => b.addEventListener('click', () => renderCafes(b.dataset.area)));
-  const shown = PLACES.filter((p) => area === 'All' || areasOf(p).includes(area)).sort((a, b) => (b.pick ?? false) - (a.pick ?? false));
+  filterRoot.querySelectorAll('.filter').forEach((b) => b.addEventListener('click', () => renderCafes(b.dataset.area, feature)));
+  featureRoot.innerHTML = EXTRAS.map(
+    (x) =>
+      `<button class="filter ${x.label === feature ? 'active' : ''}" data-feature="${x.label}" aria-pressed="${x.label === feature}"><span class="extra-icon">${ICONS[x.icon]}</span>${x.label}</button>`,
+  ).join('');
+  featureRoot.querySelectorAll('.filter').forEach((b) =>
+    b.addEventListener('click', () => renderCafes(area, b.dataset.feature === feature ? null : b.dataset.feature)),
+  );
+  const extra = EXTRAS.find((x) => x.label === feature);
+  const shown = PLACES.filter((p) => (area === 'All' || areasOf(p).includes(area)) && (!extra || extra.has(p))).sort(
+    (a, b) => (b.pick ?? false) - (a.pick ?? false),
+  );
   cafeRoot.innerHTML = shown.map((p) => placeCard(p)).join('');
 }
 renderCafes();
@@ -177,7 +203,7 @@ function renderCafePage(p) {
       ${section('Bring your…', p.bringYour)}
       ${p.note ? `<p class="note">${p.note}</p>` : ''}
       <dl class="facts">
-        <div><dt>Halal</dt><dd>${halalBadge(p)}${p.halalChecked ? ` <span class="checked">checked ${p.halalChecked}</span>` : ''}</dd></div>
+        <div><dt>Halal</dt><dd><div class="card-top">${halalBadge(p)}${extraBadges(p)}</div>${p.halalChecked ? ` <span class="checked">checked ${p.halalChecked}</span>` : ''}</dd></div>
         <div><dt>${locs.length > 1 ? 'Towns' : 'Town'}</dt><dd>${townLabel(p)}</dd></div>
         ${p.hours ? `<div><dt>Hours</dt><dd>${p.hours}</dd></div>` : ''}
         ${p.rating != null ? `<div><dt>Rating</dt><dd>${stars(p.rating)}</dd></div>` : ''}
