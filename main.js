@@ -470,10 +470,9 @@ function renderRate(p) {
       </div>
       <label class="rate-label" for="rate-text">Write it up</label>
       <textarea id="rate-text" rows="6" placeholder="What did you order? How was the vibe? Would you go back?">${escapeHtml(saved.text)}</textarea>
-      <p class="fine-print">Saved on this device only. Want it on Saffron Diaries? Copy it and send it to me.</p>
       <p class="rate-status" role="status"></p>
       <div class="quiz-nav">
-        <button class="btn btn-ghost" id="rate-copy">Copy it</button>
+        <a class="btn btn-ghost" href="#rate">Back</a>
         <button class="btn btn-primary" id="rate-save">Save my rating</button>
       </div>
     </div>`;
@@ -497,16 +496,7 @@ function renderRate(p) {
     if (!picked) return (status.textContent = 'Pick how many stars first.');
     status.textContent = saveRating(p.id, { stars: picked, text: text(), date: new Date().toISOString() })
       ? `Saved! You'll see it on ${p.name}'s page.`
-      : "Couldn't save on this browser, but you can still copy it.";
-  });
-  root.querySelector('#rate-copy').addEventListener('click', async () => {
-    const summary = `${p.name}: ${picked ? `${picked}/5 stars` : 'no stars yet'}${text() ? `\n${text()}` : ''}`;
-    try {
-      await navigator.clipboard.writeText(summary);
-      status.textContent = 'Copied! Paste it to me and I can put it on the site.';
-    } catch {
-      status.textContent = "Couldn't copy. Select the text and copy it yourself.";
-    }
+      : "Couldn't save on this browser. Try turning off private browsing.";
   });
 }
 
