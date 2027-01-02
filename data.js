@@ -144,6 +144,7 @@ export const PLACES = [
     tags: ['Iced latte', 'Matcha', 'Chai or Adeni tea', 'Pot of tea', 'A drink that\'s not too sweet', 'A dessert', 'Real food', 'Just a drink', 'Fancy', 'Middle Eastern-inspired', 'Open late (some nights)'],
     moods: ['tea'],
     price: '$',
+    boost: -1,
     halal: 'confirmed',
   },
   {
