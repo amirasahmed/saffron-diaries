@@ -194,6 +194,7 @@ export const PLACES = [
   {
     id: 'seekers-house',
     logo: 'seekers-house-logo.jpg', // a still from their brand artwork
+    instagram: 'https://www.instagram.com/seekers.coffee/',
     name: 'Seekers House',
     town: 'Kingston',
     area: 'Kingston',
@@ -260,6 +261,7 @@ export const PLACES = [
   // ----- Edison & West Windsor -----
   {
     id: 'mango-mango',
+    instagram: 'https://www.instagram.com/mangomangodessertusa/',
     name: 'Mango Mango',
     town: 'West Windsor',
     locations: [{ town: 'Edison' }, { town: 'West Windsor' }],
@@ -283,6 +285,7 @@ export const PLACES = [
     logo: 'motw-logo.png',
     logoFit: 'contain',
     logoBg: '#000000',
+    instagram: 'https://www.instagram.com/motw.metuchen/',
     name: 'MOTW Coffee and Pastries',
     town: 'Metuchen',
     address: '349 Lake Ave Unit 105, Metuchen, NJ',
@@ -298,6 +301,7 @@ export const PLACES = [
   // ----- Highland Park -----
   {
     id: 'laila-sweets',
+    instagram: 'https://www.instagram.com/lailasweetsnj/',
     name: 'Laila Sweets',
     town: 'Highland Park',
     area: 'Highland Park',
