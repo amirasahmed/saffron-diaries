@@ -420,6 +420,9 @@ function saveHistory(entry) {
   }
 }
 
+// Answers that were renamed, so older My Spots entries show the new names
+const RENAMED = { 'Something not too sweet': "A drink that's not too sweet", 'Something sweet': 'A dessert' };
+
 function renderHistory() {
   const root = document.getElementById('history-root');
   const history = loadHistory().filter((h) => byId[h.spot]);
@@ -443,7 +446,7 @@ function renderHistory() {
           <div class="history-answers">
             ${h.answers
               .filter((a) => a.answer.length)
-              .map((a) => `<div><span class="history-q">${a.question}</span> ${a.answer.join(', ')}</div>`)
+              .map((a) => `<div><span class="history-q">${a.question}</span> ${a.answer.map((x) => RENAMED[x] ?? x).join(', ')}</div>`)
               .join('')}
           </div>
         </article>`;
