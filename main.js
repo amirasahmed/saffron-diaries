@@ -9,6 +9,29 @@ const byId = Object.fromEntries(PLACES.map((p) => [p.id, p]));
 // Each café keeps the same pastel everywhere it appears
 const pastel = (p) => `var(--pastel-${(PLACES.indexOf(p) % 5) + 1})`;
 
+// Ratings people write on Rate a Café, kept in this browser only
+const RATINGS_KEY = 'saffron-diaries-ratings';
+
+function loadRatings() {
+  try {
+    return JSON.parse(localStorage.getItem(RATINGS_KEY)) ?? {};
+  } catch {
+    return {};
+  }
+}
+
+function saveRating(id, rating) {
+  try {
+    localStorage.setItem(RATINGS_KEY, JSON.stringify({ ...loadRatings(), [id]: rating }));
+    return true;
+  } catch {
+    return false; // Private browsing or storage turned off
+  }
+}
+
+const myRating = (p) => loadRatings()[p.id];
+const escapeHtml = (text) => text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
 // ---------- Pages ----------
 function route() {
   const hash = location.hash.slice(1) || 'home';
@@ -17,6 +40,8 @@ function route() {
   const [page, id] = hash.split('/');
   if (page === 'cafe') renderCafePage(byId[id]);
   if (page === 'my-spots') renderHistory();
+  if (page === 'rate') renderRate(byId[id]);
+  if (page === 'cafes') renderCafes(...cafeFilters);
   document.querySelectorAll('.tab').forEach((s) => s.classList.toggle('active', s.id === `tab-${page}`));
   const navTab = page === 'cafe' ? 'cafes' : page;
   document.querySelectorAll('nav a').forEach((a) => a.classList.toggle('active', a.dataset.tab === navTab));
@@ -91,6 +116,7 @@ function placeCard(p, matched = [], missing = []) {
       ${matched.length ? `<div class="chips">${matched.map((m) => `<span class="chip">✓ ${m}</span>`).join('')}</div>` : ''}
       ${missing.length ? `<div class="chips missing">${missing.map((m) => `<span class="chip">${m}</span>`).join('')}</div>` : ''}
       ${p.rating != null ? `<div class="rating">${stars(p.rating)}</div>` : ''}
+      ${myRating(p) ? `<div class="rating my-rating-line">Your rating ${stars(myRating(p).stars)}</div>` : ''}
     </a>`;
 }
 
@@ -159,7 +185,9 @@ const AREAS = ['All', ...new Set(PLACES.flatMap(areasOf))];
 const featureRoot = document.getElementById('feature-filters');
 
 // One town and (optionally) one label at a time; click a label again to clear it
+let cafeFilters = ['All', null];
 function renderCafes(area = 'All', feature = null) {
+  cafeFilters = [area, feature];
   filterRoot.innerHTML = AREAS.map(
     (a) => `<button class="filter ${a === area ? 'active' : ''}" data-area="${a}">${a}</button>`,
   ).join('');
@@ -213,6 +241,11 @@ function renderCafePage(p) {
         ${p.rating != null ? `<div><dt>Rating</dt><dd>${stars(p.rating)}</dd></div>` : ''}
       </dl>
       ${GALLERY[p.id]?.length ? gallerySection(p) : p.peek?.length ? peekSection(p) : ''}
+      ${
+        myRating(p)
+          ? `<div class="entry my-rating"><h3>Your rating</h3><p>${stars(myRating(p).stars)}</p>${myRating(p).text ? `<p>${escapeHtml(myRating(p).text)}</p>` : ''}<a href="#rate/${p.id}">Edit</a></div>`
+          : ''
+      }
       <div class="diary-links">
         ${locs
           .map(
@@ -403,6 +436,78 @@ function renderResult() {
         : ''
     }`;
   document.getElementById('restart').addEventListener('click', startQuiz);
+}
+
+// ---------- Rate a Café (ratings are kept in this browser only) ----------
+function renderRate(p) {
+  const root = document.getElementById('rate-root');
+  if (!p) {
+    root.innerHTML = `
+      <p class="eyebrow">Rate a café</p>
+      <h2 class="rate-title">Pick the café to rate</h2>
+      <p class="lede">Tap one, give it stars, and write it up.</p>
+      <div class="rate-grid">${PLACES.map(
+        (c) => `<a class="rate-tile" href="#rate/${c.id}" style="--pastel: ${pastel(c)}">
+          <span class="rate-name">${c.name}</span>
+          <span class="rate-town">${townLabel(c)}</span>
+          ${myRating(c) ? `<span class="rate-done">${stars(myRating(c).stars)}</span>` : ''}
+        </a>`,
+      ).join('')}</div>`;
+    return;
+  }
+  const saved = myRating(p) ?? { stars: 0, text: '' };
+  let picked = saved.stars;
+  root.innerHTML = `
+    <a class="back-link" href="#rate">← All cafés</a>
+    <div class="quiz-card rate-card" style="--pastel: ${pastel(p)}">
+      <p class="eyebrow">Rate a café</p>
+      <h2>${p.name}</h2>
+      <p class="muted">${townLabel(p)}</p>
+      <div class="star-picker" role="radiogroup" aria-label="Stars">
+        ${[1, 2, 3, 4, 5]
+          .map((n) => `<button type="button" class="star" role="radio" data-n="${n}" aria-label="${n} star${n > 1 ? 's' : ''}">★</button>`)
+          .join('')}
+      </div>
+      <label class="rate-label" for="rate-text">Write it up</label>
+      <textarea id="rate-text" rows="6" placeholder="What did you order? How was the vibe? Would you go back?">${escapeHtml(saved.text)}</textarea>
+      <p class="fine-print">Saved on this device only. Want it on Saffron Diaries? Copy it and send it to me.</p>
+      <p class="rate-status" role="status"></p>
+      <div class="quiz-nav">
+        <button class="btn btn-ghost" id="rate-copy">Copy it</button>
+        <button class="btn btn-primary" id="rate-save">Save my rating</button>
+      </div>
+    </div>`;
+  const status = root.querySelector('.rate-status');
+  const paint = () =>
+    root.querySelectorAll('.star').forEach((s) => {
+      const on = Number(s.dataset.n) <= picked;
+      s.classList.toggle('on', on);
+      s.setAttribute('aria-checked', String(Number(s.dataset.n) === picked));
+    });
+  paint();
+  root.querySelectorAll('.star').forEach((s) =>
+    s.addEventListener('click', () => {
+      picked = Number(s.dataset.n);
+      status.textContent = '';
+      paint();
+    }),
+  );
+  const text = () => root.querySelector('#rate-text').value.trim();
+  root.querySelector('#rate-save').addEventListener('click', () => {
+    if (!picked) return (status.textContent = 'Pick how many stars first.');
+    status.textContent = saveRating(p.id, { stars: picked, text: text(), date: new Date().toISOString() })
+      ? `Saved! You'll see it on ${p.name}'s page.`
+      : "Couldn't save on this browser, but you can still copy it.";
+  });
+  root.querySelector('#rate-copy').addEventListener('click', async () => {
+    const summary = `${p.name}: ${picked ? `${picked}/5 stars` : 'no stars yet'}${text() ? `\n${text()}` : ''}`;
+    try {
+      await navigator.clipboard.writeText(summary);
+      status.textContent = 'Copied! Paste it to me and I can put it on the site.';
+    } catch {
+      status.textContent = "Couldn't copy. Select the text and copy it yourself.";
+    }
+  });
 }
 
 // ---------- My Spots: past quiz results (kept in this browser only) ----------

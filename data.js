@@ -43,7 +43,6 @@ export const PLACES = [
     tags: ['Iced latte', 'Matcha', 'Chai or Adeni tea', 'Real food', 'Cozy and quiet', 'Warm and homey', 'Open late (some nights)'],
     moods: ['tea', 'late'],
     price: '$$',
-    vegetarian: true,
     halal: 'confirmed',
   },
   {

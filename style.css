@@ -226,6 +226,30 @@ footer .heart { width: 16px; height: 16px; vertical-align: -3px; margin: 0 2px; 
 .rating { margin-top: auto; padding-top: 12px; }
 .stars { color: var(--saffron); letter-spacing: 2px; }
 
+/* Rate a Café */
+.rate-title { font-size: clamp(2rem, 5vw, 2.8rem); margin: 0 0 6px; }
+.rate-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.rate-tile {
+  display: flex; flex-direction: column; gap: 4px; padding: 20px 18px; border-radius: 18px; text-decoration: none; color: inherit;
+  background: var(--pastel); border: 1.5px solid color-mix(in srgb, var(--pastel) 70%, var(--charcoal) 8%); transition: transform 0.15s;
+}
+.rate-tile:hover { transform: translateY(-2px); }
+.rate-name { font-family: Fraunces, serif; font-weight: 700; font-size: 1.15rem; }
+.rate-town { font-size: 0.9rem; }
+.rate-done { font-size: 0.85rem; margin-top: 4px; }
+.rate-card h2 { margin: 0; }
+.star-picker { display: flex; gap: 6px; margin: 18px 0 20px; }
+.star { font-size: 2.2rem; line-height: 1; background: none; border: none; padding: 2px; cursor: pointer; color: var(--stone); }
+.star.on { color: var(--saffron); }
+.rate-label { display: block; font-weight: 600; margin-bottom: 6px; }
+#rate-text {
+  width: 100%; font: inherit; padding: 12px 14px; border-radius: 14px; border: 1.5px solid var(--border);
+  background: var(--paper); resize: vertical; box-sizing: border-box;
+}
+.rate-status { min-height: 1.4em; margin: 8px 0 0; font-weight: 600; }
+.my-rating a { font-weight: 600; font-size: 0.9rem; }
+.my-rating-line { font-size: 0.85rem; }
+
 /* History */
 #history-root { display: grid; gap: 16px; max-width: 720px; }
 #history-root > .btn { justify-self: start; }
@@ -317,7 +341,8 @@ footer { background: var(--linen-deep); text-align: center; padding: 28px 16px; 
 @media (max-width: 560px) {
   .quiz-card { padding: 22px 18px; }
   .site-header { justify-content: center; }
-  nav a { padding: 8px 10px; font-size: 0.95rem; }
+  nav { flex-wrap: wrap; justify-content: center; }
+  nav a { padding: 7px 10px; font-size: 0.92rem; white-space: nowrap; }
   .grid { grid-template-columns: 1fr; }
   .mood { font-size: 0.95rem; }
   .spot-card .arch { width: 80%; }
