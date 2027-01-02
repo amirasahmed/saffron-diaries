@@ -284,6 +284,11 @@ function renderQuestion() {
   const q = ASKED[step];
   const chosen = answers[step] ?? (q.multi ? [] : null);
   const isChosen = (o) => (q.multi ? chosen.includes(o) : chosen === o);
+  // Some answers hide others later on (like "No drink" hiding "Just a drink")
+  const hidden = ASKED.slice(0, step).flatMap((pq, i) =>
+    pq.options.filter((o) => [answers[i] ?? []].flat().includes(o.label)).flatMap((o) => o.hides ?? []),
+  );
+  const options = q.options.filter((o) => !hidden.includes(o.label));
   let tint = 0;
   quizRoot.innerHTML = `
     <div class="progress"><div style="width:${((step + 1) / (ASKED.length + 1)) * 100}%"></div></div>
@@ -291,7 +296,7 @@ function renderQuestion() {
     <h2>${q.question}</h2>
     ${q.multi ? '<p class="muted">Pick as many as you like.</p>' : ''}
     <div class="options ${q.multi ? 'options-multi' : ''}">
-      ${q.options
+      ${options
         .map((o, i) => {
           const color = o.green ? 'var(--pastel-5)' : `var(--pastel-${(tint++ % 4) + 1})`;
           return `<button class="option ${isChosen(o.label) ? 'selected' : ''}" data-i="${i}" style="--pastel: ${color}">
@@ -306,7 +311,7 @@ function renderQuestion() {
 
   quizRoot.querySelectorAll('.option').forEach((btn) =>
     btn.addEventListener('click', () => {
-      const o = q.options[btn.dataset.i].label;
+      const o = options[btn.dataset.i].label;
       if (q.multi) {
         answers[step] = chosen.includes(o) ? chosen.filter((x) => x !== o) : [...chosen, o];
         renderQuestion();

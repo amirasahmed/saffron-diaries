@@ -28,7 +28,7 @@ function knownMissing(p, answer) {
 // Only show answers at least one café matches, and questions with a real choice
 export const ASKED = QUIZ.map((q) => ({
   ...q,
-  options: q.options.filter((o) => PLACES.some((p) => hasAnswer(p, q, o.label))),
+  options: q.options.filter((o) => o.noDrink || PLACES.some((p) => hasAnswer(p, q, o.label))),
 })).filter((q) => q.options.length >= 2);
 
 function scorePlace(p, answers) {
