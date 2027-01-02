@@ -227,7 +227,15 @@ footer .heart { width: 16px; height: 16px; vertical-align: -3px; margin: 0 2px; 
 .stars { color: var(--saffron); letter-spacing: 2px; }
 
 /* Rate a Café */
-.rate-title { font-size: clamp(2rem, 5vw, 2.8rem); margin: 0 0 6px; }
+.rate-banner {
+  text-align: center; background: var(--apricot-light); border: 2px solid var(--apricot-dark);
+  border-radius: 24px; padding: 28px 20px 18px; margin-bottom: 24px;
+}
+.rate-banner p { margin: 0; }
+.rate-title { font-size: clamp(2.2rem, 6vw, 3.2rem); margin: 4px 0 8px; }
+.rate-arrow { display: block; font-size: 2rem; font-weight: 700; margin-top: 6px; animation: rate-bounce 1.4s ease-in-out infinite; }
+@keyframes rate-bounce { 50% { transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .rate-arrow { animation: none; } }
 .rate-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
 .rate-tile {
   display: flex; flex-direction: column; gap: 4px; padding: 20px 18px; border-radius: 18px; text-decoration: none; color: inherit;

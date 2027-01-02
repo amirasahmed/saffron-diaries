@@ -443,9 +443,12 @@ function renderRate(p) {
   const root = document.getElementById('rate-root');
   if (!p) {
     root.innerHTML = `
-      <p class="eyebrow">Rate a café</p>
-      <h2 class="rate-title">Pick the café to rate</h2>
-      <p class="lede">Tap one, give it stars, and write it up.</p>
+      <div class="rate-banner">
+        <p class="eyebrow">Rate a café</p>
+        <h2 class="rate-title">Pick the café to rate</h2>
+        <p>Tap one below, give it stars, and write it up.</p>
+        <span class="rate-arrow" aria-hidden="true">↓</span>
+      </div>
       <div class="rate-grid">${PLACES.map(
         (c) => `<a class="rate-tile" href="#rate/${c.id}" style="--pastel: ${pastel(c)}">
           <span class="rate-name">${c.name}</span>
