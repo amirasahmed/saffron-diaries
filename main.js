@@ -55,9 +55,12 @@ const EXTRAS = [
   { label: 'Vegetarian-friendly', icon: 'leaf', has: (p) => p.vegetarian },
   { label: 'Open late', icon: 'moon', has: (p) => p.tags?.includes('Open late (some nights)') },
 ];
-const extraBadges = (p, max = EXTRAS.length) =>
-  EXTRAS.filter((x) => x.has(p))
+// Vegetarian-friendly is food info, so it always sits right next to the halal label
+const FOOD = 'Vegetarian-friendly';
+const extraBadges = (p, { max = EXTRAS.length, only } = {}) =>
+  EXTRAS.filter((x) => x.has(p) && (only === undefined || (x.label === FOOD) === only))
     .slice(0, max)
+    .sort((a, b) => (b.label === FOOD) - (a.label === FOOD))
     .map((x) => `<span class="badge extra-badge"><span class="extra-icon">${ICONS[x.icon]}</span>${x.label}</span>`)
     .join('');
 
@@ -78,7 +81,7 @@ function placeCard(p, matched = [], missing = []) {
       <div class="card-top">
         <span class="badge">${p.type}</span>
         ${halalBadge(p)}
-        ${extraBadges(p, 2)}
+        ${extraBadges(p, { max: 2 })}
         ${p.peek?.length ? '<span class="badge photos-badge">See photos</span>' : ''}
       </div>
       <h3>${p.name}</h3>
@@ -203,7 +206,8 @@ function renderCafePage(p) {
       ${section('Bring your…', p.bringYour)}
       ${p.note ? `<p class="note">${p.note}</p>` : ''}
       <dl class="facts">
-        <div><dt>Halal</dt><dd><div class="card-top">${halalBadge(p)}${extraBadges(p)}</div>${p.halalChecked ? ` <span class="checked">checked ${p.halalChecked}</span>` : ''}</dd></div>
+        <div><dt>Halal</dt><dd><div class="card-top">${halalBadge(p)}${extraBadges(p, { only: true })}</div>${p.halalChecked ? ` <span class="checked">checked ${p.halalChecked}</span>` : ''}</dd></div>
+        ${extraBadges(p, { only: false }) ? `<div><dt>Good to know</dt><dd><div class="card-top">${extraBadges(p, { only: false })}</div></dd></div>` : ''}
         <div><dt>${locs.length > 1 ? 'Towns' : 'Town'}</dt><dd>${townLabel(p)}</dd></div>
         ${p.hours ? `<div><dt>Hours</dt><dd>${p.hours}</dd></div>` : ''}
         ${p.rating != null ? `<div><dt>Rating</dt><dd>${stars(p.rating)}</dd></div>` : ''}
