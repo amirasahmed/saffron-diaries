@@ -319,6 +319,21 @@ export const PLACES = [
     halal: 'confirmed',
     price: '$$',
   },
+
+  // ----- Robbinsville -----
+  {
+    id: 'silks-and-sweets',
+    name: 'Silks and Sweets',
+    town: 'Robbinsville',
+    area: 'Robbinsville',
+    address: '1240 US-130 #2, Robbinsville, NJ',
+    type: 'Matcha & Gelato',
+    description: 'A huge matcha menu, plus saffron and rose cardamom gelato made in-house.',
+    tags: ['Iced latte', 'Matcha', 'Something sweet', 'Just a drink', 'Fun with friends', 'Fun and different', 'Parking'],
+    moods: ['sweet'],
+    price: '$',
+    halal: 'ask',
+  },
 ];
 
 // "Dear Diary, today I feel..." buttons on the homepage. `note` shows above the matches.

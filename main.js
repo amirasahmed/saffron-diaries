@@ -348,7 +348,7 @@ function renderQuestion() {
     }),
   );
   quizRoot.querySelector('#back').addEventListener('click', () => {
-    if (step === 0) return (location.hash = 'home');
+    if (step === 0) return renderIntro();
     step--;
     renderQuestion();
   });
@@ -464,5 +464,25 @@ function startQuiz() {
   renderQuestion();
 }
 
-startQuiz();
+// The start page shown before question 1
+function renderIntro() {
+  step = 0;
+  answers = [];
+  quizRoot.innerHTML = `
+    <div class="quiz-intro">
+      <img class="intro-logo" src="${BASE}logo.svg" alt="" />
+      <h2>Let's find your spot</h2>
+      <p class="lede">Tell me what you're craving and the vibe you want, and I'll match you with a café in Central Jersey.</p>
+      <ol class="intro-steps">
+        <li style="--pastel: var(--pastel-1)"><span class="icon">${ICONS.chat}</span>Answer ${ASKED.length} quick questions</li>
+        <li style="--pastel: var(--pastel-2)"><span class="icon">${ICONS.cup}</span>Get your perfect café</li>
+        <li style="--pastel: var(--pastel-3)"><span class="icon">${ICONS.camera}</span>Screenshot it for the group chat</li>
+      </ol>
+      <p class="fine-print">Takes about a minute. Your results get saved in My Spots.</p>
+      <button class="btn btn-primary" id="start-quiz">Start the quiz</button>
+    </div>`;
+  document.getElementById('start-quiz').addEventListener('click', startQuiz);
+}
+
+renderIntro();
 route();

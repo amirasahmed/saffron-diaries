@@ -123,6 +123,11 @@ export const ICONS = {
   croissant: svg(`<path d="M4.5 21c.5-6 5.5-11 11.5-11s11 5 11.5 11c-2.2 1.6-4.2 1.5-5.5.2-1.2 1.6-3.3 2.5-6 2.5s-4.8-.9-6-2.5c-1.3 1.3-3.3 1.4-5.5-.2z" ${shape(C.butter)}/>
     <path d="M11 12.5l2 9M16 10.5v12.5M21 12.5l-2 9" stroke="${INK}" stroke-width="1.2" stroke-linecap="round"/>`),
 
+  camera: svg(`<path d="M11.5 9.5l1.6-2.5h5.8l1.6 2.5" ${shape(C.cream)}/>
+    <rect x="4.5" y="9.5" width="23" height="16" rx="3.5" ${shape(C.peach)}/>
+    <circle cx="16" cy="17.5" r="4.6" ${shape(C.cream)}/>
+    <circle cx="23.5" cy="13" r="1.1" fill="${INK}"/>`),
+
   // Cravings
   plate: svg(`<circle cx="16" cy="17" r="8.5" ${shape(C.cream)}/><circle cx="16" cy="17" r="5" ${shape(C.peach)}/>
     <path d="M4.5 8v5.5a1.5 1.5 0 0 0 3 0V8M6 14.5V27" ${line}/>
