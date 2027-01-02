@@ -323,6 +323,9 @@ export const PLACES = [
   // ----- Robbinsville -----
   {
     id: 'silks-and-sweets',
+    logo: 'silks-and-sweets-logo.png',
+    logoFit: 'contain',
+    logoBg: '#000000',
     name: 'Silks and Sweets',
     town: 'Robbinsville',
     area: 'Robbinsville',
