@@ -129,9 +129,12 @@
         ${e.instagram?`<a class="btn btn-ghost btn-small" href="${e.instagram}" target="_blank" rel="noopener">Instagram</a>`:``}
       </div>
     </article>`,t.querySelectorAll(`[data-peek]`).forEach(t=>t.addEventListener(`click`,()=>{G=h[e.id]?.length?h[e.id]:H(e),q(Number(t.dataset.peek))}))}(_[n]),t===`my-spots`&&et(),t===`rate`&&function(e){let t=document.getElementById(`rate-root`);if(!e){t.innerHTML=`
-      <p class="eyebrow">Rate a café</p>
-      <h2 class="rate-title">Pick the café to rate</h2>
-      <p class="lede">Tap one, give it stars, and write it up.</p>
+      <div class="rate-banner">
+        <p class="eyebrow">Rate a café</p>
+        <h2 class="rate-title">Pick the café to rate</h2>
+        <p>Tap one below, give it stars, and write it up.</p>
+        <span class="rate-arrow" aria-hidden="true">↓</span>
+      </div>
       <div class="rate-grid">${s.map(e=>`<a class="rate-tile" href="#rate/${e.id}" style="--pastel: ${v(e)}">
           <span class="rate-name">${e.name}</span>
           <span class="rate-town">${M(e)}</span>
