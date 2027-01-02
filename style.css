@@ -8,7 +8,7 @@
   --apricot-dark: #e9ae86; /* button hover */
   --apricot-light: #f6d8c2; /* decorative dots */
   --charcoal: #2b2a27; /* all text */
-  --saffron: #e3a33b; /* rating stars, logo threads */
+  --saffron: #e3a33b; /* logo threads */
   --olive: #7f8466; /* "halal confirmed" badge */
   --focus: #6b4a35; /* keyboard focus ring (dark brown) */
 
@@ -223,40 +223,6 @@ footer .heart { width: 16px; height: 16px; vertical-align: -3px; margin: 0 2px; 
 .extra-icon svg { width: 100%; height: 100%; }
 .feature-filters .extra-icon { width: 16px; height: 16px; }
 .filter { font-size: 0.9rem; font-weight: 500; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--border); background: var(--paper); }
-.rating { margin-top: auto; padding-top: 12px; }
-.stars { color: var(--saffron); letter-spacing: 2px; }
-
-/* Rate a Café */
-.rate-banner {
-  text-align: center; background: var(--apricot-light); border: 2px solid var(--apricot-dark);
-  border-radius: 24px; padding: 28px 20px 18px; margin-bottom: 24px;
-}
-.rate-banner p { margin: 0; }
-.rate-title { font-size: clamp(2.2rem, 6vw, 3.2rem); margin: 4px 0 8px; }
-.rate-arrow { display: block; font-size: 2rem; font-weight: 700; margin-top: 6px; animation: rate-bounce 1.4s ease-in-out infinite; }
-@keyframes rate-bounce { 50% { transform: translateY(6px); } }
-@media (prefers-reduced-motion: reduce) { .rate-arrow { animation: none; } }
-.rate-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
-.rate-tile {
-  display: flex; flex-direction: column; gap: 4px; padding: 20px 18px; border-radius: 18px; text-decoration: none; color: inherit;
-  background: var(--pastel); border: 1.5px solid color-mix(in srgb, var(--pastel) 70%, var(--charcoal) 8%); transition: transform 0.15s;
-}
-.rate-tile:hover { transform: translateY(-2px); }
-.rate-name { font-family: Fraunces, serif; font-weight: 700; font-size: 1.15rem; }
-.rate-town { font-size: 0.9rem; }
-.rate-done { font-size: 0.85rem; margin-top: 4px; }
-.rate-card h2 { margin: 0; }
-.star-picker { display: flex; gap: 6px; margin: 18px 0 20px; }
-.star { font-size: 2.2rem; line-height: 1; background: none; border: none; padding: 2px; cursor: pointer; color: var(--stone); }
-.star.on { color: var(--saffron); }
-.rate-label { display: block; font-weight: 600; margin-bottom: 6px; }
-#rate-text {
-  width: 100%; font: inherit; padding: 12px 14px; border-radius: 14px; border: 1.5px solid var(--border);
-  background: var(--paper); resize: vertical; box-sizing: border-box;
-}
-.rate-status { min-height: 1.4em; margin: 8px 0 0; font-weight: 600; }
-.my-rating a { font-weight: 600; font-size: 0.9rem; }
-.my-rating-line { font-size: 0.85rem; }
 
 /* History */
 #history-root { display: grid; gap: 16px; max-width: 720px; }

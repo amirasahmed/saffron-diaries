@@ -14,7 +14,6 @@
 //   halal        'confirmed', 'no-meat' (shows as Halal: no meat on the menu), 'ask' (ask if halal)
 //                or 'not-fully'
 //   halalChecked when you checked, e.g. 'Dec 2026'
-//   rating       1–5, e.g. 4.5 (hidden until set)
 //   price        '$', '$$' or '$$$'
 //   vegetarian   true = shows a "Vegetarian-friendly" label
 //   boost        extra points in Find My Spot, to nudge a favorite up (or down, if negative)

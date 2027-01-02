@@ -13,8 +13,6 @@ find warm, welcoming cafés to grab a coffee, share a meal, or just hang out.
   budget, must-haves) that ends with "Your spot is…" plus two more ideas
 - **Cafés:** every café with its town, price and halal status. Each one opens
   its own diary-style page with a Google Maps button
-- **Rate a Café:** pick a café, give it stars and write it up. Ratings are saved
-  in your own browser and show on that café's card and page
 - **My Spots:** your past quiz answers and results, saved in your own browser
 
 ## Halal statuses

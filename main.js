@@ -9,38 +9,15 @@ const byId = Object.fromEntries(PLACES.map((p) => [p.id, p]));
 // Each café keeps the same pastel everywhere it appears
 const pastel = (p) => `var(--pastel-${(PLACES.indexOf(p) % 5) + 1})`;
 
-// Ratings people write on Rate a Café, kept in this browser only
-const RATINGS_KEY = 'saffron-diaries-ratings';
-
-function loadRatings() {
-  try {
-    return JSON.parse(localStorage.getItem(RATINGS_KEY)) ?? {};
-  } catch {
-    return {};
-  }
-}
-
-function saveRating(id, rating) {
-  try {
-    localStorage.setItem(RATINGS_KEY, JSON.stringify({ ...loadRatings(), [id]: rating }));
-    return true;
-  } catch {
-    return false; // Private browsing or storage turned off
-  }
-}
-
-const myRating = (p) => loadRatings()[p.id];
-const escapeHtml = (text) => text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-
 // ---------- Pages ----------
 function route() {
   const hash = location.hash.slice(1) || 'home';
   if (hash === 'gallery') return location.replace('#cafes');
   if (hash === 'history') return location.replace('#my-spots');
+  if (hash.split('/')[0] === 'rate') return location.replace('#cafes');
   const [page, id] = hash.split('/');
   if (page === 'cafe') renderCafePage(byId[id]);
   if (page === 'my-spots') renderHistory();
-  if (page === 'rate') renderRate(byId[id]);
   if (page === 'cafes') renderCafes(...cafeFilters);
   document.querySelectorAll('.tab').forEach((s) => s.classList.toggle('active', s.id === `tab-${page}`));
   const navTab = page === 'cafe' ? 'cafes' : page;
@@ -94,11 +71,6 @@ const halalBadge = (p) => {
   return `<span class="badge ${h.cls}">${h.label}</span>`;
 };
 
-function stars(rating) {
-  const full = Math.round(rating);
-  return `<span class="stars" aria-label="${rating} out of 5">${'★'.repeat(full)}${'☆'.repeat(5 - full)}</span> ${rating}`;
-}
-
 function placeCard(p, matched = [], missing = []) {
   return `
     <a class="card" href="#cafe/${p.id}" style="--pastel: ${pastel(p)}">
@@ -115,8 +87,6 @@ function placeCard(p, matched = [], missing = []) {
       ${p.note ? `<p class="note">${p.note}</p>` : ''}
       ${matched.length ? `<div class="chips">${matched.map((m) => `<span class="chip">✓ ${m}</span>`).join('')}</div>` : ''}
       ${missing.length ? `<div class="chips missing">${missing.map((m) => `<span class="chip">${m}</span>`).join('')}</div>` : ''}
-      ${p.rating != null ? `<div class="rating">${stars(p.rating)}</div>` : ''}
-      ${myRating(p) ? `<div class="rating my-rating-line">Your rating ${stars(myRating(p).stars)}</div>` : ''}
     </a>`;
 }
 
@@ -238,14 +208,8 @@ function renderCafePage(p) {
         ${extraBadges(p, { only: false }) ? `<div><dt>Good to know</dt><dd><div class="card-top">${extraBadges(p, { only: false })}</div></dd></div>` : ''}
         <div><dt>${locs.length > 1 ? 'Towns' : 'Town'}</dt><dd>${townLabel(p)}</dd></div>
         ${p.hours ? `<div><dt>Hours</dt><dd>${p.hours}</dd></div>` : ''}
-        ${p.rating != null ? `<div><dt>Rating</dt><dd>${stars(p.rating)}</dd></div>` : ''}
       </dl>
       ${GALLERY[p.id]?.length ? gallerySection(p) : p.peek?.length ? peekSection(p) : ''}
-      ${
-        myRating(p)
-          ? `<div class="entry my-rating"><h3>Your rating</h3><p>${stars(myRating(p).stars)}</p>${myRating(p).text ? `<p>${escapeHtml(myRating(p).text)}</p>` : ''}<a href="#rate/${p.id}">Edit</a></div>`
-          : ''
-      }
       <div class="diary-links">
         ${locs
           .map(
@@ -436,71 +400,6 @@ function renderResult() {
         : ''
     }`;
   document.getElementById('restart').addEventListener('click', startQuiz);
-}
-
-// ---------- Rate a Café (ratings are kept in this browser only) ----------
-function renderRate(p) {
-  const root = document.getElementById('rate-root');
-  if (!p) {
-    root.innerHTML = `
-      <div class="rate-banner">
-        <p class="eyebrow">Rate a café</p>
-        <h2 class="rate-title">Pick the café to rate</h2>
-        <p>Tap one below, give it stars, and write it up.</p>
-        <span class="rate-arrow" aria-hidden="true">↓</span>
-      </div>
-      <div class="rate-grid">${PLACES.map(
-        (c) => `<a class="rate-tile" href="#rate/${c.id}" style="--pastel: ${pastel(c)}">
-          <span class="rate-name">${c.name}</span>
-          <span class="rate-town">${townLabel(c)}</span>
-          ${myRating(c) ? `<span class="rate-done">${stars(myRating(c).stars)}</span>` : ''}
-        </a>`,
-      ).join('')}</div>`;
-    return;
-  }
-  const saved = myRating(p) ?? { stars: 0, text: '' };
-  let picked = saved.stars;
-  root.innerHTML = `
-    <a class="back-link" href="#rate">← All cafés</a>
-    <div class="quiz-card rate-card" style="--pastel: ${pastel(p)}">
-      <p class="eyebrow">Rate a café</p>
-      <h2>${p.name}</h2>
-      <p class="muted">${townLabel(p)}</p>
-      <div class="star-picker" role="radiogroup" aria-label="Stars">
-        ${[1, 2, 3, 4, 5]
-          .map((n) => `<button type="button" class="star" role="radio" data-n="${n}" aria-label="${n} star${n > 1 ? 's' : ''}">★</button>`)
-          .join('')}
-      </div>
-      <label class="rate-label" for="rate-text">Write it up</label>
-      <textarea id="rate-text" rows="6" placeholder="What did you order? How was the vibe? Would you go back?">${escapeHtml(saved.text)}</textarea>
-      <p class="rate-status" role="status"></p>
-      <div class="quiz-nav">
-        <a class="btn btn-ghost" href="#rate">Back</a>
-        <button class="btn btn-primary" id="rate-save">Save my rating</button>
-      </div>
-    </div>`;
-  const status = root.querySelector('.rate-status');
-  const paint = () =>
-    root.querySelectorAll('.star').forEach((s) => {
-      const on = Number(s.dataset.n) <= picked;
-      s.classList.toggle('on', on);
-      s.setAttribute('aria-checked', String(Number(s.dataset.n) === picked));
-    });
-  paint();
-  root.querySelectorAll('.star').forEach((s) =>
-    s.addEventListener('click', () => {
-      picked = Number(s.dataset.n);
-      status.textContent = '';
-      paint();
-    }),
-  );
-  const text = () => root.querySelector('#rate-text').value.trim();
-  root.querySelector('#rate-save').addEventListener('click', () => {
-    if (!picked) return (status.textContent = 'Pick how many stars first.');
-    status.textContent = saveRating(p.id, { stars: picked, text: text(), date: new Date().toISOString() })
-      ? `Saved! You'll see it on ${p.name}'s page.`
-      : "Couldn't save on this browser. Try turning off private browsing.";
-  });
 }
 
 // ---------- My Spots: past quiz results (kept in this browser only) ----------
